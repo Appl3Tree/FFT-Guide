@@ -1,0 +1,360 @@
+import type {
+  ErrandGroupEntry,
+  MonsterFamilyEntry,
+  SearchDocument,
+  ZodiacSignEntry,
+} from '../types/guide';
+
+export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
+  {
+    id: 'zodiac-capricorn',
+    sign: 'Capricorn',
+    dateRange: 'Dec 23 – Jan 19',
+    oppositeSign: 'Cancer',
+    goodSigns: 'Taurus, Virgo',
+    badSigns: 'Aries, Libra',
+    bossRelevance:
+      'BEST Ramza Birthday: +25% Good compatibility vs key Virgo story bosses (Wiegraf, Gaffgarion, Argath, Milleuda, Riovanes Keep Boss, Final Boss) AND 150% Best compatibility with female ally Agrias (Cancer).',
+  },
+  {
+    id: 'zodiac-aquarius',
+    sign: 'Aquarius',
+    dateRange: 'Jan 20 – Feb 18',
+    oppositeSign: 'Leo',
+    goodSigns: 'Gemini, Libra',
+    badSigns: 'Taurus, Scorpio',
+    bossRelevance: 'Strong synergy vs Gemini foes (Marquis Elmdore, Zalmour) and opposite Leo (Mullonde Boss).',
+  },
+  {
+    id: 'zodiac-pisces',
+    sign: 'Pisces',
+    dateRange: 'Feb 19 – Mar 20',
+    oppositeSign: 'Virgo',
+    goodSigns: 'Cancer, Scorpio',
+    badSigns: 'Gemini, Sagittarius',
+    bossRelevance:
+      'Defensive Ramza option: Worst (50%) vs male Virgo (Wiegraf, Gaffgarion) and Bad (75%) vs monster Virgo bosses—reduces incoming damage but also cuts Ramza\'s own output.',
+  },
+  {
+    id: 'zodiac-aries',
+    sign: 'Aries',
+    dateRange: 'Mar 21 – Apr 19',
+    oppositeSign: 'Libra',
+    goodSigns: 'Leo, Sagittarius',
+    badSigns: 'Cancer, Capricorn',
+    bossRelevance: 'Seasonal Errand month for Zaland Melee (Zaland) and Artificer\'s Contest (Goug).',
+  },
+  {
+    id: 'zodiac-taurus',
+    sign: 'Taurus',
+    dateRange: 'Apr 20 – May 20',
+    oppositeSign: 'Scorpio',
+    goodSigns: 'Virgo, Capricorn',
+    badSigns: 'Leo, Aquarius',
+    bossRelevance:
+      'Co-BEST Ramza Birthday alongside Capricorn: +25% Good compatibility vs Virgo story bosses and Eagrose Keep Boss (Capricorn).',
+  },
+  {
+    id: 'zodiac-gemini',
+    sign: 'Gemini',
+    dateRange: 'May 21 – Jun 21',
+    oppositeSign: 'Sagittarius',
+    goodSigns: 'Libra, Aquarius',
+    badSigns: 'Virgo, Pisces',
+    bossRelevance: 'Sign of Marquis Elmdore, Zalmour, and Limberry Undercroft Boss (Bad vs Virgo).',
+  },
+  {
+    id: 'zodiac-cancer',
+    sign: 'Cancer',
+    dateRange: 'Jun 22 – Jul 22',
+    oppositeSign: 'Capricorn',
+    goodSigns: 'Scorpio, Pisces',
+    badSigns: 'Aries, Libra',
+    bossRelevance:
+      'Agrias\'s sign (150% Best with male Capricorn Ramza); opposite sign is Capricorn (verified!). Seasonal month for Yardrow Melee & WotL Agrias Birthday (Cancer 1).',
+  },
+  {
+    id: 'zodiac-leo',
+    sign: 'Leo',
+    dateRange: 'Jul 23 – Aug 22',
+    oppositeSign: 'Aquarius',
+    goodSigns: 'Aries, Sagittarius',
+    badSigns: 'Taurus, Scorpio',
+    bossRelevance: 'Sign of the Mullonde Boss (male Zodiac rules).',
+  },
+  {
+    id: 'zodiac-virgo',
+    sign: 'Virgo',
+    dateRange: 'Aug 23 – Sep 22',
+    oppositeSign: 'Pisces',
+    goodSigns: 'Taurus, Capricorn',
+    badSigns: 'Gemini, Sagittarius',
+    bossRelevance:
+      'Most common story boss sign (Wiegraf, Gaffgarion, Argath, Milleuda, Celia, Riovanes Keep Boss, Final Boss). Seasonal month for Magick Melee (Gariland).',
+  },
+  {
+    id: 'zodiac-libra',
+    sign: 'Libra',
+    dateRange: 'Sep 23 – Oct 23',
+    oppositeSign: 'Aries',
+    goodSigns: 'Gemini, Aquarius',
+    badSigns: 'Cancer, Capricorn',
+    bossRelevance: 'Sign of Assassin Lettie; Bad compatibility with Capricorn Ramza.',
+  },
+  {
+    id: 'zodiac-scorpio',
+    sign: 'Scorpio',
+    dateRange: 'Oct 24 – Nov 22',
+    oppositeSign: 'Taurus',
+    goodSigns: 'Cancer, Pisces',
+    badSigns: 'Leo, Aquarius',
+    bossRelevance: 'Sign of the Lionel Castle Boss (male Zodiac rules).',
+  },
+  {
+    id: 'zodiac-sagittarius',
+    sign: 'Sagittarius',
+    dateRange: 'Nov 23 – Dec 22',
+    oppositeSign: 'Gemini',
+    goodSigns: 'Aries, Leo',
+    badSigns: 'Virgo, Pisces',
+    bossRelevance: 'Sign of Meliadoul; seasonal Goug errand window (Sagittarius/Aries).',
+  },
+  {
+    id: 'zodiac-serpentarius',
+    sign: 'Serpentarius',
+    dateRange: 'Floor 10 END Boss Only',
+    oppositeSign: 'None',
+    goodSigns: 'None',
+    badSigns: 'None',
+    bossRelevance:
+      '13th hidden Zodiac sign exclusive to the Midlight\'s Deep Floor 10 END boss. Strictly Neutral (100%) against every sign.',
+  },
+];
+
+export const ERRAND_GROUPS: readonly ErrandGroupEntry[] = [
+  {
+    id: 'errand-ch2',
+    windowLabel: 'Chapter 2 Tavern Errands',
+    count: 9,
+    keyNotes:
+      'Unlocks at the start of Chapter 2 across Gariland, Dorter, Zaland, Goug, and Lionel. Send 3 generic units for maximum days to secure Great Success.',
+    notableRewards: 'Early JP, Gil, first Unexplored Lands (Wonders) & Treasures (Artefacts).',
+    checkId: 'errand-ch2',
+  },
+  {
+    id: 'errand-ch3',
+    windowLabel: 'Chapter 3 Tavern Errands (15 Pre-Orbonne + 5 Post-Orbonne)',
+    count: 20,
+    keyNotes:
+      '15 errands unlock at Chapter 3 start; 5 additional errands unlock after clearing Orbonne Monastery Vaults. Failed errands always reappear after waiting.',
+    notableRewards: 'Mid-game Treasures, Unexplored Lands, and Sound Novel unlocks in IC.',
+    checkId: 'errand-ch3',
+  },
+  {
+    id: 'errand-ch4-pre',
+    windowLabel: 'Chapter 4 Tavern Errands (Pre-Limberry)',
+    count: 35,
+    keyNotes:
+      'Massive batch of 35 errands opening across Ivalice towns at Chapter 4 start. Keep a dedicated 3-unit generic errand squad rotating while doing sidequests.',
+    notableRewards: 'Bulk of the 16 Unexplored Lands and 31 Treasures plus substantial Job JP.',
+    checkId: 'errand-ch4-pre',
+  },
+  {
+    id: 'errand-ch4-post',
+    windowLabel: 'Chapter 4 Tavern Errands (Post-Limberry)',
+    count: 28,
+    keyNotes:
+      'Final 28 standard errands unlock after clearing Limberry Castle. Finish these before crossing the Orbonne Vaults 4F Point of No Return.',
+    notableRewards: 'Completes the standard errand pool toward Knight Errand of Ivalice.',
+    checkId: 'errand-ch4-post',
+  },
+  {
+    id: 'errand-seasonal',
+    windowLabel: 'Seasonal Zodiac-Month Errands (4 Calendar-Gated)',
+    count: 4,
+    keyNotes:
+      'Only appear in their specific Zodiac month: Magick Melee (Gariland / Virgo), Zaland Melee (Zaland / Aries), Artificer\'s Contest (Goug / Sagittarius–Aries), and Yardrow Melee (Yardrow / Cancer).',
+    notableRewards: 'Required for 96/96 Great Success (Knight Errand of Ivalice Gold Trophy).',
+    checkId: 'errand-seasonal',
+  },
+  {
+    id: 'errand-titles',
+    windowLabel: 'Chronicle Milestones: 16 Wonders, 31 Treasures & 4 Sound Novels',
+    count: 51,
+    keyNotes:
+      'Total 96 Tavern Errands award all 16 Unexplored Lands (Master Adventurer), all 31 Treasures (Master Treasure Hunter), and in The Ivalice Chronicles all 4 restored & localized Sound Novels.',
+    notableRewards: 'Master Adventurer (Silver), Master Treasure Hunter (Silver), Knight Errand of Ivalice (Gold).',
+    checkId: 'errand-titles',
+  },
+];
+
+export const MONSTER_FAMILIES: readonly MonsterFamilyEntry[] = [
+  {
+    id: 'fam-chocobo',
+    family: 'Chocobo',
+    tier1: { name: 'Chocobo', commonPoach: 'Phoenix Down', rarePoach: 'Hi-Potion' },
+    tier2: { name: 'Black Chocobo', commonPoach: 'Eye Drops', rarePoach: 'X-Potion' },
+    tier3: { name: 'Red Chocobo', commonPoach: 'Remedy', rarePoach: 'Barrette (Rare Ware)' },
+    beastmasterSkill: 'Choco Esuna (Chocobo) / Choco Meteor (Black/Red Chocobo)',
+  },
+  {
+    id: 'fam-goblin',
+    family: 'Goblin',
+    tier1: { name: 'Goblin', commonPoach: 'Potion', rarePoach: 'Hi-Potion' },
+    tier2: { name: 'Black Goblin', commonPoach: 'Hi-Potion', rarePoach: 'Antidote' },
+    tier3: { name: 'Gobbledygook', commonPoach: 'Mage Masher', rarePoach: 'Ancient Sword' },
+    beastmasterSkill: 'Goblin Punch / Mutilate',
+  },
+  {
+    id: 'fam-bomb',
+    family: 'Bomb',
+    tier1: { name: 'Bomb', commonPoach: 'Flameburst Bomb', rarePoach: 'Flame Rod' },
+    tier2: { name: 'Grenade', commonPoach: 'Snowmelt Bomb', rarePoach: 'Flail of Flame' },
+    tier3: { name: 'Exploder', commonPoach: 'Spark Bomb', rarePoach: 'Flame Shield' },
+    beastmasterSkill: 'Spark / Flame Attack / Self-Destruct',
+  },
+  {
+    id: 'fam-panther',
+    family: 'Panther',
+    tier1: { name: 'Red Panther', commonPoach: 'Antidote', rarePoach: 'Battle Boots' },
+    tier2: { name: 'Coeurl', commonPoach: 'Gold Needle', rarePoach: 'Germinas Boots' },
+    tier3: { name: 'Vampire Cat', commonPoach: 'Holy Water', rarePoach: 'Catskin Bag' },
+    beastmasterSkill: 'Blaster (Petrify/Stop) / Blood Suck',
+  },
+  {
+    id: 'fam-mindflayer',
+    family: 'Mindflayer',
+    tier1: { name: 'Piscodaemon', commonPoach: 'Echo Herbs', rarePoach: 'Hi-Potion' },
+    tier2: { name: 'Squidraken', commonPoach: 'Shoulder Cape', rarePoach: 'Sleep Blade' },
+    tier3: { name: 'Mindflayer', commonPoach: 'High Ether', rarePoach: 'Vampire Cape' },
+    beastmasterSkill: 'Mind Blast / Level Blast (drops target 1 Level!)',
+  },
+  {
+    id: 'fam-skeleton',
+    family: 'Skeleton',
+    tier1: { name: 'Skeleton', commonPoach: 'Holy Water', rarePoach: 'Ether' },
+    tier2: { name: 'Bonesnatch', commonPoach: 'Hi-Potion', rarePoach: 'Partisan' },
+    tier3: { name: 'Skeletal Fiend', commonPoach: 'Mage\'s Cloak', rarePoach: 'Elven Cloak' },
+    beastmasterSkill: 'Soulbind / Aqua Soul / Ice Soul',
+  },
+  {
+    id: 'fam-ghost',
+    family: 'Ghost',
+    tier1: { name: 'Ghoul', commonPoach: 'Ether', rarePoach: 'Kunai' },
+    tier2: { name: 'Ghast', commonPoach: 'Hi-Potion', rarePoach: 'Main Gauche' },
+    tier3: { name: 'Revenant', commonPoach: 'High Ether', rarePoach: 'Mythril Gun' },
+    beastmasterSkill: 'Zombie Touch / Sleep Touch / Drain Touch',
+  },
+  {
+    id: 'fam-ahriman',
+    family: 'Ahriman',
+    tier1: { name: 'Floating Eye', commonPoach: 'Shuriken', rarePoach: 'Platinum Dagger' },
+    tier2: { name: 'Ahriman', commonPoach: 'Fuma Shuriken', rarePoach: 'Air Knife' },
+    tier3: { name: 'Plague Horror', commonPoach: 'Yagyu Darkrood', rarePoach: 'Zwill Straightblade (Rare Ware)' },
+    beastmasterSkill: 'Death Sentence / Circle / Devil\'s Gaze',
+  },
+  {
+    id: 'fam-aevis',
+    family: 'Aevis',
+    tier1: { name: 'Jura Aevis', commonPoach: 'Potion', rarePoach: 'Rubber Boots' },
+    tier2: { name: 'Steelhawk', commonPoach: 'Phoenix Down', rarePoach: 'Hunting Crossbow' },
+    tier3: { name: 'Cockatrice', commonPoach: 'Gold Needle', rarePoach: 'Featherweave Cloak' },
+    beastmasterSkill: 'Feather Bomb / Beak (Petrify)',
+  },
+  {
+    id: 'fam-treant',
+    family: 'Treant',
+    tier1: { name: 'Dryad', commonPoach: 'Eye Drops', rarePoach: 'Healing Staff (Rare Ware)' },
+    tier2: { name: 'Treant', commonPoach: 'Golden Staff', rarePoach: 'Faerie Harp (Rare Ware)' },
+    tier3: { name: 'Elder Treant', commonPoach: 'Protect Ring', rarePoach: 'Defender (Rare Ware)' },
+    beastmasterSkill: 'Calm Spirit / Spirit of Life',
+  },
+  {
+    id: 'fam-minotaur',
+    family: 'Minotaur',
+    tier1: { name: 'Wisenkin', commonPoach: 'Battle Axe', rarePoach: 'Giant\'s Axe' },
+    tier2: { name: 'Minotaur', commonPoach: 'Coral Sword', rarePoach: 'Slasher' },
+    tier3: { name: 'Sekhret', commonPoach: 'Holy Lance (Rare Ware)', rarePoach: 'Ivory Pole (Rare Ware)' },
+    beastmasterSkill: 'Titan Crush / Blow Fire',
+  },
+  {
+    id: 'fam-malboro',
+    family: 'Malboro',
+    tier1: { name: 'Malboro', commonPoach: 'Platinum Dagger', rarePoach: 'Ice Shield' },
+    tier2: { name: 'Ochu', commonPoach: 'Nu Khai Armband', rarePoach: 'Chameleon Robe' },
+    tier3: { name: 'Greater Malboro', commonPoach: 'Elixir (Rare Ware)', rarePoach: 'Omnilex (Rare Ware)' },
+    beastmasterSkill: 'Bad Breath (multi-status AoE) / Malboro Virus',
+  },
+  {
+    id: 'fam-behemoth',
+    family: 'Behemoth',
+    tier1: { name: 'Behemoth', commonPoach: 'Guardian Bracelet', rarePoach: 'Proudhide Bag' },
+    tier2: { name: 'Behemoth King', commonPoach: 'Envoûtement (Rare Ware)', rarePoach: 'Artemis Bow (Rare Ware)' },
+    tier3: { name: 'Dark Behemoth', commonPoach: 'Wizard\'s Rod', rarePoach: 'Stoneshooter (Rare Ware)' },
+    beastmasterSkill: 'Almagest / Hurricane / Gigaflare',
+  },
+  {
+    id: 'fam-dragon',
+    family: 'Dragon',
+    tier1: { name: 'Dragon', commonPoach: 'Jade Armlet', rarePoach: 'Hardscale Bag' },
+    tier2: { name: 'Blue Dragon', commonPoach: 'Cashmere', rarePoach: 'Dragon Rod (Rare Ware)' },
+    tier3: { name: 'Red Dragon', commonPoach: 'Sortilège (Rare Ware)', rarePoach: 'Dragon Whisker (Rare Ware)' },
+    beastmasterSkill: 'Ice Breath / Thunder Breath / Fire Breath (plus Nelveska stepping stone!)',
+  },
+  {
+    id: 'fam-hydra',
+    family: 'Hydra',
+    tier1: { name: 'Hydra', commonPoach: 'Blood Sword (Rare Ware)', rarePoach: 'Scorpion Tail (Rare Ware)' },
+    tier2: { name: 'Greater Hydra', commonPoach: 'Septième Sens (Rare Ware)', rarePoach: 'Rubber Suit (Rare Ware)' },
+    tier3: { name: 'Tiamat', commonPoach: 'Wyrmweave Silk (Rare Ware)', rarePoach: 'Whale Whisker (Rare Ware)' },
+    beastmasterSkill: 'Tri-Breath / Dark Whisper / Tri-Flame',
+  },
+  {
+    id: 'fam-pig',
+    family: 'Pig',
+    tier1: { name: 'Pig', commonPoach: 'Maiden\'s Kiss', rarePoach: 'Hairband (Rare Ware)' },
+    tier2: { name: 'Swine', commonPoach: 'Chantage (Rare Ware)', rarePoach: 'Nagnarok (Rare Ware)' },
+    tier3: { name: 'Wild Boar', commonPoach: 'Ribbon (Rare Ware)', rarePoach: 'Fallingstar Bag (Rare Ware)' },
+    beastmasterSkill: 'Beasts\' Whisper (revives ally with full HP at the cost of the Pig\'s life)',
+  },
+];
+
+export function buildErrandsAndZodiacSearchDocs(): SearchDocument[] {
+  const zodiacDocs: SearchDocument[] = ZODIAC_SIGNS.map((z) => ({
+    id: `search-${z.id}`,
+    kind: 'zodiac',
+    title: `${z.sign} (${z.dateRange})`,
+    subtitle: `Opposite: ${z.oppositeSign} · Good: ${z.goodSigns}`,
+    view: 'errands',
+    subTab: 'zodiac',
+    targetId: z.id,
+    badge: z.sign === 'Capricorn' || z.sign === 'Taurus' ? 'Best Ramza' : 'Zodiac',
+    keywords: `${z.sign} ${z.dateRange} ${z.oppositeSign} ${z.goodSigns} ${z.badSigns} ${z.bossRelevance ?? ''} zodiac compatibility`,
+  }));
+
+  const errandDocs: SearchDocument[] = ERRAND_GROUPS.map((e) => ({
+    id: `search-${e.id}`,
+    kind: 'errand',
+    title: e.windowLabel,
+    subtitle: `${e.count} tracked · ${e.notableRewards}`,
+    view: 'errands',
+    subTab: 'errands',
+    targetId: e.id,
+    badge: `${e.count}`,
+    keywords: `${e.windowLabel} ${e.keyNotes} ${e.notableRewards} tavern errands propositions`,
+  }));
+
+  const monsterDocs: SearchDocument[] = MONSTER_FAMILIES.map((m) => ({
+    id: `search-${m.id}`,
+    kind: 'monster-family',
+    title: `${m.family} Family (Poach & Beastmaster)`,
+    subtitle: `${m.tier1.name} / ${m.tier2.name} / ${m.tier3.name}`,
+    view: 'errands',
+    subTab: 'monsters',
+    targetId: m.id,
+    badge: 'Poach',
+    keywords: `${m.family} ${m.tier1.name} ${m.tier1.commonPoach} ${m.tier1.rarePoach} ${m.tier2.name} ${m.tier2.commonPoach} ${m.tier2.rarePoach} ${m.tier3.name} ${m.tier3.commonPoach} ${m.tier3.rarePoach} ${m.beastmasterSkill}`,
+  }));
+
+  return [...zodiacDocs, ...errandDocs, ...monsterDocs];
+}

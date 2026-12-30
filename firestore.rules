@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// Hardened standalone Firestore Security Rules for Final Fantasy Tactics Guide (fft).
+// NOTE: Do NOT overwrite the shared live Firebase project rules with a single guide's
+// standalone rules file; merge only the fft guard if deploying per-slug validation.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validPreferences(prefs) {
+      return prefs is map
+        && prefs.keys().hasAll(['theme', 'spoilerSafe', 'editionMode'])
+        && prefs.keys().hasOnly(['theme', 'spoilerSafe', 'editionMode'])
+        && prefs.theme in ['dark', 'light']
+        && prefs.spoilerSafe is bool
+        && prefs.editionMode in ['ivalice-chronicles', 'wotl', 'ps1'];
+    }
+
+    function validCheckedMap(c) {
+      return c is map
+        && c.size() <= 2000
+        && (c.size() == 0 || (
+          c.values().hasOnly([true])
+          && !('constructor' in c)
+          && !('prototype' in c)
+          && c.keys().join(',').split(',').size() == c.size()
+          && c.keys().join(',').size() <= 64000
+          && c.keys().join(',').matches('^[a-z0-9][a-z0-9_-]{0,63}(,[a-z0-9][a-z0-9_-]{0,63})*$')
+        ));
+    }
+
+    function validFftDoc(data) {
+      return data is map
+        && data.keys().hasAll([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && data.guideSlug == 'fft'
+        && validCheckedMap(data.checked)
+        && validPreferences(data.preferences)
+        && data.notes is string
+        && data.notes.toUtf8().size() <= 8000
+        && data.clientUpdatedAt is int
+        && data.clientUpdatedAt >= 0
+        && data.clientUpdatedAt <= 8640000000000000
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/guides/fft {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFftDoc(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

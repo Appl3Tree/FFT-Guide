@@ -1,0 +1,184 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as esbuild from 'esbuild';
+import ts from 'typescript';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, '..');
+const requireDist = process.argv.includes('--dist');
+
+const errors = [];
+function check(cond, msg) {
+  if (!cond) errors.push(msg);
+}
+
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fft-audit-data-'));
+const outfile = path.join(tempDir, 'bundle.mjs');
+
+try {
+  await esbuild.build({
+    stdin: {
+      contents: `
+        export * from './src/data/walkthrough.ts';
+        export * from './src/data/trophiesAndEditions.ts';
+        export * from './src/data/jobsAndMechanics.ts';
+        export * from './src/data/midlightAndSecrets.ts';
+        export * from './src/data/errandsAndZodiac.ts';
+        export * from './src/data/bestiaryEncyclopedia.ts';
+        export * from './src/data/bestiaryMeta.ts';
+        export * from './src/data/itemsAndPoachingEncyclopedia.ts';
+        export * from './src/data/itemsMeta.ts';
+        export * from './src/data/referenceMeta.ts';
+        export * from './src/data/progressIds.ts';
+      `,
+      resolveDir: root,
+      loader: 'ts',
+    },
+    bundle: true,
+    outfile,
+    format: 'esm',
+    platform: 'node',
+    target: 'node20',
+  });
+
+  const d = await import(pathToFileURL(outfile).href);
+  const keyRe = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+
+  check(d.WALKTHROUGH_STEPS.length === 20, `Expected 20 WALKTHROUGH_STEPS, got ${d.WALKTHROUGH_STEPS.length}`);
+  check(d.FFT_JOBS.length === 22, `Expected 22 FFT_JOBS (20 std + 2 WotL), got ${d.FFT_JOBS.length}`);
+  check(d.MIDLIGHT_FLOORS.length === 10, `Expected 10 MIDLIGHT_FLOORS, got ${d.MIDLIGHT_FLOORS.length}`);
+  check(d.SECRET_RECRUITS.length === 7, `Expected 7 SECRET_RECRUITS, got ${d.SECRET_RECRUITS.length}`);
+  check(d.ZODIAC_SIGNS.length === 13, `Expected 13 ZODIAC_SIGNS, got ${d.ZODIAC_SIGNS.length}`);
+  check(d.ERRAND_GROUPS.length === 6, `Expected 6 ERRAND_GROUPS, got ${d.ERRAND_GROUPS.length}`);
+  check(d.MONSTER_FAMILIES.length === 16, `Expected 16 MONSTER_FAMILIES, got ${d.MONSTER_FAMILIES.length}`);
+  check(d.ACHIEVEMENTS.length === 50, `Expected 50 ACHIEVEMENTS, got ${d.ACHIEVEMENTS.length}`);
+  check(d.EDITION_DELTAS.length === 8, `Expected 8 EDITION_DELTAS, got ${d.EDITION_DELTAS.length}`);
+
+  const xboxTotal = d.ACHIEVEMENTS.reduce((s, a) => s + (a.xboxGamerscore ?? 0), 0);
+  check(xboxTotal === 1000, `Expected Xbox Gamerscore sum = 1000G, got ${xboxTotal}G`);
+
+  check(d.BESTIARY_META.totalEntries === d.BESTIARY_ENCYCLOPEDIA.length, 'BESTIARY_META.totalEntries mismatch');
+  check(d.ITEMS_META.totalEntries === d.GEAR_AND_POACH_ITEMS.length, 'ITEMS_META.totalEntries mismatch');
+
+  // 100% inline Bestiary linkage check
+  const bestiaryIds = new Set(d.BESTIARY_ENCYCLOPEDIA.map((b) => b.id));
+  const linked = new Set();
+  for (const step of d.WALKTHROUGH_STEPS) {
+    for (const eid of step.linkedEnemyIds ?? []) {
+      check(bestiaryIds.has(eid), `Broken linkedEnemyId '${eid}' on ${step.id}`);
+      linked.add(eid);
+    }
+  }
+  check(linked.size === bestiaryIds.size, `Expected 100% (${bestiaryIds.size}) Bestiary inline-linked, got ${linked.size}`);
+
+  // Progress ID safety & Story <= Platinum <= True 100%
+  const allSet = new Set(d.ALL_PROGRESS_IDS);
+  check(allSet.size === d.ALL_PROGRESS_IDS.length, 'Duplicate IDs in ALL_PROGRESS_IDS');
+  for (const id of d.ALL_PROGRESS_IDS) check(keyRe.test(id), `Invalid Firestore checkId: '${id}'`);
+  const platSet = new Set(d.PLATINUM_IDS);
+  for (const id of d.STORY_IDS) check(platSet.has(id), `STORY_ID '${id}' missing from PLATINUM_IDS`);
+  for (const id of d.PLATINUM_IDS) check(allSet.has(id), `PLATINUM_ID '${id}' missing from TRUE_100_IDS`);
+  for (const step of d.WALKTHROUGH_STEPS) {
+    for (const p of step.pickups) check(allSet.has(p.id), `Step pickup '${p.id}' missing from ALL_PROGRESS_IDS`);
+  }
+
+  // Pure-leaf encyclopedia check
+  function listRuntimeImports(relPath) {
+    const src = fs.readFileSync(path.join(root, relPath), 'utf8');
+    const sf = ts.createSourceFile(relPath, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+    const out = [];
+    sf.forEachChild((node) => {
+      if (ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly && ts.isStringLiteral(node.moduleSpecifier)) {
+        const named = node.importClause?.namedBindings;
+        if (named && ts.isNamedImports(named) && named.elements.every((el) => el.isTypeOnly)) return;
+        out.push(node.moduleSpecifier.text);
+      }
+    });
+    return out;
+  }
+
+  for (const leaf of [
+    'src/data/jobsAndMechanics.ts',
+    'src/data/midlightAndSecrets.ts',
+    'src/data/errandsAndZodiac.ts',
+    'src/data/bestiaryEncyclopedia.ts',
+    'src/data/itemsAndPoachingEncyclopedia.ts',
+  ]) {
+    const imps = listRuntimeImports(leaf);
+    check(imps.length === 0, `Leaf violation: ${leaf} has runtime imports [${imps.join(', ')}]`);
+  }
+
+  // Zero inline styles / unsafe sinks scan
+  function walk(dir) {
+    const res = [];
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) res.push(...walk(full));
+      else if (/\.(ts|tsx|css|html)$/.test(ent.name)) res.push(full);
+    }
+    return res;
+  }
+  for (const fp of walk(path.join(root, 'src'))) {
+    const rel = path.relative(root, fp);
+    const txt = fs.readFileSync(fp, 'utf8');
+    check(!/dangerouslySetInnerHTML/.test(txt), `Unsafe sink dangerouslySetInnerHTML in ${rel}`);
+    check(!/\bstyle\s*=\s*\{/.test(txt), `Inline style={} in ${rel}`);
+    check(!/\.style(?:\?\.|\.)/.test(txt), `DOM .style mutation in ${rel}`);
+  }
+
+  // Post-build dist check (strict CSP + AST 0 B cold-load)
+  const distDir = path.join(root, 'dist');
+  const distIndex = path.join(distDir, 'index.html');
+  const dist404 = path.join(distDir, '404.html');
+  if (requireDist && !fs.existsSync(distIndex)) errors.push('--dist specified but dist/index.html missing');
+  if (fs.existsSync(distIndex)) {
+    const idxBuf = fs.readFileSync(distIndex);
+    const idxHtml = idxBuf.toString('utf8');
+    check(fs.existsSync(dist404) && idxBuf.equals(fs.readFileSync(dist404)), 'dist/404.html missing/mismatched');
+    const cspMatch = idxHtml.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content="([^"]+)"[^>]*>/i);
+    check(Boolean(cspMatch), 'Post-build CSP missing');
+    if (cspMatch) {
+      const csp = cspMatch[1];
+      check(!csp.includes('__CSP__') && !/unsafe-inline|unsafe-eval/i.test(csp), `Unsafe CSP: ${csp}`);
+      check(/style-src\s+'self'/.test(csp) && /font-src\s+'self'/.test(csp), 'CSP missing self directives');
+    }
+    const forbidden = ['firebase', 'encyclopedia-bestiary', 'encyclopedia-items', 'encyclopedia-reference'];
+    for (const ch of forbidden) {
+      for (const m of idxHtml.matchAll(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi)) {
+        check(!new RegExp(ch, 'i').test(m[0]), `Cold-load modulepreload references '${ch}'`);
+      }
+    }
+    if (requireDist) {
+      const assets = fs.readdirSync(path.join(distDir, 'assets'));
+      for (const reqLazy of ['encyclopedia-bestiary', 'encyclopedia-items', 'encyclopedia-reference']) {
+        check(assets.some((f) => f.startsWith(`${reqLazy}-`) && f.endsWith('.js')), `Missing lazy chunk '${reqLazy}'`);
+      }
+      for (const entryJs of assets.filter((f) => f.startsWith('index-') && f.endsWith('.js'))) {
+        const code = fs.readFileSync(path.join(distDir, 'assets', entryJs), 'utf8');
+        const sf = ts.createSourceFile(entryJs, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
+        const staticImports = [];
+        sf.forEachChild((node) => {
+          if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+            staticImports.push(node.moduleSpecifier.text);
+          }
+        });
+        for (const ch of forbidden) {
+          check(!staticImports.some((spec) => spec.toLowerCase().includes(ch)), `${entryJs} statically imports '${ch}'`);
+        }
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error(`[audit:data] FAIL (${errors.length} issues):`);
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+  console.log(
+    `[audit:data] PASS — ${d.ALL_PROGRESS_IDS.length} progress IDs, ${d.WALKTHROUGH_STEPS.length} stops, ${d.FFT_JOBS.length} Jobs, ${d.MIDLIGHT_FLOORS.length} Midlight Floors, ${d.SECRET_RECRUITS.length} Secret Recruits, ${d.MONSTER_FAMILIES.length} Monster Families, ${d.ACHIEVEMENTS.length} Trophies (${xboxTotal}G), ${d.BESTIARY_ENCYCLOPEDIA.length} Bestiary (100% inline), ${d.GEAR_AND_POACH_ITEMS.length} Armory/Poach items, 0 inline styles, pure leaf chunks.`,
+  );
+} finally {
+  fs.rmSync(tempDir, { recursive: true, force: true });
+}

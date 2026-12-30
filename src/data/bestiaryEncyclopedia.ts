@@ -1,0 +1,858 @@
+import type { BestiaryEntry, SearchDocument } from '../types/guide';
+
+/**
+ * Pure leaf encyclopedia (ZERO runtime imports) — isolated into 0 B cold-load `encyclopedia-bestiary` chunk.
+ * 100% inline-linked across all 20 chronological walkthrough stops.
+ */
+export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
+  {
+    "id": "en-boss-dorter-slums",
+    "name": "Dorter Slums Ambush (Black Mages & High-Ground Archer)",
+    "category": "boss",
+    "location": "Merchant City of Dorter -> Sand Rat's Sietch -> Brigands' Den",
+    "zodiac": "Mixed",
+    "keySkills": "Instant-cast rooftop Archer sniping and multi-target Black Magick.",
+    "tactics": "Send Ramza and a fast melee unit up the stairs to silence the rooftop Archer while your mage counters the alley casters.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-ch1-wiegraf",
+    "name": "Wiegraf Folles (White Knight)",
+    "category": "boss",
+    "location": "Lenalian Plateau -> Fovoham Windflats -> Ziekden Fortress",
+    "zodiac": "Virgo",
+    "keySkills": "Swordskill Judgment Blade (Stop) and Hallowed Bolt from range.",
+    "tactics": "Focus exclusively on Wiegraf; reducing him to critical HP ends the battle immediately.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-ch1-argath",
+    "name": "Argath Thadalfus",
+    "category": "boss",
+    "location": "Lenalian Plateau -> Fovoham Windflats -> Ziekden Fortress",
+    "zodiac": "Virgo",
+    "keySkills": "High-ground Black Mages and Crossbow focus fire.",
+    "tactics": "Defeating Argath ends the battle immediately; rush up the central ramp with Haste or ranged spells.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-golgollada-gaffgarion",
+    "name": "Gaffgarion (Fell Knight)",
+    "category": "boss",
+    "location": "Clockwork City of Goug -> Balias Swale -> Golgollada Gallows",
+    "zodiac": "Virgo",
+    "keySkills": "Shadowblade (HP drain) from range while your squad is split.",
+    "stealOrPoach": "Steal or Rend his sword to disable Shadowblade completely.",
+    "tactics": "Disarm Gaffgarion first, then neutralize the Time Mages and Archers.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-lionel-gaffgarion",
+    "name": "Gaffgarion (Lionel Castle Gates)",
+    "category": "boss",
+    "location": "Lionel Castle, Castle Gates -> Lionel Castle, Oratory",
+    "zodiac": "Virgo",
+    "keySkills": "Traps Ramza in a 1v1 duel behind the closed castle gate.",
+    "stealOrPoach": "Steal or Rend Blood Sword / weapon to shut down Shadowblade.",
+    "tactics": "Pull the gate switch to let allies flood in, or disarm Gaffgarion and burst him down.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-lionel-guardian",
+    "name": "Cúchulainn, the Impure (Cardinal Delacroix)",
+    "spoilerSafeName": "Lionel Castle Boss (Lucavi Guardian)",
+    "category": "lucavi",
+    "location": "Lionel Castle, Castle Gates -> Lionel Castle, Oratory",
+    "zodiac": "Scorpio",
+    "keySkills": "Bio spells (Toad/Petrify/Poison) and Nightmare (Sleep/Doom) in AoE.",
+    "tactics": "Spread your formation so AoE Bio/Nightmare only hits one target; burst with Holy, high-PA Monks, or Agrias Holy Sword.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-lesalia-zalmour",
+    "name": "Inquisitor Zalmour Lucianada",
+    "category": "boss",
+    "location": "Mining Town of Gollund -> Royal City of Lesalia, Postern",
+    "zodiac": "Gemini",
+    "keySkills": "Arise/Cura support and flanking Knights/Monks.",
+    "tactics": "Focus fire on Zalmour; his defeat ends the fight immediately.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-orbonne-izlude",
+    "name": "Izlude Tingel (Knight Blade)",
+    "category": "boss",
+    "location": "Monastery Vaults 2F -> 3F -> 1F",
+    "zodiac": "Pisces",
+    "keySkills": "High-damage Jump attacks and narrow bookshelf choke points.",
+    "tactics": "Defeating Izlude ends 1F immediately; burst him while he is grounded between Jumps.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-riovanes-wiegraf",
+    "name": "Wiegraf Folles (1v1 Duel)",
+    "category": "boss",
+    "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
+    "zodiac": "Virgo",
+    "keySkills": "High-damage Swordskills in an isolated 1v1 duel with no allies.",
+    "tactics": "Kite Wiegraf while stacking Tailwind to 50 Speed, then stack Focus to 1-shot him so your stats carry into Phase 2.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-riovanes-guardian",
+    "name": "Belias, the Gigas (Wiegraf Lucavi)",
+    "spoilerSafeName": "Riovanes Keep Boss (Lucavi Guardian)",
+    "category": "lucavi",
+    "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
+    "zodiac": "Virgo",
+    "keySkills": "Cyclops AoE summon + three Archaeodaemon escorts.",
+    "tactics": "Focus all fire on the boss—defeating it ends the fight even if the escorts survive.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-riovanes-roof",
+    "name": "Marquis Elmdore, Celia & Lettie (Rooftop)",
+    "category": "boss",
+    "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
+    "zodiac": "Gemini / Virgo / Libra",
+    "keySkills": "Assassins can Stop, Shadowstitch, or instant-KO Rapha before you act.",
+    "tactics": "Reducing Elmdore, Celia, OR Lettie to critical HP ends the battle immediately—burst Celia or Lettie on turn 1.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-bervenia-meliadoul",
+    "name": "Meliadoul Tengille (Divine Knight)",
+    "category": "boss",
+    "location": "Dugeura Pass -> Free City of Bervenia -> Finnath Creek",
+    "zodiac": "Sagittarius",
+    "keySkills": "Crush Armor/Weapon abilities permanently shatter equipped gear.",
+    "stealOrPoach": "Equip Safeguard (Maintenance) on frontline units or Rend her sword.",
+    "tactics": "Defeating Meliadoul ends the fight; disable her weapon or nuke from range.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-beddha-barich",
+    "name": "Barich Fendsor (Machinist)",
+    "category": "boss",
+    "location": "Zeltennia Church -> Beddha Sandwaste -> Fort Besselat (South/North/Sluice)",
+    "zodiac": "Aries",
+    "keySkills": "Long-range gun shots and status ailments.",
+    "tactics": "Focus Barich directly to finish the battle quickly.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-nelveska-construct7",
+    "name": "Construct 7 (Worker 7)",
+    "category": "boss",
+    "location": "Nelveska Temple",
+    "zodiac": "Virgo",
+    "keySkills": "High HP, Dispose beam (self-damaging), and one automatic Reraise.",
+    "tactics": "Disable or Chicken the escorts and stall Construct 7 until both (1,2) Escutcheon (II) and (5,2) Javelin \"II\" are secured.",
+    "recovery": "permanent-missable"
+  },
+  {
+    "id": "en-boss-limberry-elmdore",
+    "name": "Marquis Messam Elmdore (Arc Knight)",
+    "category": "boss",
+    "location": "Mount Germinas -> Lake Poescas -> Limberry Castle (Gates -> Keep -> Undercroft)",
+    "zodiac": "Gemini",
+    "keySkills": "Shirahadori (Blade Grasp) blocks steals; Muramasa/Vampire inflicts Blood Suck & Confuse.",
+    "stealOrPoach": "Steal Genji Gloves, Genji Armor, Genji Helm, Genji Shield, Masamune (NA PS1 & IC Enhanced ONLY; WotL has Safeguard). Learn Ultima on Ramza from Celia/Lettie.",
+    "tactics": "Drop Elmdore's Bravery with Chicken/Intimidate so Shirahadori stops blocking steals, strip all 5 Genji/Masamune pieces, and let Ramza tank one Ultima cast.",
+    "recovery": "permanent-missable"
+  },
+  {
+    "id": "en-boss-limberry-guardian",
+    "name": "Zalera, the Death Seraph (Elmdore Lucavi)",
+    "spoilerSafeName": "Limberry Undercroft Boss (Lucavi Guardian)",
+    "category": "lucavi",
+    "location": "Mount Germinas -> Lake Poescas -> Limberry Castle (Gates -> Keep -> Undercroft)",
+    "zodiac": "Gemini",
+    "keySkills": "Status-heavy Ja/Nightmare spells and Skeleton reinforcements.",
+    "tactics": "Ignore the undead escorts and focus all Swordskills and Holy casts directly on the boss.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-eagrose-guardian",
+    "name": "Adrammelech, the Wroth (Dycedarg Lucavi)",
+    "spoilerSafeName": "Eagrose Keep Boss (Lucavi Guardian)",
+    "category": "lucavi",
+    "location": "Eagrose Castle, Keep -> Mullonde (Monastery, Hall, Chapel)",
+    "zodiac": "Capricorn",
+    "keySkills": "High-damage Bolt/Dark magic and Confuse/Petrify statuses.",
+    "tactics": "Spread your formation and burst with Orlandeau and Ramza before status ailments snowball.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-midlight-serpentarius",
+    "name": "Elidibus (Serpentarius Lucavi)",
+    "spoilerSafeName": "Floor 10 END Boss (Serpentarius)",
+    "category": "lucavi",
+    "location": "Midlight's Deep (NOISSIM / The Crevasse -> END / Terminus)",
+    "zodiac": "Serpentarius",
+    "keySkills": "Massive-AoE Zodiark summon, Midgar Swarm, and Apanda escorts.",
+    "stealOrPoach": "Learn Zodiark by having a Summoner survive his Zodiark cast (1 Summoner learns per cast).",
+    "tactics": "Keep Byblos healed, bait Zodiark onto your Summoner (remember: leave 1 MP for Mana Shield), loot Chaos Blade & Chirijiraden, then finish the boss.",
+    "recovery": "version-specific"
+  },
+  {
+    "id": "en-boss-mullonde-guardian",
+    "name": "Hashmal, Bringer of Order (Folmarv Lucavi)",
+    "spoilerSafeName": "Mullonde Boss (Lucavi Guardian)",
+    "category": "lucavi",
+    "location": "Orbonne Vaults 4F–5F -> Necrohol of Mullonde -> Airship Graveyard",
+    "zodiac": "Leo",
+    "keySkills": "Quake, Meteor, and Tornado AoE spells.",
+    "tactics": "Spread units to avoid multi-target Meteor/Quake and focus-fire with Orlandeau and Ramza.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-boss-airship-final",
+    "name": "Ultima / Altima, the High Seraph (Saint Ajora)",
+    "spoilerSafeName": "Final Boss (Phases 1–2)",
+    "category": "lucavi",
+    "location": "Orbonne Vaults 4F–5F -> Necrohol of Mullonde -> Airship Graveyard",
+    "zodiac": "Virgo",
+    "keySkills": "Grand Cross (random multi-status AoE), Ultima, and All-Ultima across two consecutive phases.",
+    "tactics": "Equip status immunity (Ribbon/Japa Mala) to laugh off Grand Cross, ignore the Ultima Demons, and burn both phases down with Swordskills, Dual Wield, or Holy.",
+    "recovery": "episode-gated"
+  },
+  {
+    "id": "en-mon-chocobo",
+    "name": "Chocobo (Chocobo T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Choco Esuna (Chocobo) / Choco Meteor (Black/Red Chocobo)",
+    "stealOrPoach": "Common Poach: Phoenix Down · Rare Poach (~1/8): Hi-Potion",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-black-chocobo",
+    "name": "Black Chocobo (Chocobo T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Choco Esuna (Chocobo) / Choco Meteor (Black/Red Chocobo)",
+    "stealOrPoach": "Common Poach: Eye Drops · Rare Poach (~1/8): X-Potion",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-red-chocobo",
+    "name": "Red Chocobo (Chocobo T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Choco Esuna (Chocobo) / Choco Meteor (Black/Red Chocobo)",
+    "stealOrPoach": "Common Poach: Remedy · Rare Poach (~1/8): Barrette (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-goblin",
+    "name": "Goblin (Goblin T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Goblin Punch / Mutilate",
+    "stealOrPoach": "Common Poach: Potion · Rare Poach (~1/8): Hi-Potion",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-black-goblin",
+    "name": "Black Goblin (Goblin T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Goblin Punch / Mutilate",
+    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach (~1/8): Antidote",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-gobbledygook",
+    "name": "Gobbledygook (Goblin T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Goblin Punch / Mutilate",
+    "stealOrPoach": "Common Poach: Mage Masher · Rare Poach (~1/8): Ancient Sword",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-bomb",
+    "name": "Bomb (Bomb T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Spark / Flame Attack / Self-Destruct",
+    "stealOrPoach": "Common Poach: Flameburst Bomb · Rare Poach (~1/8): Flame Rod",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-grenade",
+    "name": "Grenade (Bomb T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Spark / Flame Attack / Self-Destruct",
+    "stealOrPoach": "Common Poach: Snowmelt Bomb · Rare Poach (~1/8): Flail of Flame",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-exploder",
+    "name": "Exploder (Bomb T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Spark / Flame Attack / Self-Destruct",
+    "stealOrPoach": "Common Poach: Spark Bomb · Rare Poach (~1/8): Flame Shield",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-red-panther",
+    "name": "Red Panther (Panther T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Blaster (Petrify/Stop) / Blood Suck",
+    "stealOrPoach": "Common Poach: Antidote · Rare Poach (~1/8): Battle Boots",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-coeurl",
+    "name": "Coeurl (Panther T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Blaster (Petrify/Stop) / Blood Suck",
+    "stealOrPoach": "Common Poach: Gold Needle · Rare Poach (~1/8): Germinas Boots",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-vampire-cat",
+    "name": "Vampire Cat (Panther T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Blaster (Petrify/Stop) / Blood Suck",
+    "stealOrPoach": "Common Poach: Holy Water · Rare Poach (~1/8): Catskin Bag",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-piscodaemon",
+    "name": "Piscodaemon (Mindflayer T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Mind Blast / Level Blast (drops target 1 Level!)",
+    "stealOrPoach": "Common Poach: Echo Herbs · Rare Poach (~1/8): Hi-Potion",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-squidraken",
+    "name": "Squidraken (Mindflayer T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Mind Blast / Level Blast (drops target 1 Level!)",
+    "stealOrPoach": "Common Poach: Shoulder Cape · Rare Poach (~1/8): Sleep Blade",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-mindflayer",
+    "name": "Mindflayer (Mindflayer T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Mind Blast / Level Blast (drops target 1 Level!)",
+    "stealOrPoach": "Common Poach: High Ether · Rare Poach (~1/8): Vampire Cape",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-skeleton",
+    "name": "Skeleton (Skeleton T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Soulbind / Aqua Soul / Ice Soul",
+    "stealOrPoach": "Common Poach: Holy Water · Rare Poach (~1/8): Ether",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-bonesnatch",
+    "name": "Bonesnatch (Skeleton T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Soulbind / Aqua Soul / Ice Soul",
+    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach (~1/8): Partisan",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-skeletal-fiend",
+    "name": "Skeletal Fiend (Skeleton T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Soulbind / Aqua Soul / Ice Soul",
+    "stealOrPoach": "Common Poach: Mage's Cloak · Rare Poach (~1/8): Elven Cloak",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-ghoul",
+    "name": "Ghoul (Ghost T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Zombie Touch / Sleep Touch / Drain Touch",
+    "stealOrPoach": "Common Poach: Ether · Rare Poach (~1/8): Kunai",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-ghast",
+    "name": "Ghast (Ghost T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Zombie Touch / Sleep Touch / Drain Touch",
+    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach (~1/8): Main Gauche",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-revenant",
+    "name": "Revenant (Ghost T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Zombie Touch / Sleep Touch / Drain Touch",
+    "stealOrPoach": "Common Poach: High Ether · Rare Poach (~1/8): Mythril Gun",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-floating-eye",
+    "name": "Floating Eye (Ahriman T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Death Sentence / Circle / Devil's Gaze",
+    "stealOrPoach": "Common Poach: Shuriken · Rare Poach (~1/8): Platinum Dagger",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-ahriman",
+    "name": "Ahriman (Ahriman T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Death Sentence / Circle / Devil's Gaze",
+    "stealOrPoach": "Common Poach: Fuma Shuriken · Rare Poach (~1/8): Air Knife",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-plague-horror",
+    "name": "Plague Horror (Ahriman T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Death Sentence / Circle / Devil's Gaze",
+    "stealOrPoach": "Common Poach: Yagyu Darkrood · Rare Poach (~1/8): Zwill Straightblade (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-jura-aevis",
+    "name": "Jura Aevis (Aevis T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Feather Bomb / Beak (Petrify)",
+    "stealOrPoach": "Common Poach: Potion · Rare Poach (~1/8): Rubber Boots",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-steelhawk",
+    "name": "Steelhawk (Aevis T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Feather Bomb / Beak (Petrify)",
+    "stealOrPoach": "Common Poach: Phoenix Down · Rare Poach (~1/8): Hunting Crossbow",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-cockatrice",
+    "name": "Cockatrice (Aevis T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Feather Bomb / Beak (Petrify)",
+    "stealOrPoach": "Common Poach: Gold Needle · Rare Poach (~1/8): Featherweave Cloak",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-dryad",
+    "name": "Dryad (Treant T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Calm Spirit / Spirit of Life",
+    "stealOrPoach": "Common Poach: Eye Drops · Rare Poach (~1/8): Healing Staff (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-treant",
+    "name": "Treant (Treant T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Calm Spirit / Spirit of Life",
+    "stealOrPoach": "Common Poach: Golden Staff · Rare Poach (~1/8): Faerie Harp (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-elder-treant",
+    "name": "Elder Treant (Treant T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Calm Spirit / Spirit of Life",
+    "stealOrPoach": "Common Poach: Protect Ring · Rare Poach (~1/8): Defender (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-wisenkin",
+    "name": "Wisenkin (Minotaur T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Titan Crush / Blow Fire",
+    "stealOrPoach": "Common Poach: Battle Axe · Rare Poach (~1/8): Giant's Axe",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-minotaur",
+    "name": "Minotaur (Minotaur T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Titan Crush / Blow Fire",
+    "stealOrPoach": "Common Poach: Coral Sword · Rare Poach (~1/8): Slasher",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-sekhret",
+    "name": "Sekhret (Minotaur T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Titan Crush / Blow Fire",
+    "stealOrPoach": "Common Poach: Holy Lance (Rare Ware) · Rare Poach (~1/8): Ivory Pole (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-malboro",
+    "name": "Malboro (Malboro T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
+    "stealOrPoach": "Common Poach: Platinum Dagger · Rare Poach (~1/8): Ice Shield",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-ochu",
+    "name": "Ochu (Malboro T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
+    "stealOrPoach": "Common Poach: Nu Khai Armband · Rare Poach (~1/8): Chameleon Robe",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-greater-malboro",
+    "name": "Greater Malboro (Malboro T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
+    "stealOrPoach": "Common Poach: Elixir (Rare Ware) · Rare Poach (~1/8): Omnilex (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-behemoth",
+    "name": "Behemoth (Behemoth T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Almagest / Hurricane / Gigaflare",
+    "stealOrPoach": "Common Poach: Guardian Bracelet · Rare Poach (~1/8): Proudhide Bag",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-behemoth-king",
+    "name": "Behemoth King (Behemoth T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Almagest / Hurricane / Gigaflare",
+    "stealOrPoach": "Common Poach: Envoûtement (Rare Ware) · Rare Poach (~1/8): Artemis Bow (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-dark-behemoth",
+    "name": "Dark Behemoth (Behemoth T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Almagest / Hurricane / Gigaflare",
+    "stealOrPoach": "Common Poach: Wizard's Rod · Rare Poach (~1/8): Stoneshooter (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-dragon",
+    "name": "Dragon (Dragon T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Ice Breath / Thunder Breath / Fire Breath (plus Nelveska stepping stone!)",
+    "stealOrPoach": "Common Poach: Jade Armlet · Rare Poach (~1/8): Hardscale Bag",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-blue-dragon",
+    "name": "Blue Dragon (Dragon T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Ice Breath / Thunder Breath / Fire Breath (plus Nelveska stepping stone!)",
+    "stealOrPoach": "Common Poach: Cashmere · Rare Poach (~1/8): Dragon Rod (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-red-dragon",
+    "name": "Red Dragon (Dragon T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Ice Breath / Thunder Breath / Fire Breath (plus Nelveska stepping stone!)",
+    "stealOrPoach": "Common Poach: Sortilège (Rare Ware) · Rare Poach (~1/8): Dragon Whisker (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-hydra",
+    "name": "Hydra (Hydra T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Tri-Breath / Dark Whisper / Tri-Flame",
+    "stealOrPoach": "Common Poach: Blood Sword (Rare Ware) · Rare Poach (~1/8): Scorpion Tail (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-greater-hydra",
+    "name": "Greater Hydra (Hydra T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Tri-Breath / Dark Whisper / Tri-Flame",
+    "stealOrPoach": "Common Poach: Septième Sens (Rare Ware) · Rare Poach (~1/8): Rubber Suit (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-tiamat",
+    "name": "Tiamat (Hydra T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Tri-Breath / Dark Whisper / Tri-Flame",
+    "stealOrPoach": "Common Poach: Wyrmweave Silk (Rare Ware) · Rare Poach (~1/8): Whale Whisker (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-pig",
+    "name": "Pig (Pig T1)",
+    "category": "monster",
+    "location": "Chapter 1–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Beasts' Whisper (revives ally with full HP at the cost of the Pig's life)",
+    "stealOrPoach": "Common Poach: Maiden's Kiss · Rare Poach (~1/8): Hairband (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-swine",
+    "name": "Swine (Pig T2)",
+    "category": "monster",
+    "location": "Chapter 2–4 Random Maps & Story Skirmishes",
+    "keySkills": "Beastmaster adjacent skill: Beasts' Whisper (revives ally with full HP at the cost of the Pig's life)",
+    "stealOrPoach": "Common Poach: Chantage (Rare Ware) · Rare Poach (~1/8): Nagnarok (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-mon-wild-boar",
+    "name": "Wild Boar (Pig T3)",
+    "category": "monster",
+    "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
+    "keySkills": "Beastmaster adjacent skill: Beasts' Whisper (revives ally with full HP at the cost of the Pig's life)",
+    "stealOrPoach": "Common Poach: Ribbon (Rare Ware) · Rare Poach (~1/8): Fallingstar Bag (Rare Ware)",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-squire",
+    "name": "Enemy Squire",
+    "category": "human-unit",
+    "location": "Ch. 1–4 (Gariland / Mandalia)",
+    "keySkills": "Stone, Rush, Focus",
+    "tactics": "Early gear steals",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-chemist",
+    "name": "Enemy Chemist",
+    "category": "human-unit",
+    "location": "Ch. 1–4 (Gariland / Dorter)",
+    "keySkills": "Throw Item (Potion/Phoenix Down)",
+    "tactics": "Eliminate first to stop revives!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-archer",
+    "name": "Enemy Archer",
+    "category": "human-unit",
+    "location": "Ch. 1–4 (Dorter / Ziekden)",
+    "keySkills": "Aim +2..+7 from high ground",
+    "tactics": "Dorter rooftop archers are Ch. 1’s first wall!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-black-mage",
+    "name": "Enemy Black Mage",
+    "category": "human-unit",
+    "location": "Ch. 1–4 (Dorter / Zaland)",
+    "keySkills": "Fire/Blizzard/Thunder/Fira/Firaga",
+    "tactics": "Interrupt slow charge times with high speed!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-knight",
+    "name": "Enemy Knight",
+    "category": "human-unit",
+    "location": "Ch. 1–4 (Ziekden / Golgollada)",
+    "keySkills": "Arts of War (Rend Armor/Weapon/Shield)",
+    "tactics": "Equip Safeguard or burst before gear breaks!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-thief",
+    "name": "Enemy Thief",
+    "category": "human-unit",
+    "location": "Ch. 1–4 (Brigands’ Den / Dorter)",
+    "keySkills": "Steal Heart (Charm!), Steal Equipment",
+    "tactics": "Watch Steal Heart on opposite-sex units!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-white-mage",
+    "name": "Enemy White Mage",
+    "category": "human-unit",
+    "location": "Ch. 1–4 (Lenalian / Lionel)",
+    "keySkills": "Cure/Cura/Protect/Shell/Raise",
+    "tactics": "Focus down or Silence before Raise fires.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-monk",
+    "name": "Enemy Monk",
+    "category": "human-unit",
+    "location": "Ch. 2–4 (Balias / Riovanes)",
+    "keySkills": "Aurablast, Shockwave, Revive, Chakra",
+    "tactics": "Dangerous melee + ranged Earth/Shockwave.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-time-mage",
+    "name": "Enemy Time Mage",
+    "category": "human-unit",
+    "location": "Ch. 2–4 (Lionel / Orbonne)",
+    "keySkills": "Haste, Slow, Stop, Immobilize, Meteor",
+    "tactics": "Dispel Haste or kill before Stop lands.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-mystic",
+    "name": "Enemy Mystic",
+    "category": "human-unit",
+    "location": "Ch. 2–4 (Golgollada / Yuguewood)",
+    "keySkills": "Induration (Petrify), Silence, Sleep, Invigoration",
+    "tactics": "Bring Jade Armlet / Esuna against Petrify!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-geomancer",
+    "name": "Enemy Geomancer",
+    "category": "human-unit",
+    "location": "Ch. 2–4 (Orbonne / Yardrow)",
+    "keySkills": "Instant status Geomancy (Stop/Silence/Toad)",
+    "tactics": "Zero-charge range-5 status pokes.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-dragoon",
+    "name": "Enemy Dragoon",
+    "category": "human-unit",
+    "location": "Ch. 3–4 (Grogh / Fort Besselat)",
+    "keySkills": "Jump (invulnerable while airborne)",
+    "tactics": "Check CT list to step out of Jump landing tile!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-orator",
+    "name": "Enemy Orator",
+    "category": "human-unit",
+    "location": "Ch. 3–4 (Yardrow / Bervenia)",
+    "keySkills": "Entice, Mimic Darlavon (Sleep), Guns",
+    "tactics": "Watch for Mythril/Magick Guns at range 8!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-summoner",
+    "name": "Enemy Summoner",
+    "category": "human-unit",
+    "location": "Ch. 3–4 & Midlight’s Deep END",
+    "keySkills": "Bahamut, Odin, Lich, Cyclops (IC END: 25% Zodiark!)",
+    "tactics": "In IC Enhanced, END random Summoners teach Zodiark!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-samurai",
+    "name": "Enemy Samurai",
+    "category": "human-unit",
+    "location": "Ch. 3–4 & Midlight’s Deep",
+    "keySkills": "Iaido (instant AoE), Shirahadori",
+    "tactics": "Use Magick/Guns to bypass Shirahadori!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-ninja",
+    "name": "Enemy Ninja",
+    "category": "human-unit",
+    "location": "Ch. 3–4 & Midlight’s Deep (Lv.95+ Catch!)",
+    "keySkills": "Dual Wield, Throw (Masamune/Chirijiraden/Chaos Blade!)",
+    "tactics": "Equip Sticky Fingers on high-Brave unit at Lv.95+!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-arithmetician",
+    "name": "Enemy Arithmetician",
+    "category": "human-unit",
+    "location": "Ch. 4 Random Maps & Midlight’s Deep",
+    "keySkills": "Instant map-wide CT/Lv/Prime spells",
+    "tactics": "High priority target if paired with Black/White!",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-dancer",
+    "name": "Enemy Dancer",
+    "category": "human-unit",
+    "location": "Ch. 4 & Midlight’s Deep",
+    "keySkills": "Forbidden Dance (map-wide status!), Nameless Dance",
+    "tactics": "Ribbon/Barrette counters status spam.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-bard",
+    "name": "Enemy Bard",
+    "category": "human-unit",
+    "location": "Ch. 4 & Midlight’s Deep",
+    "keySkills": "Seraph Song, Nameless Song (party buffs)",
+    "tactics": "Snipe early so buffs don’t snowball.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "en-job-ultima-demon",
+    "name": "Ultima Demon / Archaic Demon",
+    "category": "human-unit",
+    "location": "Ch. 4 & Midlight’s Deep END (IC Enhanced!)",
+    "keySkills": "Unholy Darkness, Nanoflare, Ultima (IC END!)",
+    "tactics": "Teaches Ramza Ch. 4 Ultima!",
+    "recovery": "revisitable"
+  }
+];
+
+export function buildBestiarySearchDocs(): {
+  docs: SearchDocument[];
+  spoilerKeywordsMap: Record<string, string>;
+} {
+  const spoilerKeywordsMap: Record<string, string> = {};
+  const docs: SearchDocument[] = BESTIARY_ENCYCLOPEDIA.map((en) => {
+    const safeName = en.spoilerSafeName ?? en.name;
+    if (en.spoilerSafeName) {
+      spoilerKeywordsMap[en.id] = `${en.id} ${en.name}`.toLowerCase();
+    }
+    return {
+      id: en.id,
+      kind: 'bestiary',
+      title: safeName,
+      spoilerTitle: en.spoilerSafeName ? en.name : undefined,
+      subtitle: `${en.location} · ${en.keySkills}`,
+      view: 'codex',
+      subTab: 'bestiary',
+      targetId: en.id,
+      badge: en.category.toUpperCase(),
+      keywords: `${en.id} bestiary ${safeName} ${en.location} ${en.zodiac ?? ''} ${en.keySkills} ${en.stealOrPoach ?? ''}`.toLowerCase(),
+    };
+  });
+  return { docs, spoilerKeywordsMap };
+}
