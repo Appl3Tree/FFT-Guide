@@ -207,7 +207,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Airship Graveyard (first battle, Necrohol of Mullonde)",
     "zodiac": "Leo",
     "keySkills": "Bind (Stop), Quake, Melt, Tornado, and Meteor (~3,840 HP in The Ivalice Chronicles Enhanced, with no manual save before the Final Boss).",
-    "stealOrPoach": "Guaranteed Ragnarok Knight's Sword Battle Trophy upon defeat.",
+    "stealOrPoach": "Guaranteed Ragnarok Knight's Sword Battle Trophy upon victory (Airship Graveyard Fight 1; past the Point of No Return, so not kept in inventory afterward).",
     "tactics": "Spread units, ward Stop (or leave 1 decoy), and burst with percentage damage or Swordskills.",
     "recovery": "episode-gated"
   },
@@ -291,7 +291,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Spark / Flame Attack / Self-Destruct",
-    "stealOrPoach": "Common Poach: Snowmelt Bomb · Rare Poach: Flail of Flame",
+    "stealOrPoach": "Common Poach: Snowmelt Bomb (87.5% / 7/8) · Rare Poach: Flail of Flame (12.5% / 1/8; Flame Mace in War of the Lions, Flame Whip on PS1)",
     "recovery": "revisitable"
   },
   {
@@ -327,7 +327,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Blaster (Petrify/Stop) / Blood Suck",
-    "stealOrPoach": "Common Poach: Holy Water · Rare Poach: Catskin Bag",
+    "stealOrPoach": "Common Poach: Holy Water (87.5% / 7/8) · Rare Poach: Catskin Bag (12.5% / 1/8; Croakadile Bag in War of the Lions, C Bag on PS1)",
     "recovery": "revisitable"
   },
   {

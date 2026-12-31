@@ -293,11 +293,11 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     hidden: true,
     scope: 'jobs-combat',
     recovery: 'version-specific',
-    cutoffNote: 'ZODIARK ORDER WARNING: Do NOT leave Zodiark as your final learned ability—save a normal JP-bought ability for last to avoid a reported unlock glitch!',
+    cutoffNote: 'PATCH FIX (Update v1.4.0, Nov 2025): The launch bug where learning Zodiark last prevented unlock is officially fixed! If your save met the requirements before patching, load the save and open the in-game main menu to trigger the unlock (on unpatched builds, still learn Zodiark before your final JP ability).',
     roadmapTip:
-      'Requires mastering all 19 available generic jobs (18 + Bard or Dancer depending on sex, plus Mime has no abilities) including Zodiark on Summoner (and Ultima if doing this on Ramza). Use spillover JP + crystals, and ALWAYS learn Zodiark BEFORE your final JP-purchased ability!',
+      'Requires mastering all 19 available generic jobs (18 + Bard or Dancer depending on sex, plus Mime has no abilities) including Zodiark on Summoner (and Ultima if doing this on Ramza). Use spillover JP + crystals. Update v1.4.0 (Nov 2025) officially fixed the Zodiark-last unlock bug — after updating, load your save and open the main menu to claim it retroactively.',
     spoilerSafeTip:
-      'Learn Zodiark from the Floor 10 END boss (or from random END Summoner encounters in The Ivalice Chronicles Enhanced) before purchasing your final standard JP ability.',
+      'Learn Zodiark from the Floor 10 END boss (or from random END Summoner revisits in The Ivalice Chronicles Enhanced). Update v1.4.0 (Nov 2025) fixed the Zodiark-last unlock bug: load your save and open the main menu after patching (or learn Zodiark before your last JP ability on unpatched versions).',
     linkedView: 'jobs',
     checkId: 'ach-21',
   },

@@ -334,7 +334,7 @@ export function CodexAndPoachView({
 
               {(bestiaryCat === 'all' || bestiaryCat === 'monster') && (
                 <p className="fft-panel px-3.5 py-2 text-xs leading-relaxed text-ink-secondary">
-                  Rare poaches have about a 12.5% (1/8) chance on PS1 and in War of the Lions.
+                  Poaching rolls 12.5% (1/8) for the rare carcass and 87.5% (7/8) for the common carcass (unaffected by level, Bravery, or Faith).
                   In The Ivalice Chronicles Enhanced, look for a sparkle on rare pelts.
                 </p>
               )}

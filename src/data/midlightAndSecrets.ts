@@ -121,7 +121,7 @@ export const MIDLIGHT_FLOORS: readonly MidlightFloorEntry[] = [
     ps1Name: 'END',
     rareTreasures: ['Chaos Blade', 'Chirijiraden', 'Elixir', 'Elixir'],
     specialNote:
-      'First visit: deploy a high-Brave Summoner with Mana Shield + Manafont (leave >=1 MP; Zodiark has a 90% learn roll on survival, and Reraise does not count), keep Guest Byblos alive, and defeat Serpentarius. Save before looting—rolling a common Phoenix Down or letting an enemy Treasure Hunter step on a tile uses it up forever. The Ivalice Chronicles Enhanced adds enemy Zodiark Summoners and Ultima Demons on END revisits.',
+      'First visit: deploy a high-Brave Summoner with Mana Shield + Manafont (leave >=1 MP; Zodiark has a 90% learn roll on survival, and Reraise does not count), keep Guest Byblos alive, and defeat Serpentarius. Save before looting—rolling a common Phoenix Down or letting an enemy Treasure Hunter step on a tile uses it up forever. The Ivalice Chronicles Enhanced lets you revisit END for random battles that can spawn enemy Zodiark Summoners, Ultima Demons, and Pigs/Swine (exact encounter % not confirmed).',
     recovery: 'permanent-missable',
     checkId: 'midlight-10',
   },

@@ -322,8 +322,8 @@ export function JobsAndMechanicsView({
                   Permanent Desertion Warning:
                 </strong>{' '}
                 Recruits can leave for good if their permanent Bravery drops to <strong>5 or lower</strong>{' '}
-                or their permanent Faith reaches <strong>95 or higher</strong>. On PS1, keep Faith at{' '}
-                <strong>92 or lower</strong> for safety. In other editions, <strong>93 or lower</strong>{' '}
+                or their permanent Faith reaches <strong>95 or higher</strong> (<strong>94</strong> is the highest safe permanent Faith; 85–94 gives warnings). Keep permanent Faith at{' '}
+                <strong>93 or lower</strong>{' '}
                 leaves room for one +4 boost during battle (+1 permanent). Keep your Treasure Hunter
                 around <strong>10–16 Bravery</strong>. Ramza never leaves, even at 97 Bravery and Faith.
               </div>

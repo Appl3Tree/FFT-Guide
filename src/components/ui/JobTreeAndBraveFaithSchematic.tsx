@@ -135,7 +135,7 @@ export function JobTreeAndBraveFaithSchematic({
             LOW BRAVE DESERTION: Warn ≤15 · Leaves permanently at ≤5 Brave!
           </text>
           <text x="32" y="325" fontSize="9.6" className="svg-mono">
-            HIGH FAITH: Warn ≥85 · Leaves ≥95 (94 in some PS1 guides; cap ≤93!)
+            HIGH FAITH: Warn 85–94 · Leaves ≥95 (94 max safe; cap ≤93!)
           </text>
           <text x="32" y="348" fontSize="10.2" className="svg-sublabel">
             Ramza NEVER deserts (safe at 97/97) · Keep others ≤84 (quiet) / ≤93 safe

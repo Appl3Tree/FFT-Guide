@@ -85,19 +85,19 @@ All comparisons used the actual live GameFAQs `/faqs` indexes for PSP WotL (`htt
 
 Items below are omitted, approximated, or noted with safe player-facing fallbacks rather than presented as single-edition certainties. All citations stay in this verification log rather than in rendered UI prose.
 
-1. **Permanent Faith Desertion Threshold (`>= 94` vs `>= 95`):**
+1. **Permanent Faith Desertion Threshold (`>= 95` — RESOLVED & VERIFIED):**
    - **Affected Editions:** Original PS1 vs *War of the Lions* / *The Ivalice Chronicles*.
-   - **Why Uncertain / Conflicting:** `AeroStar`'s PS1 *Battle Mechanics Guide* (`faqs/3876`) contradicts itself between `[1.1]` (`permanent Faith of 94 or greater`) and `[6.10]` (`greater than or equal to 95 at the end of a battle`, with `85 to 94` as warnings), while `QuMarsh`, Final Fantasy Wiki, RPG Site, Game8, and IGN consistently document `>= 95` across *War of the Lions* and *The Ivalice Chronicles*.
-   - **Player-Safe Handling:** The reference keeps the `>= 95` threshold for permanent Faith and the lower PS1 safety target (`<= 92` versus `<= 93` elsewhere). A `+4` battle boost adds `+1` permanent Faith. The guide does not treat the conflicting PS1 descriptions of temporary versus permanent Faith as established.
+   - **Resolution:** Confirmed **`>= 95` permanent Faith** triggers immediate desertion across PS1, *War of the Lions*, and *The Ivalice Chronicles* (`94` is the highest safe permanent Faith; `85–94` triggers post-battle warnings). `AeroStar` Section 6.10 (`faqs/3876`) and Final Fantasy Wiki (`Faith_(stat)`) agree; `AeroStar` line 546 ("94 or greater") was an internal summary typo.
+   - **Player-Safe Handling:** UI states `>= 95` desertion, `85–94` warnings, `94` max safe, and keeps the safe `<= 93` pre-battle buffer against a single `+4` (`+1` permanent) in-battle boost.
 
 2. **Exact Formation Spawn Rate for *The Ivalice Chronicles* Enhanced Midlight's Deep Floor 10 (`END`) Revisit Zodiark Summoners & Ultima Demons:**
    - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
    - **Why Unknown:** `metroidcomposite` (`faqs/82197`) confirms enemy Summoners casting Zodiark and Ultima Demons casting Ultima can spawn on `END` revisits after clearing Serpentarius, without giving an exact formation rate. The earlier `25%` figure could not be corroborated.
    - **Player-Safe Handling:** UI states the verified qualitative backup without inventing a percentage and recommends learning both spells on the first story opportunity.
 
-3. **Ragnarok Guaranteed Battle Trophy Stage (Airship Graveyard Fight 1 vs Lost Halidom):**
+3. **Ragnarok Guaranteed Battle Trophy Stage (Airship Graveyard Fight 1 vs. Hashmal — RESOLVED & VERIFIED):**
    - **Affected Editions:** Cross-edition battle table discrepancy.
-   - **Why Conflicting:** `QuMarsh` (Battle 57) and the Final Fantasy Wiki place the guaranteed Ragnarok reward after Airship Graveyard Fight 1, whereas Caves of Narshe's battle table (`battle=60`) lists it at Lost Halidom.
+   - **Resolution:** Confirmed **Airship Graveyard Fight 1 vs. Hashmal** (`Final Fantasy Wiki`, `QuMarsh` Battle 57, `just_call_me_ash` Battle #54; past the Point of No Return, so keepable copies come from Midlight’s Deep `VOYAGE` `(9, 8)` or Catching).
    - **Player-Safe Handling:** The guide follows the two agreeing sources (Airship Graveyard Fight 1). It also lists the pre-cutoff rare Treasure Hunter tile on Midlight's Deep Floor 8 (`VOYAGE / The Switchback`).
 
 4. **Fixed Enemy & Story Boss HP Values Across Editions and Difficulties:**
@@ -105,19 +105,19 @@ Items below are omitted, approximated, or noted with safe player-facing fallback
    - **Why Omitted / Approximated:** Enemy HP varies with level rolls, equipment rolls, and Enhanced Mode difficulty settings rather than holding a single static constant.
    - **Player-Safe Handling:** Bestiary cards intentionally omit fixed HP columns (never printing `"HP unverified"`), and *The Ivalice Chronicles* Enhanced boss HP planning values (e.g., `~1,085`, `~2,334`, `~3,000`, `~3,840`, `~4,650 / ~5,500`) are explicitly marked approximate (`~`).
 
-5. **Rare Poach Probability Across Editions (`~12.5% [1/8]` vs `5%` reports):**
+5. **Rare Poach Probability (`12.5% [1/8]` rare / `87.5% [7/8]` common — RESOLVED & VERIFIED):**
    - **Affected Editions:** PS1 / *War of the Lions* vs *The Ivalice Chronicles* (Enhanced Mode).
-   - **Why Conflicting / Unverified:** Caves of Narshe (`poaching.php`) and longtime FFT guides document roughly `1/8` (`~12.5%`) for rare poaches, whereas Final Fantasy Wiki's *Poach (Tactics)* article cites `5%` rare vs `95%` common carcass odds, and Square Enix has not published an official Enhanced Mode rate table (Enhanced Mode marks rare pelts visibly with a `✨` sparkle icon).
+   - **Resolution:** Confirmed **`12.5% (1/8)`** rare / **`87.5% (7/8)`** common carcass drop rate across Final Fantasy Wiki (`Poach_(Tactics)`, `Catskin_Bag`) and Caves of Narshe (`poaching.php`), unaffected by level, Bravery, or Faith. *The Ivalice Chronicles* Enhanced also displays a `✨` sparkle icon on rare pelts.
    - **Player-Safe Handling:** Reference pages note `~12.5% (1/8)` for PS1 / *War of the Lions* alongside the `✨` sparkle indicator for *The Ivalice Chronicles* Enhanced without claiming a single unverified Enhanced percentage.
 
-6. **Chemist Built-In + Equipped Treasure Hunter Stacking Bonus in *The Ivalice Chronicles* Enhanced:**
+6. **Chemist Built-In + Equipped Treasure Hunter Stacking Bonus (`BEST REPORTED VALUE — UNCONFIRMED`):**
    - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
    - **Why Partially Verified:** *The Ivalice Chronicles*'s own in-game description confirms *"The probability of finding rare items is increased for chemists"*, and empirical testing (`pearlstar.sakura.ne.jp/study/fft/others/moveability02.html`) measured a `+25%` rare-rate floor boost when equipping Treasure Hunter on a Chemist (100% rare chance at Bravery `<= 25`), though Square Enix has not published the exact source formula.
-   - **Player-Safe Handling:** Described carefully as `"roughly +25% rare odds"` alongside the standard `(100 - Bravery)%` rule.
+   - **Player-Safe Handling:** States that innate + equipped Treasure Hunter on a Chemist boosts rare-item odds above the standard `(100 - Bravery)%` rate while noting `(exact bonus formula not confirmed)`.
 
-7. ***Master of All Trades* Trophy Unlock-Order Glitch (Learning Zodiark Last):**
+7. ***Master of All Trades* Zodiark-Last Trophy Bug (FIXED IN UPDATE v1.4.0 — RESOLVED & VERIFIED):**
    - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
-   - **Why Unverified Across Patches:** The existing achievement notes report trouble if Zodiark is learned last, but the affected versions and exact conditions are not established.
-   - **Player-Safe Handling:** Learn Zodiark before buying the final standard JP ability.
+   - **Resolution:** Officially fixed in **Update v1.4.0 (released November 16–17, 2025)** per Square Enix patch notes (`rpgsite.net/news/18964`, Steam News `634571962892419077`). Players who already met the requirements simply load their save and open the in-game main menu to trigger the retroactive unlock check.
+   - **Player-Safe Handling:** Documents the v1.4.0 fix + load-save/open-main-menu retroactive trigger (and retains the pre-patch learn-Zodiark-first tip for unpatched builds).
 
-8. ***The Ivalice Chronicles* Vampire Cat and Grenade rare poach names:** The [Caves of Narshe poach table](https://www.cavesofnarshe.com/fft/poaching.php) lists Catskin Bag and Flail of Flame, which the guide retains. [RPG Site's table](https://www.rpgsite.net/guide/18616-final-fantasy-tactics-the-ivalice-chronicles-poaching-guide-how-to-get-ten-rare-ware) lists Croakadile Bag and Flame Mace, respectively. It is not clear whether this is a difference between game versions, localization, or a table error.
+8. ***The Ivalice Chronicles* Vampire Cat & Grenade Rare Poach Names (RESOLVED & VERIFIED):** Confirmed **`Catskin Bag`** (Vampire Cat; *Croakadile Bag* in *War of the Lions*, *C Bag* on PS1) and **`Flail of Flame`** (Grenade; *Flame Mace* in *War of the Lions*, *Flame Whip* on PS1) via Final Fantasy Wiki TIC item/poach pages and Caves of Narshe (`poaching.php`); early third-party TIC tables mistakenly copied the older *War of the Lions* names.

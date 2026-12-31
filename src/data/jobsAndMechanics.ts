@@ -27,7 +27,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Items',
     standoutAbilities: 'Auto-Potion, Throw Items, Treasure Hunter (Move-Find Item), Safeguard (Maintenance)',
-    buildTip: 'Auto-Potion + X-Potions carries the entire campaign. In The Ivalice Chronicles Enhanced, Chemists have built-in Treasure Hunter (equipping Treasure Hunter stacks roughly +25% rare odds, or you can pair built-in Treasure Hunter with Ignore Elevation at Nelveska or Lavawalking at Mt. Bervenia).',
+    buildTip: 'Auto-Potion + X-Potions carries the entire campaign. In The Ivalice Chronicles Enhanced, Chemists have built-in Treasure Hunter, and equipping Treasure Hunter stacks to boost rare-item odds above the standard (100 - Bravery)% rate (exact bonus formula not confirmed; pair built-in Treasure Hunter with Ignore Elevation at Nelveska or Lavawalking at Mt. Bervenia).',
     checkId: 'job-chemist',
   },
   {
@@ -339,8 +339,8 @@ export const BRAVE_FAITH_RULES: readonly BraveFaithRule[] = [
   {
     id: 'rule-high-faith-desertion',
     topic: 'High Faith Desertion & Ramza Immunity',
-    formula: 'Warning >= 85 Faith | Leaves >= 95 (94 in some PS1 guides)',
-    detail: 'Recruits warn you starting at 85 permanent Faith. Keep spellcasters at 84 to avoid warnings, or cap them at 93 (92 on PS1) so one +4 Faith boost in battle (+1 permanent) cannot make their permanent Faith reach the cutoff. Ramza never leaves and can safely stay at 97 Faith.',
+    formula: 'Warning 85–94 Faith | Leaves >= 95 (94 highest safe)',
+    detail: 'Recruits warn you at 85–94 permanent Faith and leave immediately at 95 or higher (94 is the highest safe permanent Faith across all editions). Keep spellcasters at 84 to avoid warnings, or cap them at 93 so one +4 Faith boost in battle (+1 permanent) never pushes them to 95. Ramza and Guests never desert (Ramza can safely stay at 97 Faith).',
   },
   {
     id: 'rule-treasure-hunter',
