@@ -81,6 +81,20 @@ All comparisons used the actual live GameFAQs `/faqs` indexes for PSP WotL (`htt
 
 ---
 
+## Gameplay Video Verification (*FFT: The Ivalice Chronicles* Enhanced)
+
+Direct frame-by-frame inspection of *Final Fantasy Tactics: The Ivalice Chronicles* Enhanced gameplay footage confirmed the following behaviors and boundaries:
+
+| Claim / Mechanic | Visually Confirmed Footage (YouTube ID & Timestamp) | Verified Observation | Status |
+| --- | --- | --- | --- |
+| **Lucavi Boss HUD Masking (`Knight` & `Tactician`)** | `https://www.youtube.com/watch?v=YwtcBT6tzUA` @ `1:00` (Save Slot 34 `Knight`), `12:00` (Belias); `https://www.youtube.com/watch?v=HSA70BKmbz4` @ `7:00` (Adrammelech); `https://www.youtube.com/watch?v=8fL4rmuJ29Y` @ `6:54` (Hashmal); `https://www.youtube.com/watch?v=woUrOsoLKjc` @ `9:40` & `11:20` (Ultima F1/F2); `https://www.youtube.com/watch?v=aGz_xalhZCA` @ `0:33` (Zalera, `Tactician`) | Lucavi boss unit panels mask all numeric stats on screen (`Lv. ??`, `HP ???? / ????`, `MP ???? / ????`, `Bravery ??`, `Faith ??`) on both `Knight` and `Tactician` difficulties. | Confirmed |
+| **Adrammelech Enhanced HP (`Knight`)** | `https://www.youtube.com/watch?v=HSA70BKmbz4` @ `7:00` | Neutral Zodiac (`100%`) Beowulf `Drain` forecast displays **`755`** (`25%` of Max HP), proving Adrammelech has **`3,020–3,023 HP`** on `Knight` difficulty — directly corroborating the guide's `~3,000 HP` planning estimate. | Confirmed |
+| **Midlight's Deep `END` Post-Serpentarius Revisit — Zodiark Summoners** | `https://www.youtube.com/watch?v=YzoC9Ip_wKs` @ `3:15` (formation), `18:04` (`Giselle`, Lv. 95, `HP 327/327`, `MP 79/277` charging `Zodiark`), `23:56` (`Acquire Zodiark?`), `24:01` (`Zodiark learned!`) | Post-Serpentarius Floor 10 (`END`) revisit spawns enemy `Summoner`s that cast `Zodiark` and trigger the standard learn prompt when survived by a Summoner. | Confirmed |
+| **Midlight's Deep `END` Post-Serpentarius Revisit — Ultima Demons** | `https://www.youtube.com/watch?v=AfeAZLiQ2Gw` @ `0:45`, `1:20`, `2:25` | Post-Serpentarius Floor 10 (`END`) revisit spawns enemy `Ultima Demon`s casting `Ultima`. | Confirmed |
+| **Exact `END` Revisit Spawn `%` & Chemist Treasure Hunter Stacking `%`** | In-game UI does not display formation weights or rare-find probability breakdowns. | Qualitative existence of both mechanics is verified, but exact formation spawn `%` on `END` revisits and exact Chemist built-in + equipped Treasure Hunter stacking `%` cannot be read from gameplay HUD. | `STILL_HIDDEN_IN_GAME` |
+
+---
+
 ## Unknown / Unverified Data
 
 Items below are omitted, approximated, or noted with safe player-facing fallbacks rather than presented as single-edition certainties. All citations stay in this verification log rather than in rendered UI prose.
@@ -90,10 +104,10 @@ Items below are omitted, approximated, or noted with safe player-facing fallback
    - **Resolution:** Confirmed **`>= 95` permanent Faith** triggers immediate desertion across PS1, *War of the Lions*, and *The Ivalice Chronicles* (`94` is the highest safe permanent Faith; `85–94` triggers post-battle warnings). `AeroStar` Section 6.10 (`faqs/3876`) and Final Fantasy Wiki (`Faith_(stat)`) agree; `AeroStar` line 546 ("94 or greater") was an internal summary typo.
    - **Player-Safe Handling:** UI states `>= 95` desertion, `85–94` warnings, `94` max safe, and keeps the safe `<= 93` pre-battle buffer against a single `+4` (`+1` permanent) in-battle boost.
 
-2. **Exact Formation Spawn Rate for *The Ivalice Chronicles* Enhanced Midlight's Deep Floor 10 (`END`) Revisit Zodiark Summoners & Ultima Demons:**
+2. **Exact Formation Spawn Rate for *The Ivalice Chronicles* Enhanced Midlight's Deep Floor 10 (`END`) Revisit Zodiark Summoners & Ultima Demons (`STILL_HIDDEN_IN_GAME`):**
    - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
-   - **Why Unknown:** `metroidcomposite` (`faqs/82197`) confirms enemy Summoners casting Zodiark and Ultima Demons casting Ultima can spawn on `END` revisits after clearing Serpentarius, without giving an exact formation rate. The earlier `25%` figure could not be corroborated.
-   - **Player-Safe Handling:** UI states the verified qualitative backup without inventing a percentage and recommends learning both spells on the first story opportunity.
+   - **Why Unknown:** Direct gameplay footage confirms post-Serpentarius `END` revisits spawn enemy Summoners casting Zodiark (`YzoC9Ip_wKs` @ `3:15`, `18:04`, `23:56`, `24:01`) and Ultima Demons casting Ultima (`AfeAZLiQ2Gw` @ `0:45`, `1:20`, `2:25`), matching `metroidcomposite` (`faqs/82197`), but exact encounter-table spawn `%` is hidden in-game. The earlier `25%` figure could not be corroborated.
+   - **Player-Safe Handling:** UI states the verified qualitative backup without inventing a percentage (`exact encounter % not confirmed`) and recommends learning both spells on the first story opportunity.
 
 3. **Ragnarok Guaranteed Battle Trophy Stage (Airship Graveyard Fight 1 vs. Hashmal — RESOLVED & VERIFIED):**
    - **Affected Editions:** Cross-edition battle table discrepancy.
@@ -101,8 +115,8 @@ Items below are omitted, approximated, or noted with safe player-facing fallback
    - **Player-Safe Handling:** The guide follows the two agreeing sources (Airship Graveyard Fight 1). It also lists the pre-cutoff rare Treasure Hunter tile on Midlight's Deep Floor 8 (`VOYAGE / The Switchback`).
 
 4. **Fixed Enemy & Story Boss HP Values Across Editions and Difficulties:**
-   - **Affected Editions:** All editions (randomized level/stat rolls on humans and monsters; Squire vs Tactician scaling in *The Ivalice Chronicles* Enhanced).
-   - **Why Omitted / Approximated:** Enemy HP varies with level rolls, equipment rolls, and Enhanced Mode difficulty settings rather than holding a single static constant.
+   - **Affected Editions:** All editions (randomized level/stat rolls on humans and monsters; Squire vs Knight vs Tactician scaling in *The Ivalice Chronicles* Enhanced).
+   - **Why Omitted / Approximated:** Enemy HP varies with level rolls, equipment rolls, and Enhanced Mode difficulty settings, and Lucavi boss HUD panels mask stats (`HP ???? / ????`) on both `Knight` and `Tactician`. On `Knight` difficulty, Neutral Zodiac Beowulf `Drain` (`755` = `25%` Max HP in `HSA70BKmbz4` @ `7:00`) directly confirms Adrammelech's `3,020–3,023 HP` (supporting `~3,000 HP`).
    - **Player-Safe Handling:** Bestiary cards intentionally omit fixed HP columns (never printing `"HP unverified"`), and *The Ivalice Chronicles* Enhanced boss HP planning values (e.g., `~1,085`, `~2,334`, `~3,000`, `~3,840`, `~4,650 / ~5,500`) are explicitly marked approximate (`~`).
 
 5. **Rare Poach Probability (`12.5% [1/8]` rare / `87.5% [7/8]` common — RESOLVED & VERIFIED):**
@@ -110,9 +124,9 @@ Items below are omitted, approximated, or noted with safe player-facing fallback
    - **Resolution:** Confirmed **`12.5% (1/8)`** rare / **`87.5% (7/8)`** common carcass drop rate across Final Fantasy Wiki (`Poach_(Tactics)`, `Catskin_Bag`) and Caves of Narshe (`poaching.php`), unaffected by level, Bravery, or Faith. *The Ivalice Chronicles* Enhanced also displays a `✨` sparkle icon on rare pelts.
    - **Player-Safe Handling:** Reference pages note `~12.5% (1/8)` for PS1 / *War of the Lions* alongside the `✨` sparkle indicator for *The Ivalice Chronicles* Enhanced without claiming a single unverified Enhanced percentage.
 
-6. **Chemist Built-In + Equipped Treasure Hunter Stacking Bonus (`BEST REPORTED VALUE — UNCONFIRMED`):**
+6. **Chemist Built-In + Equipped Treasure Hunter Stacking Bonus (`STILL_HIDDEN_IN_GAME`):**
    - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
-   - **Why Partially Verified:** *The Ivalice Chronicles*'s own in-game description confirms *"The probability of finding rare items is increased for chemists"*, and empirical testing (`pearlstar.sakura.ne.jp/study/fft/others/moveability02.html`) measured a `+25%` rare-rate floor boost when equipping Treasure Hunter on a Chemist (100% rare chance at Bravery `<= 25`), though Square Enix has not published the exact source formula.
+   - **Why Partially Verified:** *The Ivalice Chronicles*'s own in-game description confirms *"The probability of finding rare items is increased for chemists"*, and empirical testing (`pearlstar.sakura.ne.jp/study/fft/others/moveability02.html`) measured a `+25%` rare-rate floor boost when equipping Treasure Hunter on a Chemist (100% rare chance at Bravery `<= 25`), though exact stacking `%` is hidden in-game and Square Enix has not published the source formula.
    - **Player-Safe Handling:** States that innate + equipped Treasure Hunter on a Chemist boosts rare-item odds above the standard `(100 - Bravery)%` rate while noting `(exact bonus formula not confirmed)`.
 
 7. ***Master of All Trades* Zodiark-Last Trophy Bug (FIXED IN UPDATE v1.4.0 — RESOLVED & VERIFIED):**
