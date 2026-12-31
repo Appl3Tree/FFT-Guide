@@ -232,7 +232,7 @@ export function BackupModal({
         className="fft-window flex max-h-[86vh] w-full max-w-xl flex-col overflow-hidden"
       >
         <div className="fft-window-header flex items-center justify-between px-4 py-3">
-          <h2 className="font-display text-lg font-bold text-white">
+          <h2 className="font-display text-lg font-bold text-ink dark:text-white">
             Save Backup &amp; Durai Chronicle Run Notes
           </h2>
           <button

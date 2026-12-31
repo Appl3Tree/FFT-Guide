@@ -132,10 +132,10 @@ export function ErrandsAndZodiacView({
         <div className="fft-window-header px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
                 96 ERRANDS · 16 WONDERS · 31 TREASURES · ZODIAC CHART · 16 MONSTER FAMILIES
               </p>
-              <h1 className="font-display text-2xl font-bold text-white">
+              <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
                 Errands, Zodiac Chart &amp; Monster Poaching
               </h1>
             </div>

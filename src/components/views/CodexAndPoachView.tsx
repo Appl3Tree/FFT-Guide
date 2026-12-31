@@ -230,10 +230,10 @@ export function CodexAndPoachView({
         <div className="fft-window-header px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
                 BESTIARY · KNIGHT’S SWORDS · KATANAS · MAGICK GUNS · POACHING DEN
               </p>
-              <h1 className="font-display text-2xl font-bold text-white">
+              <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
                 Bestiary, Poaching &amp; Armory Codex
               </h1>
             </div>

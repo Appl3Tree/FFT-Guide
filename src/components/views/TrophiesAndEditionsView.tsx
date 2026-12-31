@@ -110,10 +110,10 @@ export function TrophiesAndEditionsView({
         <div className="fft-window-header px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
                 THE BRAVE, THE FORGOTTEN · ENHANCED MODE TROPHIES · EDITION DELTAS
               </p>
-              <h1 className="font-display text-2xl font-bold text-white">
+              <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
                 50 Trophies &amp; Edition Comparison Matrix
               </h1>
             </div>

@@ -147,10 +147,10 @@ export function JobsAndMechanicsView({
         <div className="fft-window-header px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
                 JOB PREREQUISITES · META COMBOS · 4:1 BRAVE / FAITH MECHANICS
               </p>
-              <h1 className="font-display text-2xl font-bold text-white">
+              <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
                 Jobs, Builds &amp; Tactical Mechanics
               </h1>
             </div>

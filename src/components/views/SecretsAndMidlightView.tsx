@@ -125,10 +125,10 @@ export function SecretsAndMidlightView({
         <div className="fft-window-header px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-300">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
                 MIDLIGHT’S DEEP (40 TREASURES) · NELVESKA PILLARS · SECRET RECRUITS
               </p>
-              <h1 className="font-display text-2xl font-bold text-white">
+              <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
                 Midlight’s Deep &amp; Secret Characters
               </h1>
             </div>
@@ -283,7 +283,7 @@ export function SecretsAndMidlightView({
               <div className="fft-window flex flex-wrap items-center justify-between gap-2 p-4 text-xs lg:col-span-2">
                 <p className="text-ink-secondary">
                   Ready for Nelveska Temple or Limberry Castle? Jump straight to the live pre-battle
-                  PONR gates in the chronological walkthrough.
+                  Point of No Return gates in the chronological walkthrough.
                 </p>
                 <button
                   type="button"

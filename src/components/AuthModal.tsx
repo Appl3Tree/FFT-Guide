@@ -211,11 +211,11 @@ export function AuthModal({
         <div className="fft-window-header sticky top-0 z-10 flex shrink-0 items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
             {firebaseEnabled ? (
-              <Cloud className="h-5 w-5 text-amber-300" aria-hidden="true" />
+              <Cloud className="h-5 w-5 text-zodiac dark:text-amber-300" aria-hidden="true" />
             ) : (
-              <CloudOff className="h-5 w-5 text-amber-300" aria-hidden="true" />
+              <CloudOff className="h-5 w-5 text-zodiac dark:text-amber-300" aria-hidden="true" />
             )}
-            <h2 className="font-display text-lg font-bold text-white">Cloud Progress Sync</h2>
+            <h2 className="font-display text-lg font-bold text-ink dark:text-white">Cloud Progress Sync</h2>
           </div>
           <button
             type="button"

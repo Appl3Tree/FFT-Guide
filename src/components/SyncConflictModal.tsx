@@ -100,8 +100,8 @@ export function SyncConflictModal({
         className="fft-window flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden"
       >
         <div className="fft-window-header flex items-center gap-2 px-4 py-3">
-          <ShieldAlert className="h-5 w-5 text-amber-300" aria-hidden="true" />
-          <h2 className="font-display text-lg font-bold text-white">Sync Conflict Detected</h2>
+          <ShieldAlert className="h-5 w-5 text-zodiac dark:text-amber-300" aria-hidden="true" />
+          <h2 className="font-display text-lg font-bold text-ink dark:text-white">Sync Conflict Detected</h2>
         </div>
 
         <div className="space-y-4 overflow-y-auto p-5 text-sm">

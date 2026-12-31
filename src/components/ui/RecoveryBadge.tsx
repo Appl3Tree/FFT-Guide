@@ -32,7 +32,7 @@ const META: Record<
     label: 'Revisitable',
     shortLabel: 'Revisitable',
     className: 'recovery-revisitable',
-    title: 'Accessible across Chapter 4 until entering the final Orbonne/Mullonde PONR.',
+    title: 'Accessible across Chapter 4 until entering the final Orbonne/Mullonde Point of No Return.',
   },
   automatic: {
     label: 'Automatic',

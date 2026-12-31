@@ -146,7 +146,7 @@ export function DuraiHubView({
     <div className="space-y-5">
       {/* Hero Banner */}
       <section className="fft-window overflow-hidden">
-        <div className="fft-window-header px-5 py-5">
+        <div className="fft-window-header fft-window-header-hero px-5 py-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <WarOfTheLionsCrest className="h-14 w-14 shrink-0" />
@@ -281,13 +281,13 @@ export function DuraiHubView({
               </>
             ) : (
               <div className="space-y-2">
-                <span className="fft-pill recovery-revisitable">All Soft-Lock &amp; PONR Gates Safe</span>
+                <span className="fft-pill recovery-revisitable">All Soft-Lock &amp; Cutoff Gates Safe</span>
                 <h2 className="font-display text-lg font-bold text-ink">
                   Zero Unresolved Missables
                 </h2>
                 <p className="text-xs text-ink-secondary">
                   Mustadio retention, Riovanes prep, Nelveska Pillars, Elmdore Genji steals, Zodiark
-                  learning, and pre-Orbonne PONR backup are all cleared!
+                  learning, and pre-Orbonne Point of No Return backup are all cleared!
                 </p>
               </div>
             )}

@@ -172,10 +172,10 @@ export function WalkthroughView({
       <section className="fft-window overflow-hidden">
         <div className="fft-window-header flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-300">
-              CHRONOLOGICAL CHAPTERS 1–4 WALKTHROUGH · ZERO-REDIRECT INLINE DOSSIERS
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
+              Chapters 1–4 Walkthrough · Inline Battle &amp; Bestiary Notes
             </p>
-            <h1 className="font-display text-2xl font-bold text-white">
+            <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
               War of the Lions Campaign &amp; Endgame (20 Stops)
             </h1>
           </div>

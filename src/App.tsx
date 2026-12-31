@@ -417,6 +417,10 @@ export function App() {
           aria-label="Guide completion progress"
           className="fft-progress"
         />
+        <div className="flex items-center justify-between border-t fft-divider pt-2 text-[11px]">
+          <span className="text-ink-muted">Edition</span>
+          <span className="font-mono font-bold text-zodiac">{editionBadge}</span>
+        </div>
       </div>
 
       <nav aria-label="Guide sections" className="fft-window space-y-1 p-2.5">
@@ -446,7 +450,7 @@ export function App() {
       <div className="fft-window space-y-2 p-3.5">
         <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ponr">
           <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Next Soft-Lock / PONR Gate</span>
+          <span>Next Soft-Lock / Cutoff Gate</span>
         </p>
         {nextGate ? (
           <>
@@ -466,14 +470,9 @@ export function App() {
         ) : (
           <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-acc">
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>All Soft-Lock &amp; PONR Gates Safe</span>
+            <span>All Soft-Lock &amp; Cutoff Gates Safe</span>
           </p>
         )}
-      </div>
-
-      <div className="fft-window flex items-center justify-between p-3 text-xs">
-        <span className="text-ink-muted">Edition:</span>
-        <span className="font-mono font-bold text-zodiac">{editionBadge}</span>
       </div>
     </div>
   );

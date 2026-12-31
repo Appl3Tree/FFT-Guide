@@ -944,7 +944,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     pickups: [
       {
         id: 'pickup-orbonne-ponr-save',
-        label: 'Keep Permanent World-Map Save Before Orbonne Vaults 4F (PONR)',
+        label: 'Keep Permanent World-Map Save Before Orbonne Vaults 4F (Point of No Return)',
         location: 'World Map (Pre-Final Gauntlet)',
         category: 'soft-lock-save',
         recovery: 'permanent-missable',
@@ -952,7 +952,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       },
       {
         id: 'pickup-cloud-flower',
-        label: 'Buy 1-Gil Flower in Sal Ghidos & Recruit Cloud Before PONR',
+        label: 'Buy 1-Gil Flower in Sal Ghidos & Recruit Cloud Before Point of No Return',
         location: 'Trade City of Sal Ghidos',
         category: 'secret-recruit',
         recovery: 'permanent-missable',

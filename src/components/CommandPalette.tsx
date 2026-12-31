@@ -130,7 +130,7 @@ export function CommandPalette({
         className="fft-window flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden"
       >
         <div className="fft-window-header flex items-center gap-2.5 px-4 py-3">
-          <Search className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+          <Search className="h-4 w-4 shrink-0 text-zodiac dark:text-amber-300" aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
@@ -143,11 +143,11 @@ export function CommandPalette({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
             placeholder="Search Riovanes, Genji, Nelveska, Zodiark, Cloud, Chantage, Arithmetician..."
-            className="w-full bg-transparent text-sm text-white placeholder:text-stone-400 focus:outline-none"
+            className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none dark:text-white dark:placeholder:text-stone-400"
           />
           {loadingCatalogs && (
             <Loader2
-              className="h-4 w-4 shrink-0 animate-spin text-amber-300"
+              className="h-4 w-4 shrink-0 animate-spin text-zodiac dark:text-amber-300"
               aria-hidden="true"
             />
           )}
