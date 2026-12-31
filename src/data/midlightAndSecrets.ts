@@ -61,7 +61,7 @@ export const MIDLIGHT_FLOORS: readonly MidlightFloorEntry[] = [
     ps1Name: 'MLAPAN',
     rareTreasures: ['Iga Blade', 'Excalibur', 'Elixir', 'Elixir'],
     specialNote:
-      'Second Excalibur (Auto-Haste) sits right on the starting hill; renamed from MLAPAN to YROTCIV in IC.',
+      'Second Excalibur (Auto-Haste) sits right on the starting hill; renamed from MLAPAN to YROTCIV in The Ivalice Chronicles.',
     recovery: 'revisitable',
     checkId: 'midlight-05',
   },
@@ -85,7 +85,7 @@ export const MIDLIGHT_FLOORS: readonly MidlightFloorEntry[] = [
     ps1Name: 'BRIDGE',
     rareTreasures: ['Staff of the Magi', 'Koga Blade', 'Elixir', 'Elixir'],
     specialNote:
-      'All four items sit atop the central ridge; enter the crossing gap with Jump 5 (or use Construct 8 / a large monster as a stepping stone, or IC Enhanced Chemist with Ignore Elevation).',
+      'All four items sit atop the central ridge; enter the crossing gap with Jump 5 (or use Construct 8 or a large monster as a stepping stone, or an Ivalice Chronicles Enhanced Chemist with Ignore Elevation).',
     recovery: 'revisitable',
     checkId: 'midlight-07',
   },
@@ -121,7 +121,7 @@ export const MIDLIGHT_FLOORS: readonly MidlightFloorEntry[] = [
     ps1Name: 'END',
     rareTreasures: ['Chaos Blade', 'Chirijiraden', 'Elixir', 'Elixir'],
     specialNote:
-      'First visit: deploy a high-Brave Summoner with Mana Shield + Manafont (leave >=1 MP; Zodiark has a 90% learn roll on survival, Reraise does not count), keep Guest Byblos alive, and defeat Serpentarius. Save before looting—common Phoenix Down or an enemy Treasure Hunter consumes a tile forever. IC Enhanced adds enemy Zodiark Summoners and Ultima Demons on END revisits.',
+      'First visit: deploy a high-Brave Summoner with Mana Shield + Manafont (leave >=1 MP; Zodiark has a 90% learn roll on survival, and Reraise does not count), keep Guest Byblos alive, and defeat Serpentarius. Save before looting—rolling a common Phoenix Down or letting an enemy Treasure Hunter step on a tile uses it up forever. The Ivalice Chronicles Enhanced adds enemy Zodiark Summoners and Ultima Demons on END revisits.',
     recovery: 'permanent-missable',
     checkId: 'midlight-10',
   },
@@ -138,7 +138,7 @@ export const SECRET_RECRUITS: readonly SecretRecruitEntry[] = [
     steps: [
       'Visit Clockwork City of Goug in Chapter 4 with Mustadio (recruited right after Goug Lowtown) to view the metallic sphere scene.',
       'Read "The Haunted Mine" rumor at the Mining Town of Gollund tavern (PS1: "Ghost of Colliery").',
-      'Travel to Royal City of Lesalia and ACCEPT Beowulf\'s offer to come along (2nd choice in WotL; refusing permanently locks the entire quest chain!).',
+      'Travel to Royal City of Lesalia and ACCEPT Beowulf\'s offer to come along (2nd choice in War of the Lions; refusing permanently locks the entire quest chain!).',
       'Clear the 4-stage Gollund Colliery gauntlet (Slope has a stealable Glacial Gun Chemist; Ridge has a guaranteed Pig & Ice-absorbing Blue Dragons; Coal Shaft has Plague Horrors that poach Zwill Straightblade and requires keeping Holy Dragon Reis alive).',
     ],
     trapWarning: 'Declining/dismissing Mustadio after Goug Lowtown OR rejecting Beowulf in Lesalia permanently locks Beowulf, Reis, Construct 8, Nelveska Temple, and Cloud.',
@@ -182,14 +182,14 @@ export const SECRET_RECRUITS: readonly SecretRecruitEntry[] = [
     name: 'Cloud Strife',
     uniqueJob: 'Soldier (Limit)',
     editionAvailability: 'All Versions',
-    chapterWindow: 'Chapter 4 (Post-Fort Besselat in WotL/IC; Post-Eagrose in PS1)',
+    chapterWindow: 'Chapter 4 (Post-Fort Besselat in War of the Lions & Ivalice Chronicles; Post-Eagrose in PS1)',
     prerequisites: 'Mustadio in party, Construct 8 activated, Nelveska Temple cleared, and 1-gil flower purchased.',
     steps: [
       'Buy the 1-gil flower on your first visit to Sal Ghidos (2nd choice; declining permanently locks the quest!).',
-      'HARD PREREQUISITE: Clear Gollund Colliery, activate Construct 8, and clear Nelveska Temple to obtain the Cancer auracite first!',
+      'REQUIRED FIRST: Clear Gollund Colliery, activate Construct 8, and clear Nelveska Temple to obtain the Cancer auracite before trying to summon Cloud.',
       'Return to Goug with Mustadio and the Cancer stone to trigger Cloud\'s summoning scene.',
-      'Travel to Sal Ghidos (available post-Fort Besselat in WotL/IC; requires clearing Eagrose Keep first in PS1) and keep Cloud alive against the Thieves/Monk/Squires; optionally grab Reflect/Protect/Magick/Angel Rings.',
-      'Loot the guaranteed Materia Blade (PS1/WotL) or Materia Blade+ (IC Enhanced, WP 16, MA +4; Cloud joins with Materia Blade equipped) on Mt. Bervenia peak (1, 9) from the height-3 Basalt corner (Jump 4 + Treasure Hunter). IC Enhanced Chemists can also pair innate Treasure Hunter with Lavawalking for the lava tile (5, 11).',
+      'Travel to Sal Ghidos (available post-Fort Besselat in War of the Lions and The Ivalice Chronicles; requires clearing Eagrose Keep first on PS1) and keep Cloud alive against the Thieves, Monk, and Squires; optionally grab the Reflect, Protect, Magick, and Angel Rings.',
+      'Loot the guaranteed Materia Blade (PS1 / War of the Lions) or Materia Blade+ (The Ivalice Chronicles Enhanced, WP 16, MA +4; Cloud joins with Materia Blade equipped) on Mt. Bervenia peak (1, 9) from the height-3 Basalt corner (Jump 4 + Treasure Hunter). In Enhanced Mode, Chemists can also pair built-in Treasure Hunter with Lavawalking for the lava tile (5, 11).',
     ],
     trapWarning: 'Declining the 1-gil flower in Sal Ghidos, refusing Beowulf, or losing Mustadio permanently locks Cloud! Nelveska Temple (Cancer stone) is required BEFORE Goug can summon him.',
     recovery: 'permanent-missable',
@@ -221,7 +221,7 @@ export const SECRET_RECRUITS: readonly SecretRecruitEntry[] = [
     steps: [
       'Immediately after clearing Orbonne Monastery Vaults in Chapter 3, cross Zeklaus Desert to trigger Luso\'s ambush.',
       'Keep Guest Luso alive against all 3 Behemoth tiers (Behemoth, Behemoth King, Dark Behemoth—prime Entice/Tame or Poach targets!).',
-      'Accept Luso for his early Icebrand, innate Poach, and Game Hunter skillset (can learn Ultima as early as Riovanes Castle Roof in WotL).',
+      'Accept Luso for his early Icebrand, built-in Poach, and Game Hunter skillset (can learn Ultima as early as Riovanes Castle Roof in War of the Lions).',
     ],
     recovery: 'version-specific',
     checkId: 'recruit-luso',
@@ -264,7 +264,7 @@ export function buildMidlightAndSecretsSearchDocs(): SearchDocument[] {
     view: 'secrets',
     subTab: 'recruits',
     targetId: recruit.id,
-    badge: recruit.editionAvailability === 'War of the Lions ONLY' ? 'WotL Only' : 'Secret Recruit',
+    badge: recruit.editionAvailability === 'War of the Lions ONLY' ? 'War of the Lions Only' : 'Secret Recruit',
     keywords: `${recruit.name} ${recruit.uniqueJob} ${recruit.prerequisites} ${recruit.steps.join(' ')} ${recruit.editionAvailability}`,
   }));
 

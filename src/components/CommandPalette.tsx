@@ -24,7 +24,7 @@ export interface CommandPaletteProps {
 const KIND_LABELS: Record<SearchDocumentKind, string> = {
   step: 'WALKTHROUGH',
   job: 'JOB',
-  combo: 'META COMBO',
+  combo: 'BUILD OR RULE',
   midlight: 'MIDLIGHT’S DEEP',
   recruit: 'SECRET RECRUIT',
   zodiac: 'ZODIAC',
@@ -142,7 +142,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search Riovanes, Genji, Nelveska, Zodiark, Cloud, Chantage, Arithmetician..."
+            placeholder="Search locations, gear, jobs, and more…"
             className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none dark:text-white dark:placeholder:text-stone-400"
           />
           {loadingCatalogs && (
@@ -164,7 +164,7 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-b fft-divider px-4 py-1.5 text-[11px] text-ink-muted">
           <span>
             {loadingCatalogs
-              ? `Indexing full ${catalogTotalEntries}-entry Durai Chronicle catalogs...`
+              ? `Loading all ${catalogTotalEntries} guide entries...`
               : `${results.length} matching entries`}
           </span>
           <span className="font-mono">↑↓ Navigate · Enter Jump · Esc Close</span>
@@ -178,8 +178,7 @@ export function CommandPalette({
         >
           {results.length === 0 ? (
             <p className="p-6 text-center text-xs text-ink-muted">
-              No guide entries matched “{query}”. Try searching Riovanes, Elmdore, Nelveska,
-              Zodiark, Beowulf, or Chantage.
+              No guide entries matched “{query}”. Try a location, a piece of gear, or a job name.
             </p>
           ) : (
             results.map((doc, idx) => {
@@ -216,7 +215,7 @@ export function CommandPalette({
                       <span className="truncate font-display text-sm font-bold text-ink">
                         {title}
                       </span>
-                      {doc.badge && (
+                      {doc.badge && doc.kind !== 'step' && (
                         <span className="font-mono text-[11px] font-semibold text-azure">
                           {doc.badge}
                         </span>

@@ -76,12 +76,12 @@ export function MidlightDeepAndNelveskaSchematic({
         viewBox="0 0 980 400"
         className="h-auto w-full min-w-[700px] select-none"
         role="group"
-        aria-label={`Verified Schematic of Midlight's Deep 10 Floors and Nelveska Temple One-Time Pillar Treasures. ${floorsDone} of 10 floors cleared.`}
+        aria-label={`Overview diagram of Midlight's Deep 10 Floors and Nelveska Temple One-Time Pillar Treasures. ${floorsDone} of 10 floors cleared.`}
       >
         <rect x="4" y="4" width="972" height="392" rx="10" strokeWidth="1.5" className="svg-bg" />
 
         <text x="20" y="30" fontSize="14.5" className="svg-title">
-          VERIFIED SCHEMATIC · MIDLIGHT’S DEEP (10 FLOORS) &amp; NELVESKA PILLARS
+          MIDLIGHT’S DEEP (10 FLOORS) &amp; NELVESKA TEMPLE PILLARS
         </text>
         <text x="20" y="48" fontSize="10.2" className="svg-sublabel">
           Step on 1 random exit tile BEFORE killing the last foe · Bring ~16 Brave Treasure Hunter!
@@ -160,11 +160,11 @@ export function MidlightDeepAndNelveskaSchematic({
           <text x="524" y="178" fontSize="10.0" className="svg-sublabel">
             Stall 0-Faith C7 w/ Rend Speed + Items · Jump 4 + C8/Dragon step
           </text>
-          <text x="524" y="197" fontSize="9.6" className="svg-mono">
-            IC ENHANCED: Chemist’s innate Treasure Hunter + Ignore Elevation
+          <text x="524" y="197" fontSize="9.1" className="svg-mono">
+            ENHANCED MODE: Chemist built-in Treasure Hunter + Ignore Elevation
           </text>
           <text x="524" y="212" fontSize="10" className="svg-sublabel">
-            Verify both drops with Reequip before the second KO.
+            Check both drops with Reequip before the second KO.
           </text>
         </g>
 
@@ -194,8 +194,8 @@ export function MidlightDeepAndNelveskaSchematic({
           <text x="524" y="328" fontSize="9.8" className="svg-mono">
             END LOOT (h0 Darkness): Chaos Blade (7,10) · Chirijiraden (5,12)
           </text>
-          <text x="524" y="348" fontSize="9.8" className="svg-mono">
-            PS1/CLASSIC: 1-battle missable · IC ENHANCED: END Summoner fallback!
+          <text x="524" y="348" fontSize="9.5" className="svg-mono">
+            PS1 / CLASSIC: 1-battle missable · ENHANCED: END Summoner backup!
           </text>
         </g>
 

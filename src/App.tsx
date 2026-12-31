@@ -116,7 +116,7 @@ interface NavItem {
 function ViewFallback() {
   return (
     <div className="fft-window p-10 text-center text-sm text-ink-muted">
-      Loading Durai Chronicle section...
+      Loading guide section...
     </div>
   );
 }
@@ -244,7 +244,6 @@ export function App() {
           stepOrder: step.order,
           title: resolveSpoilerText(step.gate.title, step.gate.spoilerTitle, spoilerSafe, false),
           remaining: res.remainingIds.length,
-          isPermanentPonr: step.gate.isPermanentPonr,
         };
       }
     }
@@ -257,7 +256,7 @@ export function App() {
       : `Campaign Complete (${orderedSteps.length}/${orderedSteps.length})`;
     const nextCutoff = nextGate
       ? `${nextGate.title} (${nextGate.remaining} remaining)`
-      : 'All Soft-Lock & Missable Gates Safe';
+      : 'All cutoff checks complete';
     publishTelemetry(currentLabel, nextCutoff);
   }, [currentStep, nextGate, orderedSteps.length, publishTelemetry]);
 
@@ -346,7 +345,7 @@ export function App() {
   }
 
   const syncBadgeLabel = !firebaseEnabled
-    ? 'Local'
+    ? 'Device Only'
     : syncStatus === 'synced'
       ? 'Synced'
       : syncStatus === 'syncing'
@@ -354,9 +353,9 @@ export function App() {
         : syncStatus === 'conflict'
           ? 'Conflict'
           : syncStatus === 'error'
-            ? 'Sync Err'
+            ? 'Sync Error'
             : user
-              ? 'Cloud'
+              ? 'Cloud Account'
               : 'Sign In';
 
   const totalSearchableEntries =
@@ -373,7 +372,7 @@ export function App() {
 
   const editionBadge =
     editionMode === 'ivalice-chronicles'
-      ? 'Ivalice Chronicles'
+      ? 'The Ivalice Chronicles'
       : editionMode === 'wotl'
         ? 'War of the Lions'
         : 'PS1 Classic';
@@ -386,7 +385,7 @@ export function App() {
             htmlFor={`${idPrefix}-playstyle`}
             className="font-mono text-[11px] font-bold uppercase tracking-wider text-zodiac"
           >
-            Playstyle Scope
+            What to Track
           </label>
           <span className="font-mono text-xs font-bold text-ink">{activeSummary.percent}%</span>
         </div>
@@ -450,7 +449,7 @@ export function App() {
       <div className="fft-window space-y-2 p-3.5">
         <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ponr">
           <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Next Soft-Lock / Cutoff Gate</span>
+          <span>Before You Move On</span>
         </p>
         {nextGate ? (
           <>
@@ -464,13 +463,13 @@ export function App() {
               className="fft-btn w-full py-1.5 text-xs"
             >
               <AlertTriangle className="h-3.5 w-3.5 text-ponr" aria-hidden="true" />
-              <span>Jump to Gate</span>
+              <span>Open Checklist</span>
             </button>
           </>
         ) : (
           <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-acc">
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>All Soft-Lock &amp; Cutoff Gates Safe</span>
+            <span>All cutoff checks complete</span>
           </p>
         )}
       </div>
@@ -544,8 +543,8 @@ export function App() {
                 className="fft-rail-btn"
                 title={
                   spoilerSafe
-                    ? 'Spoiler-Safe Mode ON (click to reveal Lucavi & plot identities)'
-                    : 'Spoilers Revealed (click to enable Spoiler-Safe Mode)'
+                    ? 'Show spoilers'
+                    : 'Hide spoilers'
                 }
               >
                 {spoilerSafe ? (
@@ -568,8 +567,8 @@ export function App() {
                 className="fft-rail-btn"
                 aria-label={
                   state.preferences.theme === 'dark'
-                    ? 'Switch to Durai Papers Light mode'
-                    : 'Switch to Orbonne Vault Dark mode'
+                    ? 'Switch to light mode'
+                    : 'Switch to dark mode'
                 }
               >
                 {state.preferences.theme === 'dark' ? (
@@ -596,7 +595,7 @@ export function App() {
                 type="button"
                 onClick={() => setAuthOpen(true)}
                 className="fft-rail-btn"
-                aria-label={`Cloud sync status: ${syncBadgeLabel}`}
+                aria-label={`Cloud account: ${syncBadgeLabel}`}
               >
                 {firebaseEnabled ? (
                   <Cloud className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />

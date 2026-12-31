@@ -25,7 +25,13 @@ export interface TrophiesAndEditionsViewProps {
 }
 
 type TrophyTab = 'trophies' | 'editions';
-type ScopeFilter = 'all' | 'story' | 'jobs-combat' | 'errands-poach' | 'endgame-chronicle';
+const TROPHY_GROUP_LABELS = {
+  story: 'Story',
+  'jobs-combat': 'Jobs & Combat',
+  'errands-poach': 'Errands & Poaching',
+  'endgame-chronicle': 'Chronicle & Endgame',
+} as const;
+type ScopeFilter = 'all' | keyof typeof TROPHY_GROUP_LABELS;
 
 const GRADE_BADGE: Record<AchievementGrade, string> = {
   platinum: 'fft-pill-azure',
@@ -88,8 +94,8 @@ export function TrophiesAndEditionsView({
   }, [scopeFilter, uncheckedOnly, checked, query, spoilerSafe]);
 
   const tabs: readonly { id: TrophyTab; label: string }[] = [
-    { id: 'trophies', label: `50 Ivalice Chronicles Trophies (${achDone}/${ACHIEVEMENTS.length})` },
-    { id: 'editions', label: 'IC vs War of the Lions vs PS1' },
+    { id: 'trophies', label: `50 Trophies (${achDone}/${ACHIEVEMENTS.length})` },
+    { id: 'editions', label: 'The Ivalice Chronicles vs War of the Lions vs PS1' },
   ];
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
@@ -111,14 +117,14 @@ export function TrophiesAndEditionsView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
-                THE BRAVE, THE FORGOTTEN · ENHANCED MODE TROPHIES · EDITION DELTAS
+                THE BRAVE, THE FORGOTTEN · ENHANCED MODE TROPHIES · EDITION DIFFERENCES
               </p>
               <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
-                50 Trophies &amp; Edition Comparison Matrix
+                50 Trophies &amp; Edition Comparison
               </h1>
             </div>
             <span className="fft-pill fft-pill-zodiac">
-              Enhanced Mode ONLY · 50 PS/Steam · 1,000G Xbox · WotL 171 RA
+              Enhanced Mode: 50 PlayStation/Steam · 1,000G Xbox. War of the Lions: 171 RetroAchievements on PSP.
             </span>
           </div>
         </div>
@@ -160,10 +166,10 @@ export function TrophiesAndEditionsView({
               {(
                 [
                   ['all', `All (${ACHIEVEMENTS.length})`],
-                  ['story', 'Story'],
-                  ['jobs-combat', 'Jobs & Combat'],
-                  ['errands-poach', 'Errands & Poach'],
-                  ['endgame-chronicle', 'Chronicle & Abyss'],
+                  ['story', TROPHY_GROUP_LABELS.story],
+                  ['jobs-combat', TROPHY_GROUP_LABELS['jobs-combat']],
+                  ['errands-poach', TROPHY_GROUP_LABELS['errands-poach']],
+                  ['endgame-chronicle', TROPHY_GROUP_LABELS['endgame-chronicle']],
                 ] as const
               ).map(([s, label]) => (
                 <button
@@ -218,7 +224,7 @@ export function TrophiesAndEditionsView({
                       ach.xboxGamerscore ? ` · ${ach.xboxGamerscore}G` : ' · PS/Steam'
                     }`}
                     label={ach.name}
-                    badge={<span className={`fft-pill ${GRADE_BADGE[ach.grade]}`}>{ach.scope}</span>}
+                    badge={<span className={`fft-pill ${GRADE_BADGE[ach.grade]}`}>{TROPHY_GROUP_LABELS[ach.scope]}</span>}
                     subtitle={
                       <span>
                         {!isSpoiler && <>{ach.description} </>}
@@ -243,7 +249,7 @@ export function TrophiesAndEditionsView({
                         onClick={() => onNavigate({ view: ach.linkedView! })}
                         className="fft-btn py-1 text-[11px]"
                       >
-                        Open Roadmap →
+                        Open Section →
                       </button>
                     )}
                   </div>

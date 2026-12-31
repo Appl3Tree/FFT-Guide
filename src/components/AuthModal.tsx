@@ -36,11 +36,11 @@ export interface AuthModalProps {
 }
 
 const STATUS_LABELS: Record<SyncStatus, string> = {
-  'local-only': 'Local Browser Storage Only',
-  'signed-out': 'Signed Out (Local Storage Active)',
+  'local-only': 'Saved on This Device Only',
+  'signed-out': 'Signed Out (Saved on This Device)',
   syncing: 'Syncing with Cloud...',
   synced: 'Synced Across Devices',
-  conflict: 'Sync Conflict Needs Resolution',
+  conflict: 'Sync Conflict Needs Your Choice',
   error: 'Sync Error',
 };
 
@@ -152,7 +152,7 @@ export function AuthModal({
         setNotice('Signed in and syncing your checklist.');
       }
     } catch (err) {
-      setLocalError(err instanceof Error ? err.message : 'Unable to complete sign-in request.');
+      setLocalError(err instanceof Error ? err.message : 'Could not continue. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -185,7 +185,7 @@ export function AuthModal({
       await onSignOut();
       setEmail('');
       setPassword('');
-      setNotice('Signed out. Guest progress remains saved locally in this browser.');
+      setNotice('Signed out. Your progress stays saved on this device.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Unable to sign out.');
     } finally {
@@ -204,7 +204,7 @@ export function AuthModal({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Cloud Sync and Account"
+        aria-label="Cloud Account"
         tabIndex={-1}
         className="fft-window flex max-h-[86vh] w-full max-w-md flex-col overflow-y-auto"
       >
@@ -215,14 +215,14 @@ export function AuthModal({
             ) : (
               <CloudOff className="h-5 w-5 text-zodiac dark:text-amber-300" aria-hidden="true" />
             )}
-            <h2 className="font-display text-lg font-bold text-ink dark:text-white">Cloud Progress Sync</h2>
+            <h2 className="font-display text-lg font-bold text-ink dark:text-white">Cloud Account</h2>
           </div>
           <button
             type="button"
             onClick={safeClose}
             disabled={busy}
             className="fft-rail-btn px-2 py-1"
-            aria-label="Close cloud sync modal"
+            aria-label="Close cloud account"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -236,9 +236,9 @@ export function AuthModal({
 
           {!firebaseEnabled ? (
             <div className="fft-panel-muted space-y-2 p-4 text-sm text-ink-secondary">
-              <p className="font-semibold text-ink">Local Browser Save Active</p>
+              <p className="font-semibold text-ink">Saved on This Device</p>
               <p className="text-xs leading-relaxed">
-                Every Chapter 1–4 battle stop, Job unlock, Secret Recruit, Midlight’s Deep floor, Tavern Errand, Poach target, and Trophy is saved automatically on this device. Move progress between devices anytime using the Backup &amp; Export window.
+                Your checklist and notes are saved automatically on this device. Use Backup to save a copy you can load on another device.
               </p>
             </div>
           ) : user ? (
@@ -246,15 +246,14 @@ export function AuthModal({
               <div className="fft-panel space-y-1.5 p-3.5 text-sm">
                 <div className="flex items-center gap-2 text-zodiac">
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="font-semibold">Connected FF-Guides Account</span>
+                  <span className="font-semibold">Connected Cloud Account</span>
                 </div>
                 <p className="font-mono text-xs text-ink">
-                  {user.email ?? user.displayName ?? user.uid}
+                  {user.email ?? user.displayName ?? 'Signed in'}
                 </p>
                 <p className="text-xs text-ink-muted">
-                  Checklist progress, theme, Spoiler-Safe mode, Edition Mode (IC / WotL / PS1),
-                  and run notes sync automatically across devices. Focus mode and playstyle stay
-                  tailored per device.
+                  Your checklist, notes, edition, theme, and spoiler settings follow you when you
+                  sign in on another device. Focus mode and your checklist goal stay on this device.
                 </p>
               </div>
 
@@ -289,7 +288,7 @@ export function AuthModal({
               <div
                 className="grid grid-cols-3 gap-1.5"
                 role="tablist"
-                aria-label="Authentication mode"
+                aria-label="Account options"
               >
                 {AUTH_MODES.map((tab, idx) => {
                   const selected = mode === tab.id;

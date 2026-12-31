@@ -17,28 +17,28 @@ const META: Record<
   { label: string; shortLabel: string; className: string; title: string }
 > = {
   'permanent-missable': {
-    label: 'Permanent Missable',
+    label: 'Can Be Missed Permanently',
     shortLabel: 'Missable',
     className: 'recovery-permanent-missable',
-    title: 'One-time battle, steal, or permanent unit retention check — cannot be recovered on this save if missed.',
+    title: 'If you miss this, you will have to load an earlier save to get it.',
   },
   'episode-gated': {
-    label: 'Chapter / Soft-Lock Gate',
-    shortLabel: 'Gated',
+    label: 'Check Timing',
+    shortLabel: 'Check Timing',
     className: 'recovery-episode-gated',
-    title: 'Multi-battle castle sequence or seasonal/chapter trigger requiring preparation.',
+    title: 'Read the guide notes to see when to do this.',
   },
   revisitable: {
     label: 'Revisitable',
     shortLabel: 'Revisitable',
     className: 'recovery-revisitable',
-    title: 'Accessible across Chapter 4 until entering the final Orbonne/Mullonde Point of No Return.',
+    title: 'You can come back for this later.',
   },
   automatic: {
     label: 'Automatic',
     shortLabel: 'Automatic',
     className: 'recovery-automatic',
-    title: 'Earned automatically through main storyline progression.',
+    title: 'This happens automatically as you play the story.',
   },
   'version-specific': {
     label: 'Edition-Specific',

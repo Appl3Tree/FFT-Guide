@@ -209,7 +209,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     hidden: false,
     scope: 'errands-poach',
     recovery: 'revisitable',
-    roadmapTip: 'Poachers\' Dens open in Chapter 3 at Dorter, Warjilis, and Sal Ghidos after poaching any monster.',
+    roadmapTip: 'Bring a poached monster pelt to a Poachers\' Den in Dorter or Warjilis starting in Chapter 3, or in Sal Ghidos starting in Chapter 4.',
     linkedView: 'errands',
     checkId: 'ach-15',
   },
@@ -297,7 +297,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     roadmapTip:
       'Requires mastering all 19 available generic jobs (18 + Bard or Dancer depending on sex, plus Mime has no abilities) including Zodiark on Summoner (and Ultima if doing this on Ramza). Use spillover JP + crystals, and ALWAYS learn Zodiark BEFORE your final JP-purchased ability!',
     spoilerSafeTip:
-      'Learn Zodiark from the Floor 10 END boss (or random END Summoner fallback in IC Enhanced) before purchasing your final standard JP ability.',
+      'Learn Zodiark from the Floor 10 END boss (or from random END Summoner encounters in The Ivalice Chronicles Enhanced) before purchasing your final standard JP ability.',
     linkedView: 'jobs',
     checkId: 'ach-21',
   },
@@ -563,7 +563,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     hidden: true,
     scope: 'jobs-combat',
     recovery: 'revisitable',
-    roadmapTip: 'Requires a female unit in Dancer; let Forbidden Dance proc across 5+ enemy formations.',
+    roadmapTip: 'Requires a female unit in Dancer; let Forbidden Dance land status effects on 3+ enemies across 5 casts.',
     linkedView: 'jobs',
     checkId: 'ach-40',
   },
@@ -591,7 +591,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     hidden: false,
     scope: 'jobs-combat',
     recovery: 'revisitable',
-    roadmapTip: 'Move a Chemist (innate Treasure Hunter in IC) or any unit with Treasure Hunter onto a hidden item tile.',
+    roadmapTip: 'Move a Chemist (built-in Treasure Hunter in The Ivalice Chronicles) or any unit with Treasure Hunter onto a hidden item tile.',
     linkedView: 'secrets',
     checkId: 'ach-42',
   },
@@ -718,21 +718,21 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     ivaliceChronicles:
       'Stealable in Enhanced Mode! The Launch Day Patch removed Safeguard from Marquis Elmdore inside Limberry Castle.',
     warOfTheLions:
-      'UNSTEALABLE in the story fight (Elmdore has Safeguard); alternate sources existed only via PSP Ad-Hoc Multiplayer.',
+      'Elmdore’s Safeguard blocks steals. Get Genji Armor and Masamune instead from Lionel\'s New Liege Lord. PSP players can also earn gear in local multiplayer.',
     ps1Classic:
       'Stealable in the NA PS1 release (Safeguard removed); unstealable in original JP PS1.',
-    impact: 'Bring Beowulf (Chicken) + Thief inside Limberry Castle in NA PS1 and IC Enhanced to claim all 5 pieces.',
+    impact: 'Bring Beowulf (Chicken) + Thief inside Limberry Castle in NA PS1 and The Ivalice Chronicles Enhanced to claim all 5 pieces.',
   },
   {
     id: 'delta-riovanes-retreat',
-    topic: 'Riovanes Castle Multi-Battle Soft-Lock',
+    topic: 'Riovanes Castle Save Warning',
     ivaliceChronicles:
-      'FIXED in Enhanced Mode: players can Retreat to the world map between multi-stage castle battles (resetting dungeon progress) plus Retry Battle. Classic Mode retains the original trap.',
+      'In Enhanced Mode, choose Retreat to return to the world map and start the castle over, or choose Retry Battle. Classic Mode does not let you retreat between fights.',
     warOfTheLions:
-      'Hard soft-lock remains if you overwrite your sole save inside Riovanes (added only a text warning).',
+      'The game warns you before you save, but you can still get stuck if you overwrite your only save inside Riovanes.',
     ps1Classic:
-      'Infamous hard soft-lock if you save inside Riovanes without a world-map backup.',
-    impact: 'Always keep a rotating world-map save before Lionel, Orbonne, Riovanes, and Limberry on PS1/WotL/Classic.',
+      'If you save inside the castle without an earlier save to load, you may be stuck without the right skills or gear.',
+    impact: 'Always keep a rotating world-map save before Lionel, Orbonne, Riovanes, and Limberry on PS1, War of the Lions, and Classic Mode.',
   },
   {
     id: 'delta-wotl-jobs-guests',
@@ -743,7 +743,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
       'Includes Dark Knight, Onion Knight, Balthier, Luso, Agrias\'s Birthday (Tynar Rouge), and PSP Ad-Hoc Melee/Rendezvous (multiplayer cut on Mobile).',
     ps1Classic:
       'Original 20 generic jobs and 5 secret recruits (Beowulf, Reis, Worker 8, Cloud, Byblos) only.',
-    impact: 'Plan IC builds around the 20 standard jobs; use our WotL filter only if playing PSP/Mobile.',
+    impact: 'Plan Ivalice Chronicles builds around the 20 standard jobs; switch to the War of the Lions edition filter if playing PSP or Mobile.',
   },
   {
     id: 'delta-sound-novels',
@@ -754,7 +754,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
       'Japanese release only (cut from Western PSP/Mobile versions).',
     ps1Classic:
       'Japanese release only (untranslated/cut from NA PS1).',
-    impact: 'Completing all 96 Tavern Errands in IC lets Western players experience all 4 Sound Novels officially for the first time.',
+    impact: 'Completing all 96 Tavern Errands in The Ivalice Chronicles lets Western players experience all 4 Sound Novels officially for the first time.',
   },
   {
     id: 'delta-cloud-materia-blade',
@@ -765,7 +765,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
       'Recruited post-Fort Besselat at Lv. 1 without Materia Blade; must loot Materia Blade at Mt. Bervenia peak.',
     ps1Classic:
       'Recruited later (post-Eagrose Keep) at Lv. 1 without Materia Blade; must loot Materia Blade at Bervenia Volcano.',
-    impact: 'Cloud is immediately viable in IC Enhanced, and Materia Blade+ supercharges Limit and magick builds.',
+    impact: 'Cloud is immediately ready for battle in The Ivalice Chronicles Enhanced, and Materia Blade+ boosts Limit and magick builds.',
   },
   {
     id: 'delta-zodiark-ultima-end',
@@ -776,7 +776,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
       'Zodiark had an alternate PSP multiplayer source; Ultima remained missable on Ramza & Luso.',
     ps1Classic:
       'Zodiark is permanently missable if not learned from the Floor 10 boss; Ultima is missable if skipped in Chapter 4.',
-    impact: 'Still learn both on your first try to save hours of RNG grinding on END.',
+    impact: 'Learn both spells at the first opportunity so you do not have to keep returning to Floor 10 END later.',
   },
   {
     id: 'delta-roster-cap',
@@ -787,15 +787,15 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
       '24 units (including monsters and eggs).',
     ps1Classic:
       '16 units (very tight when breeding monsters for Poaching alongside story recruits).',
-    impact: 'IC Enhanced lets you keep every unique recruit, Boco, Ladd, and multiple breeding families simultaneously.',
+    impact: 'The Ivalice Chronicles Enhanced lets you keep every unique recruit, Boco, Ladd, and multiple breeding families at the same time.',
   },
   {
     id: 'delta-update-150-ngplus',
-    topic: 'IC Enhanced Ruleset, Balance & Update 1.5.0 QoL',
+    topic: 'Ivalice Chronicles Enhanced Rules, Balance & Update 1.5.0 Features',
     ivaliceChronicles:
-      'Enhanced overhauls mechanics & balance: same-gender opposite-sign humans get 150% Best Zodiac; males can wear Ribbons & Perfumes; Bags are Bard/Dancer/Reis-only; Oil doubles Fire; Teleport costs 3,000 JP; Chemists get innate Treasure Hunter (unlocking Mt. Bervenia lava tile); Poachers\' Dens open automatically in Ch. 3 with ✨ rare pelts; +30% self-action JP; Fort Besselat Sluice ends on switches OR all-KO; unskippable boss dialogue (Mandalia/Ziekden); no walking through Lionel; endgame Lucavi HP/Speed buffs & no save between Airship 1 and 2. Update 1.5.0 (Jun 16, 2026) added New Game+, in-game Zodiac chart, Remove All Equipment, and camera persistence.',
+      'Enhanced updates mechanics & balance: same-gender opposite-sign humans get 150% Best Zodiac; males can wear Ribbons & Perfumes; Bags are Bard/Dancer/Reis-only; Oil doubles Fire; Teleport costs 3,000 JP; Chemists get built-in Treasure Hunter (unlocking the Mt. Bervenia lava tile); Poachers\' Dens open automatically in Chapter 3 with ✨ rare pelts; +30% self-action JP; Fort Besselat Sluice ends on switches OR defeating all foes; mandatory boss dialogue (Mandalia/Ziekden); no walking past Lionel; endgame boss HP/Speed buffs & no save between Airship 1 and 2. Update 1.5.0 (Jun 16, 2026) added New Game+ (NG+), an in-game Zodiac chart, Remove All Equipment, and camera persistence.',
     warOfTheLions:
-      'Opposite-sex-only 150% Best Zodiac; female-only Ribbons/Perfumes; Teleport 650 JP; Fort Besselat Sluice = defeat all enemies; includes WotL-exclusive jobs/guests/sidequests (Agrias Birthday, Dorter Cletienne, Limberry Inner Court, Disorder in the Order, Lionel\'s New Liege Lord).',
+      'Opposite-sex-only 150% Best Zodiac; female-only Ribbons/Perfumes; Teleport 650 JP; Fort Besselat Sluice = defeat all enemies; includes War of the Lions jobs, guests, and sidequests (Agrias Birthday, Dorter Cletienne, Limberry Inner Court, Disorder in the Order, Lionel\'s New Liege Lord).',
     ps1Classic:
       'Original balance (Teleport 600 JP, lower Job unlock levels, Blaze/Glacier Gun name swap, Oil bug, Fort Besselat Sluice = Ramza pulls both levers, Cloud post-Eagrose).',
     impact: 'Check your edition before relying on Zodiac gender rules, Teleport JP budgets, Ribbons on male units, or late-game boss HP estimates.',

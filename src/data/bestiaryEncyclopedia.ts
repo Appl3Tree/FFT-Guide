@@ -42,7 +42,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Clockwork City of Goug -> Balias Swale -> Golgollada Gallows",
     "zodiac": "Virgo",
     "keySkills": "Shadowblade (HP drain) from range while your squad is split; retreats at critical HP.",
-    "stealOrPoach": "Steal his rare Blood Sword here before critical HP (or Rend Weapon to fully disable Shadowblade; stealing leaves weak swordskills in PS1/WotL).",
+    "stealOrPoach": "Steal his rare Blood Sword here before critical HP (or use Rend Weapon to fully disable Shadowblade; stealing leaves weaker swordskills in PS1 and War of the Lions).",
     "tactics": "Collapse toward the scaffolding, steal/break his Blood Sword, then clear the Archers, Knights, and Time Mages.",
     "recovery": "episode-gated"
   },
@@ -106,7 +106,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
     "zodiac": "Virgo",
-    "keySkills": "Cyclops AoE summon (3-CTR w/ Swiftspell & ~1,085 HP in IC Enhanced) + three Archaeodaemon escorts.",
+    "keySkills": "Cyclops AoE summon (3 clockticks with Swiftspell and ~1,085 HP in The Ivalice Chronicles Enhanced) + three Archaeodaemon escorts.",
     "tactics": "Carry Ramza's stacked Speed/PA from Phase 1 and burst the boss down before Cyclops lands—defeating it ends the fight.",
     "recovery": "episode-gated"
   },
@@ -116,8 +116,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "boss",
     "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
     "zodiac": "Gemini / Virgo / Sagittarius",
-    "keySkills": "Assassins inflict Stop or instant-KO (IC Enhanced makes Virgo Celia 150% Best vs Pisces Rapha!).",
-    "stealOrPoach": "Optional steals: Cachusha (Celia) & Barette (Lettie); WotL Game Hunter Luso can learn Ultima here.",
+    "keySkills": "Assassins inflict Stop or instant-KO (The Ivalice Chronicles Enhanced gives Virgo Celia 150% Best compatibility against Pisces Rapha!).",
+    "stealOrPoach": "Optional steals: Cachusha (Celia) & Barette (Lettie); War of the Lions Game Hunter Luso can learn Ultima here.",
     "tactics": "Bring high-Speed units to protect Rapha and reduce any ONE boss to critical HP (<20%) immediately.",
     "recovery": "episode-gated"
   },
@@ -150,7 +150,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Nelveska Temple",
     "zodiac": "Random",
     "keySkills": "0 Faith (immune to magick & all negative statuses except Confuse), self-damaging Dispose beam, and one 1-HP revive.",
-    "tactics": "Chicken/Disable CANNOT work! Stall with Knight Rend Speed/Power + Items/Chakra healing until Left Pillar (5, 9) Escutcheon II and Right Pillar (1, 9) Javelin II (from height-4 Grassland corner) are verified via Reequip.",
+    "tactics": "Chicken and Disable CANNOT work! Stall with Knight Rend Speed/Power plus Items or Chakra healing until you confirm Left Pillar (5, 9) Escutcheon II and Right Pillar (1, 9) Javelin II (from the height-4 Grassland corner) via Reequip.",
     "recovery": "permanent-missable"
   },
   {
@@ -160,7 +160,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Mount Germinas -> Lake Poescas -> Limberry Castle (Gates -> Keep -> Undercroft)",
     "zodiac": "Gemini",
     "keySkills": "Shirahadori (Blade Grasp) blocks steals; Muramasa/Vampire inflicts Blood Suck & Confuse.",
-    "stealOrPoach": "Steal Genji Gloves, Genji Armor, Genji Helm, Genji Shield, Masamune (NA PS1 & IC Enhanced ONLY; WotL has Safeguard). Learn Ultima on Ramza from Celia/Lettie.",
+    "stealOrPoach": "Steal Genji Gloves, Genji Armor, Genji Helm, Genji Shield, and Masamune (NA PS1 & The Ivalice Chronicles Enhanced ONLY; War of the Lions Elmdore has Safeguard). Learn Ultima on Ramza from Celia or Lettie.",
     "tactics": "Drop Elmdore's Bravery with Chicken/Intimidate so Shirahadori stops blocking steals, strip all 5 Genji/Masamune pieces, and let Ramza tank one Ultima cast.",
     "recovery": "permanent-missable"
   },
@@ -182,7 +182,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Eagrose Castle Keep -> Mullonde Cathedral",
     "zodiac": "Scorpio",
-    "keySkills": "Confuse/Petrify statuses + Odin (3-CTR) / Bahamut (4-CTR) & ~3,000 HP in IC Enhanced.",
+    "keySkills": "Confuse/Petrify statuses + Odin (3 clockticks) / Bahamut (4 clockticks) and ~3,000 HP in The Ivalice Chronicles Enhanced.",
     "stealOrPoach": "Steal Defender from the Phase 1 boss; Move-Find Blood Sword (3, 4) & Healing Staff (6, 3) from height-8 Flagstone.",
     "tactics": "Retains Phase 1's Scorpio sign despite the Capricorn stone! Wear Nu Khai Armbands/Ribbons, spread out, and Silence or burst down fast.",
     "recovery": "episode-gated"
@@ -206,7 +206,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Airship Graveyard (first battle, Necrohol of Mullonde)",
     "zodiac": "Leo",
-    "keySkills": "Bind (Stop), Quake, Melt, Tornado, Meteor (~3,840 HP in IC Enhanced; no manual save before Final Boss in IC Enhanced).",
+    "keySkills": "Bind (Stop), Quake, Melt, Tornado, and Meteor (~3,840 HP in The Ivalice Chronicles Enhanced, with no manual save before the Final Boss).",
     "stealOrPoach": "Guaranteed Ragnarok Knight's Sword Battle Trophy upon defeat.",
     "tactics": "Spread units, ward Stop (or leave 1 decoy), and burst with percentage damage or Swordskills.",
     "recovery": "episode-gated"
@@ -218,7 +218,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Orbonne Vaults 4F–5F -> Necrohol of Mullonde -> Airship Graveyard",
     "zodiac": "Virgo",
-    "keySkills": "Grand Cross (multi-status AoE), Ultima, and Divine/All-Ultima across two phases (IC Enhanced: ~4,650 HP / ~5,500 HP; Tactician Speed 13 / 20).",
+    "keySkills": "Grand Cross (multi-status AoE), Ultima, and Divine/All-Ultima across two phases (The Ivalice Chronicles Enhanced: ~4,650 HP / ~5,500 HP; Tactician Speed 13 / 20).",
     "tactics": "Heal 1-HP Guest immediately, clear the 4 demons before the boss eats their crystals, equip Ribbons/Japa Mala, and use Disable (Phase 1) or Immobilize (Phase 2) + high-speed burst.",
     "recovery": "episode-gated"
   },
@@ -228,7 +228,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Choco Esuna (Chocobo) / Choco Meteor (Black/Red Chocobo)",
-    "stealOrPoach": "Common Poach: Phoenix Down · Rare Poach (~1/8): Hi-Potion",
+    "stealOrPoach": "Common Poach: Phoenix Down · Rare Poach: Hi-Potion",
     "recovery": "revisitable"
   },
   {
@@ -237,7 +237,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Choco Esuna (Chocobo) / Choco Meteor (Black/Red Chocobo)",
-    "stealOrPoach": "Common Poach: Eye Drops · Rare Poach (~1/8): X-Potion",
+    "stealOrPoach": "Common Poach: Eye Drops · Rare Poach: X-Potion",
     "recovery": "revisitable"
   },
   {
@@ -246,7 +246,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Choco Esuna (Chocobo) / Choco Meteor (Black/Red Chocobo)",
-    "stealOrPoach": "Common Poach: Remedy · Rare Poach (~1/8): Barrette (Rare Ware)",
+    "stealOrPoach": "Common Poach: Remedy · Rare Poach: Barrette (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -255,7 +255,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Goblin Punch / Mutilate",
-    "stealOrPoach": "Common Poach: Potion · Rare Poach (~1/8): Hi-Potion",
+    "stealOrPoach": "Common Poach: Potion · Rare Poach: Hi-Potion",
     "recovery": "revisitable"
   },
   {
@@ -264,7 +264,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Goblin Punch / Mutilate",
-    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach (~1/8): Antidote",
+    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach: Antidote",
     "recovery": "revisitable"
   },
   {
@@ -273,7 +273,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Goblin Punch / Mutilate",
-    "stealOrPoach": "Common Poach: Mage Masher · Rare Poach (~1/8): Ancient Sword",
+    "stealOrPoach": "Common Poach: Mage Masher · Rare Poach: Ancient Sword",
     "recovery": "revisitable"
   },
   {
@@ -282,7 +282,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Spark / Flame Attack / Self-Destruct",
-    "stealOrPoach": "Common Poach: Flameburst Bomb · Rare Poach (~1/8): Flame Rod",
+    "stealOrPoach": "Common Poach: Flameburst Bomb · Rare Poach: Flame Rod",
     "recovery": "revisitable"
   },
   {
@@ -291,7 +291,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Spark / Flame Attack / Self-Destruct",
-    "stealOrPoach": "Common Poach: Snowmelt Bomb · Rare Poach (~1/8): Flail of Flame",
+    "stealOrPoach": "Common Poach: Snowmelt Bomb · Rare Poach: Flail of Flame",
     "recovery": "revisitable"
   },
   {
@@ -300,7 +300,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Spark / Flame Attack / Self-Destruct",
-    "stealOrPoach": "Common Poach: Spark Bomb · Rare Poach (~1/8): Flame Shield",
+    "stealOrPoach": "Common Poach: Spark Bomb · Rare Poach: Flame Shield",
     "recovery": "revisitable"
   },
   {
@@ -309,7 +309,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Blaster (Petrify/Stop) / Blood Suck",
-    "stealOrPoach": "Common Poach: Antidote · Rare Poach (~1/8): Battle Boots",
+    "stealOrPoach": "Common Poach: Antidote · Rare Poach: Battle Boots",
     "recovery": "revisitable"
   },
   {
@@ -318,7 +318,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Blaster (Petrify/Stop) / Blood Suck",
-    "stealOrPoach": "Common Poach: Gold Needle · Rare Poach (~1/8): Germinas Boots",
+    "stealOrPoach": "Common Poach: Gold Needle · Rare Poach: Germinas Boots",
     "recovery": "revisitable"
   },
   {
@@ -327,7 +327,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Blaster (Petrify/Stop) / Blood Suck",
-    "stealOrPoach": "Common Poach: Holy Water · Rare Poach (~1/8): Catskin Bag",
+    "stealOrPoach": "Common Poach: Holy Water · Rare Poach: Catskin Bag",
     "recovery": "revisitable"
   },
   {
@@ -336,7 +336,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Mind Blast / Level Blast (drops target 1 Level!)",
-    "stealOrPoach": "Common Poach: Echo Herbs · Rare Poach (~1/8): Hi-Potion",
+    "stealOrPoach": "Common Poach: Echo Herbs · Rare Poach: Hi-Potion",
     "recovery": "revisitable"
   },
   {
@@ -345,7 +345,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Mind Blast / Level Blast (drops target 1 Level!)",
-    "stealOrPoach": "Common Poach: Shoulder Cape · Rare Poach (~1/8): Sleep Blade",
+    "stealOrPoach": "Common Poach: Shoulder Cape · Rare Poach: Sleep Blade",
     "recovery": "revisitable"
   },
   {
@@ -354,7 +354,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Mind Blast / Level Blast (drops target 1 Level!)",
-    "stealOrPoach": "Common Poach: High Ether · Rare Poach (~1/8): Vampire Cape",
+    "stealOrPoach": "Common Poach: High Ether · Rare Poach: Vampire Cape",
     "recovery": "revisitable"
   },
   {
@@ -363,7 +363,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Soulbind / Aqua Soul / Ice Soul",
-    "stealOrPoach": "Common Poach: Holy Water · Rare Poach (~1/8): Ether",
+    "stealOrPoach": "Common Poach: Holy Water · Rare Poach: Ether",
     "recovery": "revisitable"
   },
   {
@@ -372,7 +372,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Soulbind / Aqua Soul / Ice Soul",
-    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach (~1/8): Partisan",
+    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach: Partisan",
     "recovery": "revisitable"
   },
   {
@@ -381,7 +381,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Soulbind / Aqua Soul / Ice Soul",
-    "stealOrPoach": "Common Poach: Mage's Cloak · Rare Poach (~1/8): Elven Cloak",
+    "stealOrPoach": "Common Poach: Mage's Cloak · Rare Poach: Elven Cloak",
     "recovery": "revisitable"
   },
   {
@@ -390,7 +390,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Zombie Touch / Sleep Touch / Drain Touch",
-    "stealOrPoach": "Common Poach: Ether · Rare Poach (~1/8): Kunai",
+    "stealOrPoach": "Common Poach: Ether · Rare Poach: Kunai",
     "recovery": "revisitable"
   },
   {
@@ -399,7 +399,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Zombie Touch / Sleep Touch / Drain Touch",
-    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach (~1/8): Main Gauche",
+    "stealOrPoach": "Common Poach: Hi-Potion · Rare Poach: Main Gauche",
     "recovery": "revisitable"
   },
   {
@@ -408,7 +408,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Zombie Touch / Sleep Touch / Drain Touch",
-    "stealOrPoach": "Common Poach: High Ether · Rare Poach (~1/8): Mythril Gun",
+    "stealOrPoach": "Common Poach: High Ether · Rare Poach: Mythril Gun",
     "recovery": "revisitable"
   },
   {
@@ -417,7 +417,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Death Sentence / Circle / Devil's Gaze",
-    "stealOrPoach": "Common Poach: Shuriken · Rare Poach (~1/8): Platinum Dagger",
+    "stealOrPoach": "Common Poach: Shuriken · Rare Poach: Platinum Dagger",
     "recovery": "revisitable"
   },
   {
@@ -426,7 +426,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Death Sentence / Circle / Devil's Gaze",
-    "stealOrPoach": "Common Poach: Fuma Shuriken · Rare Poach (~1/8): Air Knife",
+    "stealOrPoach": "Common Poach: Fuma Shuriken · Rare Poach: Air Knife",
     "recovery": "revisitable"
   },
   {
@@ -435,7 +435,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Death Sentence / Circle / Devil's Gaze",
-    "stealOrPoach": "Common Poach: Yagyu Darkrood · Rare Poach (~1/8): Zwill Straightblade (Rare Ware)",
+    "stealOrPoach": "Common Poach: Yagyu Darkrood · Rare Poach: Zwill Straightblade (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -444,7 +444,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Feather Bomb / Beak (Petrify)",
-    "stealOrPoach": "Common Poach: Potion · Rare Poach (~1/8): Rubber Boots",
+    "stealOrPoach": "Common Poach: Potion · Rare Poach: Rubber Boots",
     "recovery": "revisitable"
   },
   {
@@ -453,7 +453,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Feather Bomb / Beak (Petrify)",
-    "stealOrPoach": "Common Poach: Phoenix Down · Rare Poach (~1/8): Hunting Crossbow",
+    "stealOrPoach": "Common Poach: Phoenix Down · Rare Poach: Hunting Crossbow",
     "recovery": "revisitable"
   },
   {
@@ -462,7 +462,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Feather Bomb / Beak (Petrify)",
-    "stealOrPoach": "Common Poach: Gold Needle · Rare Poach (~1/8): Featherweave Cloak",
+    "stealOrPoach": "Common Poach: Gold Needle · Rare Poach: Featherweave Cloak",
     "recovery": "revisitable"
   },
   {
@@ -471,7 +471,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Calm Spirit / Spirit of Life",
-    "stealOrPoach": "Common Poach: Eye Drops · Rare Poach (~1/8): Healing Staff (Rare Ware)",
+    "stealOrPoach": "Common Poach: Eye Drops · Rare Poach: Healing Staff (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -480,7 +480,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Calm Spirit / Spirit of Life",
-    "stealOrPoach": "Common Poach: Golden Staff · Rare Poach (~1/8): Faerie Harp (Rare Ware)",
+    "stealOrPoach": "Common Poach: Golden Staff · Rare Poach: Faerie Harp (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -489,7 +489,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Calm Spirit / Spirit of Life",
-    "stealOrPoach": "Common Poach: Protect Ring · Rare Poach (~1/8): Defender (Rare Ware)",
+    "stealOrPoach": "Common Poach: Protect Ring · Rare Poach: Defender (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -498,7 +498,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Titan Crush / Blow Fire",
-    "stealOrPoach": "Common Poach: Battle Axe · Rare Poach (~1/8): Giant's Axe",
+    "stealOrPoach": "Common Poach: Battle Axe · Rare Poach: Giant's Axe",
     "recovery": "revisitable"
   },
   {
@@ -507,7 +507,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Titan Crush / Blow Fire",
-    "stealOrPoach": "Common Poach: Coral Sword · Rare Poach (~1/8): Slasher",
+    "stealOrPoach": "Common Poach: Coral Sword · Rare Poach: Slasher",
     "recovery": "revisitable"
   },
   {
@@ -516,7 +516,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Titan Crush / Blow Fire",
-    "stealOrPoach": "Common Poach: Holy Lance (Rare Ware) · Rare Poach (~1/8): Ivory Pole (Rare Ware)",
+    "stealOrPoach": "Common Poach: Holy Lance (Rare Ware) · Rare Poach: Ivory Pole (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -525,7 +525,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
-    "stealOrPoach": "Common Poach: Platinum Dagger · Rare Poach (~1/8): Ice Shield",
+    "stealOrPoach": "Common Poach: Platinum Dagger · Rare Poach: Ice Shield",
     "recovery": "revisitable"
   },
   {
@@ -534,7 +534,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
-    "stealOrPoach": "Common Poach: Nu Khai Armband · Rare Poach (~1/8): Chameleon Robe",
+    "stealOrPoach": "Common Poach: Nu Khai Armband · Rare Poach: Chameleon Robe",
     "recovery": "revisitable"
   },
   {
@@ -543,7 +543,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
-    "stealOrPoach": "Common Poach: Elixir (Rare Ware) · Rare Poach (~1/8): Omnilex (Rare Ware)",
+    "stealOrPoach": "Common Poach: Elixir (Rare Ware) · Rare Poach: Omnilex (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -552,7 +552,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Almagest / Hurricane / Gigaflare",
-    "stealOrPoach": "Common Poach: Guardian Bracelet · Rare Poach (~1/8): Proudhide Bag",
+    "stealOrPoach": "Common Poach: Guardian Bracelet · Rare Poach: Proudhide Bag",
     "recovery": "revisitable"
   },
   {
@@ -561,7 +561,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Almagest / Hurricane / Gigaflare",
-    "stealOrPoach": "Common Poach: Envoûtement (Rare Ware) · Rare Poach (~1/8): Artemis Bow (Rare Ware)",
+    "stealOrPoach": "Common Poach: Envoûtement (Rare Ware) · Rare Poach: Artemis Bow (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -570,7 +570,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Almagest / Hurricane / Gigaflare",
-    "stealOrPoach": "Common Poach: Wizard's Rod · Rare Poach (~1/8): Stoneshooter (Rare Ware)",
+    "stealOrPoach": "Common Poach: Wizard's Rod · Rare Poach: Stoneshooter (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -579,7 +579,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Ice Breath / Thunder Breath / Fire Breath (plus Nelveska stepping stone!)",
-    "stealOrPoach": "Common Poach: Jade Armlet · Rare Poach (~1/8): Hardscale Bag",
+    "stealOrPoach": "Common Poach: Jade Armlet · Rare Poach: Hardscale Bag",
     "recovery": "revisitable"
   },
   {
@@ -588,7 +588,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Ice Breath / Thunder Breath / Fire Breath (plus Nelveska stepping stone!)",
-    "stealOrPoach": "Common Poach: Cashmere · Rare Poach (~1/8): Dragon Rod (Rare Ware)",
+    "stealOrPoach": "Common Poach: Cashmere · Rare Poach: Dragon Rod (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -597,7 +597,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Ice Breath / Thunder Breath / Fire Breath (plus Nelveska stepping stone!)",
-    "stealOrPoach": "Common Poach: Sortilège (Rare Ware) · Rare Poach (~1/8): Dragon Whisker (Rare Ware)",
+    "stealOrPoach": "Common Poach: Sortilège (Rare Ware) · Rare Poach: Dragon Whisker (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -606,7 +606,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Tri-Breath / Dark Whisper / Tri-Flame",
-    "stealOrPoach": "Common Poach: Blood Sword (Rare Ware) · Rare Poach (~1/8): Scorpion Tail (Rare Ware)",
+    "stealOrPoach": "Common Poach: Blood Sword (Rare Ware) · Rare Poach: Scorpion Tail (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -615,7 +615,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Tri-Breath / Dark Whisper / Tri-Flame",
-    "stealOrPoach": "Common Poach: Septième Sens (Rare Ware) · Rare Poach (~1/8): Rubber Suit (Rare Ware)",
+    "stealOrPoach": "Common Poach: Septième Sens (Rare Ware) · Rare Poach: Rubber Suit (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -624,7 +624,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Tri-Breath / Dark Whisper / Tri-Flame",
-    "stealOrPoach": "Common Poach: Wyrmweave Silk (Rare Ware) · Rare Poach (~1/8): Whale Whisker (Rare Ware)",
+    "stealOrPoach": "Common Poach: Wyrmweave Silk (Rare Ware) · Rare Poach: Whale Whisker (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -633,7 +633,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Beasts' Whisper (revives ally with full HP at the cost of the Pig's life)",
-    "stealOrPoach": "Common Poach: Maiden's Kiss · Rare Poach (~1/8): Hairband (Rare Ware)",
+    "stealOrPoach": "Common Poach: Maiden's Kiss · Rare Poach: Hairband (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -642,7 +642,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
     "keySkills": "Beastmaster adjacent skill: Beasts' Whisper (revives ally with full HP at the cost of the Pig's life)",
-    "stealOrPoach": "Common Poach: Chantage (Rare Ware) · Rare Poach (~1/8): Nagnarok (Rare Ware)",
+    "stealOrPoach": "Common Poach: Chantage (Rare Ware) · Rare Poach: Nagnarok (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -651,7 +651,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
     "keySkills": "Beastmaster adjacent skill: Beasts' Whisper (revives ally with full HP at the cost of the Pig's life)",
-    "stealOrPoach": "Common Poach: Ribbon (Rare Ware) · Rare Poach (~1/8): Fallingstar Bag (Rare Ware)",
+    "stealOrPoach": "Common Poach: Ribbon (Rare Ware) · Rare Poach: Fallingstar Bag (Rare Ware)",
     "recovery": "revisitable"
   },
   {
@@ -776,8 +776,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Enemy Summoner",
     "category": "human-unit",
     "location": "Ch. 3–4 & Midlight’s Deep END",
-    "keySkills": "Bahamut, Odin, Lich, Cyclops (IC END: Zodiark fallback!)",
-    "tactics": "In IC Enhanced, END random Summoners teach Zodiark!",
+    "keySkills": "Bahamut, Odin, Lich, Cyclops (The Ivalice Chronicles Enhanced Floor 10 END: Zodiark backup!)",
+    "tactics": "In The Ivalice Chronicles Enhanced, random Summoners on Floor 10 END can teach Zodiark!",
     "recovery": "revisitable"
   },
   {
@@ -829,8 +829,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "id": "en-job-ultima-demon",
     "name": "Ultima Demon / Archaic Demon",
     "category": "human-unit",
-    "location": "Ch. 4 & Midlight’s Deep END (IC Enhanced!)",
-    "keySkills": "Unholy Darkness, Nanoflare, Ultima (IC END!)",
+    "location": "Ch. 4 & Midlight’s Deep END (The Ivalice Chronicles Enhanced!)",
+    "keySkills": "Unholy Darkness, Nanoflare, Ultima (The Ivalice Chronicles Enhanced END!)",
     "tactics": "Teaches Ramza Ch. 4 Ultima!",
     "recovery": "revisitable"
   }

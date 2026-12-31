@@ -78,3 +78,46 @@ All comparisons used the actual live GameFAQs `/faqs` indexes for PSP WotL (`htt
 - **One-boost Faith buffer:** A +4 in-battle boost adds 1 permanent Faith. Use ≤92 on PS1 to allow for AeroStar’s cited 94 threshold, or ≤93 where the cutoff is 95.
 - **Uncorroborated percentage removed:** Removed unsupported `25%` IC Enhanced END revisit Summoner spawn precision across `trophiesAndEditions.ts`, `bestiaryEncyclopedia.ts`, and `CONTENT_VERIFICATION.md`; all references now state the verified qualitative fallback (`metroidcomposite` confirms enemy Zodiark Summoners & Ultima Demons on END revisits without specifying an exact %).
 - **Canonical Progress IDs:** Zero IDs added, removed, or renamed (`145` total intact; `pickup-mustadio-keep` relocated Stop #08 → #07, `pickup-cloud-flower` & `pickup-materia-blade-peak` relocated Stop #20 → #16 while retaining valid `<= stepOrder` gate invariants).
+
+---
+
+## Unknown / Unverified Data
+
+Items below are omitted, approximated, or noted with safe player-facing fallbacks rather than presented as single-edition certainties. All citations stay in this verification log rather than in rendered UI prose.
+
+1. **Permanent Faith Desertion Threshold (`>= 94` vs `>= 95`):**
+   - **Affected Editions:** Original PS1 vs *War of the Lions* / *The Ivalice Chronicles*.
+   - **Why Uncertain / Conflicting:** `AeroStar`'s PS1 *Battle Mechanics Guide* (`faqs/3876`) contradicts itself between `[1.1]` (`permanent Faith of 94 or greater`) and `[6.10]` (`greater than or equal to 95 at the end of a battle`, with `85 to 94` as warnings), while `QuMarsh`, Final Fantasy Wiki, RPG Site, Game8, and IGN consistently document `>= 95` across *War of the Lions* and *The Ivalice Chronicles*.
+   - **Player-Safe Handling:** The reference keeps the `>= 95` threshold for permanent Faith and the lower PS1 safety target (`<= 92` versus `<= 93` elsewhere). A `+4` battle boost adds `+1` permanent Faith. The guide does not treat the conflicting PS1 descriptions of temporary versus permanent Faith as established.
+
+2. **Exact Formation Spawn Rate for *The Ivalice Chronicles* Enhanced Midlight's Deep Floor 10 (`END`) Revisit Zodiark Summoners & Ultima Demons:**
+   - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
+   - **Why Unknown:** `metroidcomposite` (`faqs/82197`) confirms enemy Summoners casting Zodiark and Ultima Demons casting Ultima can spawn on `END` revisits after clearing Serpentarius, without giving an exact formation rate. The earlier `25%` figure could not be corroborated.
+   - **Player-Safe Handling:** UI states the verified qualitative backup without inventing a percentage and recommends learning both spells on the first story opportunity.
+
+3. **Ragnarok Guaranteed Battle Trophy Stage (Airship Graveyard Fight 1 vs Lost Halidom):**
+   - **Affected Editions:** Cross-edition battle table discrepancy.
+   - **Why Conflicting:** `QuMarsh` (Battle 57) and the Final Fantasy Wiki place the guaranteed Ragnarok reward after Airship Graveyard Fight 1, whereas Caves of Narshe's battle table (`battle=60`) lists it at Lost Halidom.
+   - **Player-Safe Handling:** The guide follows the two agreeing sources (Airship Graveyard Fight 1). It also lists the pre-cutoff rare Treasure Hunter tile on Midlight's Deep Floor 8 (`VOYAGE / The Switchback`).
+
+4. **Fixed Enemy & Story Boss HP Values Across Editions and Difficulties:**
+   - **Affected Editions:** All editions (randomized level/stat rolls on humans and monsters; Squire vs Tactician scaling in *The Ivalice Chronicles* Enhanced).
+   - **Why Omitted / Approximated:** Enemy HP varies with level rolls, equipment rolls, and Enhanced Mode difficulty settings rather than holding a single static constant.
+   - **Player-Safe Handling:** Bestiary cards intentionally omit fixed HP columns (never printing `"HP unverified"`), and *The Ivalice Chronicles* Enhanced boss HP planning values (e.g., `~1,085`, `~2,334`, `~3,000`, `~3,840`, `~4,650 / ~5,500`) are explicitly marked approximate (`~`).
+
+5. **Rare Poach Probability Across Editions (`~12.5% [1/8]` vs `5%` reports):**
+   - **Affected Editions:** PS1 / *War of the Lions* vs *The Ivalice Chronicles* (Enhanced Mode).
+   - **Why Conflicting / Unverified:** Caves of Narshe (`poaching.php`) and longtime FFT guides document roughly `1/8` (`~12.5%`) for rare poaches, whereas Final Fantasy Wiki's *Poach (Tactics)* article cites `5%` rare vs `95%` common carcass odds, and Square Enix has not published an official Enhanced Mode rate table (Enhanced Mode marks rare pelts visibly with a `✨` sparkle icon).
+   - **Player-Safe Handling:** Reference pages note `~12.5% (1/8)` for PS1 / *War of the Lions* alongside the `✨` sparkle indicator for *The Ivalice Chronicles* Enhanced without claiming a single unverified Enhanced percentage.
+
+6. **Chemist Built-In + Equipped Treasure Hunter Stacking Bonus in *The Ivalice Chronicles* Enhanced:**
+   - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
+   - **Why Partially Verified:** *The Ivalice Chronicles*'s own in-game description confirms *"The probability of finding rare items is increased for chemists"*, and empirical testing (`pearlstar.sakura.ne.jp/study/fft/others/moveability02.html`) measured a `+25%` rare-rate floor boost when equipping Treasure Hunter on a Chemist (100% rare chance at Bravery `<= 25`), though Square Enix has not published the exact source formula.
+   - **Player-Safe Handling:** Described carefully as `"roughly +25% rare odds"` alongside the standard `(100 - Bravery)%` rule.
+
+7. ***Master of All Trades* Trophy Unlock-Order Glitch (Learning Zodiark Last):**
+   - **Affected Edition:** *The Ivalice Chronicles* (Enhanced Mode).
+   - **Why Unverified Across Patches:** The existing achievement notes report trouble if Zodiark is learned last, but the affected versions and exact conditions are not established.
+   - **Player-Safe Handling:** Learn Zodiark before buying the final standard JP ability.
+
+8. ***The Ivalice Chronicles* Vampire Cat and Grenade rare poach names:** The [Caves of Narshe poach table](https://www.cavesofnarshe.com/fft/poaching.php) lists Catskin Bag and Flail of Flame, which the guide retains. [RPG Site's table](https://www.rpgsite.net/guide/18616-final-fantasy-tactics-the-ivalice-chronicles-poaching-guide-how-to-get-ten-rare-ware) lists Croakadile Bag and Flame Mace, respectively. It is not clear whether this is a difference between game versions, localization, or a table error.

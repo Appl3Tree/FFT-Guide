@@ -55,7 +55,7 @@ const CHAPTERS: readonly { id: 'all' | StoryChapterId; label: string }[] = [
   { id: 'ch-2', label: 'Ch. 2 · Manipulative' },
   { id: 'ch-3', label: 'Ch. 3 · The Valiant' },
   { id: 'ch-4', label: 'Ch. 4 · Name of Love' },
-  { id: 'ch-end', label: 'Midlight’s Deep & Finale' },
+  { id: 'ch-end', label: 'Endgame' },
 ];
 
 export function WalkthroughView({
@@ -156,6 +156,13 @@ export function WalkthroughView({
     [orderedSteps, visibleSteps, activeStopId],
   );
 
+  const isChapterOne = activeStep.chapter === 'ch-1';
+  const hasPoachersDen = !isChapterOne && activeStep.chapter !== 'ch-2';
+  const showExclusiveRecruits = editionMode === 'wotl';
+  const hasRecruitLinks = activeStep.linkedRecruitIds?.some(
+    (id) => showExclusiveRecruits || !WOTL_ONLY_RECRUIT_IDS[id],
+  );
+
   const activeIdx = orderedSteps.findIndex((s) => s.id === activeStep.id);
   const prevStep = activeIdx > 0 ? orderedSteps[activeIdx - 1] : null;
   const nextStep =
@@ -212,7 +219,7 @@ export function WalkthroughView({
         <div className="fft-window-header flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
-              Chapters 1–4 Walkthrough · Inline Battle &amp; Bestiary Notes
+              Chapters 1–4 · Battle Tips &amp; Enemy Details
             </p>
             <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
               War of the Lions Campaign &amp; Endgame (20 Stops)
@@ -226,7 +233,7 @@ export function WalkthroughView({
               className={focusMode ? 'fft-btn-primary py-1.5 text-xs' : 'fft-rail-btn'}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{focusMode ? 'Focus Mode: ON' : 'Side-by-Side Focus'}</span>
+              <span>{focusMode ? 'Turn Off Focus Mode' : 'Turn On Focus Mode'}</span>
             </button>
             {focusMode && wakeLock.status === 'active' && (
               <span className="fft-pill fft-pill-azure font-mono">Screen Awake</span>
@@ -275,7 +282,7 @@ export function WalkthroughView({
                   type="button"
                   aria-current={selected ? 'step' : undefined}
                   onClick={() => selectStop(step)}
-                  title={`Stop #${String(step.order).padStart(2, '0')}: ${step.title}`}
+                  title={step.order <= activeStep.order ? `Stop #${String(step.order).padStart(2, '0')}: ${step.title}` : undefined}
                   className={`shrink-0 rounded-md border px-2.5 py-1.5 font-mono text-xs font-bold transition-colors ${
                     selected
                       ? 'border-rose-700 bg-rose-500/15 text-ink dark:border-amber-300 dark:bg-amber-400/20'
@@ -308,12 +315,12 @@ export function WalkthroughView({
                 STOP #{String(activeStep.order).padStart(2, '0')} / {orderedSteps.length}
               </span>
               <span className="font-mono text-xs text-ink-muted">
-                Rec. {activeStep.recommendedLevel}
+                Recommended {activeStep.recommendedLevel}
               </span>
             </div>
             <span className="font-mono text-xs text-azure">
               {editionMode === 'ps1' && activeStep.ps1Location
-                ? `${activeStep.ps1Location} (IC/WotL: ${activeStep.location})`
+                ? `${activeStep.ps1Location} (The Ivalice Chronicles / War of the Lions: ${activeStep.location})`
                 : activeStep.location}
             </span>
           </div>
@@ -357,25 +364,26 @@ export function WalkthroughView({
         <section className="space-y-2">
           <h2 className="flex items-center gap-2 font-display text-base font-bold text-ink">
             <Compass className="h-4 w-4 text-zodiac" aria-hidden="true" />
-            <span>Tactical Route &amp; Battle Guidance</span>
+            <span>Where to Go &amp; How to Win</span>
           </h2>
-          {activeStep.order >= 2 && (
-            <p className="rounded-md border fft-divider bg-canvas px-3 py-2 font-mono text-[11px] leading-relaxed text-ink-muted">
-              {TILE_DIRECTIONS}
-            </p>
-          )}
           <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
             {activeStep.directions.map((dir, idx) => (
               <li key={idx}>{dir}</li>
             ))}
           </ol>
+          {activeStep.order > 2 && (
+            <p className="rounded-md border fft-divider bg-canvas px-3 py-2 text-xs leading-relaxed text-ink-muted">
+              {TILE_DIRECTIONS}
+            </p>
+          )}
+
         </section>
 
         {activeStep.pickups.length > 0 && (
           <section className="space-y-2.5 border-t fft-divider pt-4">
             <h2 className="flex items-center gap-2 font-display text-base font-bold text-ink">
               <Sparkles className="h-4 w-4 text-zodiac" aria-hidden="true" />
-              <span>Missables, Recruits &amp; Save Checkpoints</span>
+              <span>Stop Checklist</span>
             </h2>
             <div className="grid gap-2.5 md:grid-cols-2">
               {activeStep.pickups.map((p) => (
@@ -404,7 +412,7 @@ export function WalkthroughView({
           <section className="space-y-2.5 border-t fft-divider pt-4">
             <h2 className="flex items-center gap-2 font-display text-base font-bold text-ink">
               <Swords className="h-4 w-4 text-lion" aria-hidden="true" />
-              <span>Boss Quick-Cards</span>
+              <span>Boss Tips</span>
             </h2>
             <div className="grid gap-3 lg:grid-cols-2">
               {activeStep.bosses.map((boss) => (
@@ -457,10 +465,7 @@ export function WalkthroughView({
             >
               <span className="flex items-center gap-2 font-display text-sm font-bold">
                 <BookOpen className="h-4 w-4 text-zodiac" aria-hidden="true" />
-                <span>
-                  Inline Area Bestiary Dossier ({activeStep.linkedEnemyIds.length} Foes — Stay on
-                  Page)
-                </span>
+                <span>Enemy Details ({activeStep.linkedEnemyIds.length})</span>
               </span>
               <ChevronDown
                 className={`h-4 w-4 transition-transform ${enemiesOpen ? 'rotate-180' : ''}`}
@@ -473,7 +478,7 @@ export function WalkthroughView({
                 {bestiaryLoading ? (
                   <div className="flex items-center justify-center gap-2 p-4 text-xs text-ink-muted">
                     <Loader2 className="h-4 w-4 animate-spin text-zodiac" aria-hidden="true" />
-                    <span>Loading inline Bestiary entries...</span>
+                    <span>Loading enemy details...</span>
                   </div>
                 ) : (
                   <div className="grid gap-2.5 md:grid-cols-2">
@@ -493,13 +498,11 @@ export function WalkthroughView({
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-ink-secondary">
-                          <strong className="text-azure">Skills:</strong> {en.keySkills}
-                        </p>
-                        {en.stealOrPoach && (
-                          <p className="text-[11px] text-ink-muted">
-                            Steal/Poach: {en.stealOrPoach}
-                          </p>
+                        {(!isChapterOne || en.category !== 'monster') && (
+                          <p className="text-[11px] text-ink-secondary">{en.keySkills}</p>
+                        )}
+                        {en.stealOrPoach && (hasPoachersDen || en.category !== 'monster') && (
+                          <p className="text-[11px] text-ink-muted">{en.stealOrPoach}</p>
                         )}
                       </div>
                     ))}
@@ -510,13 +513,14 @@ export function WalkthroughView({
           </section>
         )}
 
-        {activeStep.linkedRecruitIds && activeStep.linkedRecruitIds.length > 0 && (
+        {hasRecruitLinks && (
           <section className="flex flex-wrap items-center gap-2 border-t fft-divider pt-4 text-xs">
             <span className="font-mono text-[11px] font-bold uppercase text-ink-muted">
-              Secret Recruits Unlocked:
+              Who Can Join:
             </span>
-            {activeStep.linkedRecruitIds.map((rid) => {
+            {activeStep.linkedRecruitIds?.map((rid) => {
               const isWotlOnly = WOTL_ONLY_RECRUIT_IDS[rid] === true;
+              if (isWotlOnly && !showExclusiveRecruits) return null;
               return (
                 <button
                   key={rid}
@@ -529,7 +533,7 @@ export function WalkthroughView({
                   <Users className="h-3 w-3 text-azure" aria-hidden="true" />
                   <span>
                     {getProgressLabel(rid, spoilerSafe)}
-                    {isWotlOnly ? ' (WotL Only)' : ''}
+                    {isWotlOnly ? ' (War of the Lions Only)' : ''}
                   </span>
                 </button>
               );
@@ -555,7 +559,7 @@ export function WalkthroughView({
           {gateEval && !gateEval.isSafe && (
             <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-ponr">
               <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-              {gateEval.remainingIds.length} gate check(s) pending
+              {gateEval.remainingIds.length} left to check
             </span>
           )}
 

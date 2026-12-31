@@ -52,7 +52,7 @@ export function CheckBoxRow({
         checked
           ? 'border-cyan-700 bg-cyan-500/15 dark:border-cyan-400/55 dark:bg-cyan-500/20'
           : disabled
-            ? 'fft-ponr-card'
+            ? 'fft-cutoff-card'
             : 'fft-panel hover:border-amber-700/70 dark:hover:border-amber-300/75'
       } ${className}`}
     >

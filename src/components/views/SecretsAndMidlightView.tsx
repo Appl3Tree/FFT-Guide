@@ -175,7 +175,7 @@ export function SecretsAndMidlightView({
         </div>
       ) : error ? (
         <div className="fft-window flex flex-col items-center gap-3 p-8 text-sm">
-          <p className="text-ponr">Failed to load Midlight’s Deep module.</p>
+          <p className="text-ponr">Could not load Midlight’s Deep &amp; Secret Characters.</p>
           <button type="button" onClick={() => setReloadTick((n) => n + 1)} className="fft-btn text-xs">
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry</span>
@@ -218,10 +218,10 @@ export function SecretsAndMidlightView({
                         monoTag={`FLOOR ${String(fl.floorNo).padStart(2, '0')} / 10`}
                         label={
                           editionMode === 'wotl'
-                            ? `${fl.wotlName} (IC: ${fl.icName})`
+                            ? `${fl.wotlName} (The Ivalice Chronicles: ${fl.icName})`
                             : editionMode === 'ps1'
-                              ? `${fl.ps1Name} (WotL: ${fl.wotlName})`
-                              : `${fl.icName} (WotL: ${fl.wotlName} · PS1: ${fl.ps1Name})`
+                              ? `${fl.ps1Name} (War of the Lions: ${fl.wotlName})`
+                              : `${fl.icName} (War of the Lions: ${fl.wotlName} · PS1: ${fl.ps1Name})`
                         }
                         badge={<RecoveryBadge status={fl.recovery} compact />}
                       />
@@ -275,7 +275,7 @@ export function SecretsAndMidlightView({
                             }`}
                           >
                             <Users className="h-3 w-3" aria-hidden="true" />
-                            {wotlOnly ? 'WotL Only' : rec.uniqueJob}
+                            {wotlOnly ? 'War of the Lions Only' : rec.uniqueJob}
                           </span>
                           <RecoveryBadge status={rec.recovery} compact />
                         </span>
@@ -299,8 +299,8 @@ export function SecretsAndMidlightView({
 
               <div className="fft-window flex flex-wrap items-center justify-between gap-2 p-4 text-xs lg:col-span-2">
                 <p className="text-ink-secondary">
-                  Ready for Nelveska Temple or Limberry Castle? Jump straight to the live pre-battle
-                  Point of No Return gates in the chronological walkthrough.
+                  Getting ready for Nelveska Temple? Open its walkthrough stop and checklist before
+                  you start the battle.
                 </p>
                 <button
                   type="button"

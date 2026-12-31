@@ -15,23 +15,23 @@ const WALKTHROUGH_STEPS_META_LIST = [
     ps1Location: 'Orbonne Monastery -> Magic City Gariland',
     recommendedLevel: 'Lv. 1–2',
     summary:
-      'Survive the prologue ambush at Orbonne Monastery and clear the opening cadet skirmish in Gariland to unlock the world map and Warriors\' Guild.',
+      'Clear the opening ambush at Orbonne Monastery and the first battle in Gariland to open the world map and Warriors’ Guild.',
     pickups: [
       {
         id: 'pickup-ramza-zodiac-capricorn',
-        label: 'Set Ramza Birthday (Capricorn or Taurus)',
+        label: 'Pick Ramza’s Birthday (Capricorn or Taurus)',
         location: 'New Game Setup',
         category: 'story-flag',
         recovery: 'permanent-missable',
-        note: 'Capricorn also grants 150% Best compatibility with female ally Agrias (Cancer).',
+        note: 'Capricorn also gives 150% Best compatibility with Agrias (Cancer).',
       },
       {
         id: 'pickup-squire-jp-boost',
-        label: 'Learn Squire JP Boost & Focus (Accumulate)',
+        label: 'Learn Squire’s JP Boost & Focus (PS1: Accumulate)',
         location: 'Gariland / Early Training',
         category: 'ability-learn',
         recovery: 'revisitable',
-        note: 'Equip JP Boost when training and use Focus for a reliable action each turn; spend the JP earned in your current job.',
+        note: 'Equip JP Boost while training and use Focus to earn Job Points on turns without a target.',
       },
     ],
     linkedEnemyIds: ['en-job-squire', 'en-job-chemist'],
@@ -55,7 +55,7 @@ const WALKTHROUGH_STEPS_META_LIST = [
         location: 'Mandalia Plains',
         category: 'story-flag',
         recovery: 'episode-gated',
-        note: 'Applies to the deployed squad. In IC Enhanced, the later Ziekden dialogue offsets Ramza’s gain, not the other recruits’ gains.',
+        note: 'Applies to the deployed squad. In The Ivalice Chronicles Enhanced, mandatory dialogue at Ziekden Fortress later offsets Ramza’s gain, while your other deployed recruits keep theirs.',
       },
     ],
     gate: {
@@ -193,11 +193,11 @@ const WALKTHROUGH_STEPS_META_LIST = [
       },
       {
         id: 'pickup-mustadio-keep',
-        label: 'Recruit & Keep Mustadio (Opens the Chapter 4 Goug Chain)',
+        label: 'Recruit & Keep Mustadio Permanently',
         location: 'Immediately after Goug Lowtown',
         category: 'secret-recruit',
         recovery: 'permanent-missable',
-        note: 'Required for Beowulf, Reis, Construct 8, Cloud, Nelveska Temple, and IC trophies ach-48 & ach-49.',
+        note: 'Never dismiss him or let him crystallize — keeping Mustadio in your party is required for major Chapter 4 sidequests, secret recruits, and two Ivalice Chronicles story trophies.',
       },
     ],
     linkedEnemyIds: ['en-boss-golgollada-gaffgarion', 'en-mon-skeleton', 'en-mon-ghoul', 'en-mon-floating-eye', 'en-mon-bonesnatch', 'en-mon-ghast'],
@@ -208,8 +208,8 @@ const WALKTHROUGH_STEPS_META_LIST = [
     order: 8,
     chapter: 'ch-2',
     chapterTitle: 'Chapter 2: The Manipulative & the Subservient',
-    title: 'Lionel Castle Gauntlet (Gates & Oratory)',
-    spoilerTitle: 'Lionel Castle Gauntlet (Gaffgarion 1v1 & Cúchulainn)',
+    title: 'Lionel Castle (Gates & Oratory)',
+    spoilerTitle: 'Lionel Castle (Gaffgarion 1v1 & Cúchulainn)',
     location: 'Lionel Castle, Castle Gates -> Lionel Castle, Oratory',
     ps1Location: 'At the Gate of Lionel Castle -> Inside of Lionel Castle',
     recommendedLevel: 'Lv. 17–20',
@@ -229,9 +229,9 @@ const WALKTHROUGH_STEPS_META_LIST = [
     ],
     gate: {
       id: 'gate-lionel-mustadio',
-      title: 'Lionel Castle Multi-Battle, Boco & Mustadio Retention Gate',
+      title: 'Before Lionel Castle: Save Backup, Boco & Mustadio',
       warning:
-        'Keep a world-map backup before the siege. Confirm Boco from Araguay Woods and Mustadio from Goug Lowtown are already in your roster. Losing Mustadio permanently cuts off the Chapter 4 Goug chain and can block two IC trophies.',
+        'Keep a separate world-map save before entering Lionel Castle (two battles with no shops in between). Confirm Boco from Araguay Woods and Mustadio from Goug Lowtown are still in your party — losing Mustadio permanently locks out a major Chapter 4 sidequest chain and two Ivalice Chronicles trophies.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: ['pickup-boco-recruit', 'pickup-mustadio-keep', 'pickup-lionel-backup-save'],
@@ -320,7 +320,7 @@ const WALKTHROUGH_STEPS_META_LIST = [
     ps1Location: 'At the Gate of Riovanes Castle -> Inside -> Riovanes Rooftop',
     recommendedLevel: 'Lv. 29–34',
     summary:
-      'Conquer the most infamous three-battle sequence in Final Fantasy Tactics: a 1v1 duel, a Lucavi Guardian transformation, and a turn-1 rooftop rescue.',
+      'Clear the toughest three-battle castle sequence in the game: a 1-on-1 duel, a major boss fight, and a fast rooftop rescue.',
     spoilerSummary:
       'Survive Ramza\'s 1v1 duel with Wiegraf, defeat Lucavi Belias and his Archaeodaemons in the Keep, then save Rapha from Marquis Elmdore, Celia, and Lettie on the Roof.',
     pickups: [
@@ -330,7 +330,7 @@ const WALKTHROUGH_STEPS_META_LIST = [
         location: 'World Map (Pre-Riovanes)',
         category: 'soft-lock-save',
         recovery: 'permanent-missable',
-        note: 'Hard soft-lock in PS1/WotL/IC Classic; IC Enhanced allows retreating between battles.',
+        note: 'Hard soft-lock on PS1, War of the Lions, and Ivalice Chronicles Classic; Ivalice Chronicles Enhanced lets you retreat between battles.',
       },
       {
         id: 'pickup-chameleon-robe-or-auto-potion',
@@ -343,10 +343,10 @@ const WALKTHROUGH_STEPS_META_LIST = [
     ],
     gate: {
       id: 'gate-riovanes-softlock',
-      title: 'Riovanes Castle Multi-Battle Soft-Lock Gate',
-      spoilerTitle: 'Riovanes Castle Soft-Lock Gate (Wiegraf 1v1 / Belias / Roof)',
+      title: 'Before Riovanes Castle: Save-Slot & Duel Prep',
+      spoilerTitle: 'Before Riovanes Castle: Save-Slot & Duel Prep (Wiegraf / Belias / Roof)',
       warning:
-        'NEVER overwrite your only save inside Riovanes Castle on PS1, WotL, or IC Classic! Confirm your world-map backup save and Ramza\'s Chameleon Robe / Auto-Potion X-Potion setup before entering. (IC Enhanced adds Retreat between stages.)',
+        'NEVER overwrite your only save inside Riovanes Castle on PS1, War of the Lions, or Ivalice Chronicles Classic! Confirm your separate world-map backup save and Ramza\'s Chameleon Robe / Auto-Potion (X-Potion) setup before entering. (Ivalice Chronicles Enhanced lets you retreat between stages.)',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: ['pickup-riovanes-backup-save', 'pickup-chameleon-robe-or-auto-potion'],
@@ -469,7 +469,7 @@ const WALKTHROUGH_STEPS_META_LIST = [
         location: 'Height-18 Basalt peak · Left 1, Up 9 from the height-3 Basalt corner',
         category: 'move-find',
         recovery: 'revisitable',
-        note: 'IC Enhanced gives Cloud Materia Blade on join and places Materia Blade+ (WP 16, MA +4) on the peak.',
+        note: 'The Ivalice Chronicles Enhanced gives Cloud Materia Blade on join and places Materia Blade+ (WP 16, MA +4) on the peak.',
       },
     ],
     gate: {
@@ -492,7 +492,7 @@ const WALKTHROUGH_STEPS_META_LIST = [
     chapterTitle: 'Chapter 4: In the Name of Love',
     title: 'Mount Germinas, Lake Poescas & Limberry Castle Gauntlet',
     spoilerTitle: 'Mount Germinas, Lake Poescas & Limberry Castle (Elmdore Genji & Zalera)',
-    location: 'Mount Germinas -> Lake Poescas -> Limberry Castle (Gate, Keep, WotL Inner Court, Undercroft)',
+    location: 'Mount Germinas -> Lake Poescas -> Limberry Castle (Gate, Keep, War of the Lions Inner Court, Undercroft)',
     ps1Location: 'Germinas Peak -> Poeskas Lake -> Limberry Castle',
     recommendedLevel: 'Lv. 48–54',
     summary:
@@ -502,11 +502,11 @@ const WALKTHROUGH_STEPS_META_LIST = [
     pickups: [
       {
         id: 'pickup-elmdore-genji',
-        label: 'Steal Elmdore\'s Genji Gear & Masamune (NA PS1 & IC Enhanced)',
+        label: 'Steal Elmdore\'s Genji Gear & Masamune (NA PS1 & Ivalice Chronicles Enhanced)',
         location: 'Limberry Castle, Keep',
         category: 'missable-steal',
         recovery: 'permanent-missable',
-        note: 'Unstealable in War of the Lions (Safeguard); stealable in IC Enhanced via Launch Day Patch.',
+        note: 'Unstealable in War of the Lions (Safeguard); stealable in The Ivalice Chronicles Enhanced via the Launch Day Patch.',
       },
       {
         id: 'pickup-ramza-ultima',
@@ -514,14 +514,14 @@ const WALKTHROUGH_STEPS_META_LIST = [
         location: 'Limberry Gate (best); Keep or Mullonde Sanctuary as backups',
         category: 'ability-learn',
         recovery: 'version-specific',
-        note: 'Required for Master of All Trades on Ramza; IC Enhanced also adds Ultima Demons on Midlight\'s Deep END.',
+        note: 'Required for Master of All Trades on Ramza; The Ivalice Chronicles Enhanced also adds Ultima Demons on Midlight\'s Deep END.',
       },
     ],
     gate: {
       id: 'gate-limberry-elmdore',
       title: 'Limberry Castle Elmdore Genji & Ramza Ultima Gate',
       warning:
-        'Learn Ultima at the Gate before reducing either Assassin to critical. The Keep is your only chance to steal from Elmdore (NA PS1 and patched IC Enhanced); skip those steals against Safeguard in WotL.',
+        'Learn Ultima at the Gate before reducing either Assassin to critical HP. The Keep is your only chance to steal from Elmdore (NA PS1 and patched Ivalice Chronicles Enhanced); skip those steals in War of the Lions because of Safeguard.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: ['pickup-elmdore-genji', 'pickup-ramza-ultima'],
@@ -576,7 +576,7 @@ const WALKTHROUGH_STEPS_META_LIST = [
         location: 'Midlight\'s Deep Floor 10 (END)',
         category: 'ability-learn',
         recovery: 'version-specific',
-        note: 'First-fight learn chance is 90% per qualifying hit. The boss cannot be replayed; IC Enhanced has an enemy Summoner fallback and WotL PSP has Rendezvous.',
+        note: 'First-fight learn chance is 90% per qualifying hit. The boss cannot be replayed; The Ivalice Chronicles Enhanced adds an enemy Summoner backup on revisits and War of the Lions (PSP) has Rendezvous.',
       },
       {
         id: 'pickup-byblos-survive',
@@ -600,7 +600,7 @@ const WALKTHROUGH_STEPS_META_LIST = [
       title: 'Midlight\'s Deep Floor 10 (END) Zodiark & Byblos Gate',
       spoilerTitle: 'Midlight\'s Deep Floor 10 (Elidibus Zodiark & Byblos) Gate',
       warning:
-        'The boss can’t be fought again. Confirm Zodiark on a surviving Summoner (90% learn roll) and Byblos alive before the final hit. Leave unchecked treasure tiles for a return visit, but reload if a tile is consumed for the wrong item. IC Enhanced can also recover Zodiark from enemy Summoners on END.',
+        'The boss cannot be fought again. Confirm Zodiark on a surviving Summoner (90% learn roll) and keep Byblos alive before the final hit. You can leave untouched treasure tiles for a return visit, but reload if a tile is used up for the wrong item. The Ivalice Chronicles Enhanced also lets you learn Zodiark from enemy Summoners on END revisits.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: ['pickup-zodiark-learn', 'pickup-byblos-survive', 'pickup-chaos-blade-chirijiraden'],
@@ -630,14 +630,14 @@ const WALKTHROUGH_STEPS_META_LIST = [
         location: 'World Map (Pre-Final Gauntlet)',
         category: 'soft-lock-save',
         recovery: 'permanent-missable',
-        note: 'Keep this file for world-map cleanup. In IC Enhanced you can also load a clear save after the ending.',
+        note: 'Keep this file for world-map cleanup. In The Ivalice Chronicles Enhanced, you can also load a clear save after the ending.',
       },
     ],
     gate: {
       id: 'gate-orbonne-ponr',
       title: 'Orbonne Monastery Final Gauntlet Point of No Return',
       warning:
-        'Keep a world-map save before the six-battle finale. Confirm Cloud and the peak Materia Blade if completing the optional route; do not overwrite the backup with a save inside. IC Enhanced can also reload a clear save after victory.',
+        'Keep a world-map save before the six-battle finale. Confirm Cloud and the peak Materia Blade if completing the optional route, and never overwrite that backup with a save inside the dungeon. The Ivalice Chronicles Enhanced can also reload a clear save after victory.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: ['pickup-orbonne-ponr-save', 'pickup-cloud-flower', 'pickup-materia-blade-peak'],

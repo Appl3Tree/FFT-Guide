@@ -56,7 +56,7 @@ const EDITION_OPTIONS: readonly {
   {
     id: 'ivalice-chronicles',
     label: 'The Ivalice Chronicles (2025 / v1.5)',
-    note: '50 Trophies (Enhanced) · Genji Stealable · Riovanes Retreat · 4 Sound Novels · NG+',
+    note: '50 Trophies (Enhanced) · Genji Stealable · Riovanes Retreat · 4 Sound Novels · New Game+ (NG+)',
   },
   {
     id: 'wotl',
@@ -152,10 +152,10 @@ export function DuraiHubView({
               <WarOfTheLionsCrest className="h-14 w-14 shrink-0" />
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-300">
-                  DURAI PAPERS CHRONICLE · IVALICE CHRONICLES / WAR OF THE LIONS / PS1
+                  DURAI PAPERS CHRONICLE · THE IVALICE CHRONICLES · WAR OF THE LIONS · PS1
                 </p>
                 <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
-                  Final Fantasy Tactics · 100% Tactical Companion
+                  Final Fantasy Tactics Guide
                 </h1>
               </div>
             </div>
@@ -220,12 +220,12 @@ export function DuraiHubView({
             </div>
           </div>
 
-          {/* Next Soft-Lock / PONR Gate */}
+          {/* Next Soft-Lock / Cutoff Gate */}
           <div
             className={`flex flex-col justify-between gap-3 rounded-lg p-4 ${
               nextGate
                 ? nextGate.gate.isPermanentPonr
-                  ? 'fft-ponr-card'
+                  ? 'fft-cutoff-card'
                   : 'fft-gate-pending'
                 : 'fft-gate-safe'
             }`}
@@ -243,8 +243,8 @@ export function DuraiHubView({
                     >
                       <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                       {nextGate.gate.isPermanentPonr
-                        ? 'PERMANENT MISSABLE / SOFT-LOCK GATE'
-                        : 'RETENTION / CUTOFF GATE'}
+                        ? 'BEFORE YOU ADVANCE'
+                        : 'CHECK BEFORE CONTINUING'}
                     </span>
                     <span className="font-mono text-xs font-bold text-ink">
                       Stop #{String(nextGate.step.order).padStart(2, '0')} ·{' '}
@@ -275,19 +275,18 @@ export function DuraiHubView({
                     onClick={() => onNavigate({ view: 'walkthrough', targetId: nextGate.gate.id })}
                     className="fft-btn-primary py-1 text-xs"
                   >
-                    Inspect Gate →
+                    Open Checklist →
                   </button>
                 </div>
               </>
             ) : (
               <div className="space-y-2">
-                <span className="fft-pill recovery-revisitable">All Soft-Lock &amp; Cutoff Gates Safe</span>
+                <span className="fft-pill recovery-revisitable">All Cutoff Checks Complete</span>
                 <h2 className="font-display text-lg font-bold text-ink">
-                  Zero Unresolved Missables
+                  Nothing Missable Left Open
                 </h2>
                 <p className="text-xs text-ink-secondary">
-                  Mustadio retention, Riovanes prep, Nelveska Pillars, Elmdore Genji steals, Zodiark
-                  learning, and pre-Orbonne Point of No Return backup are all cleared!
+                  Every cutoff check for your chosen goal is marked complete.
                 </p>
               </div>
             )}
@@ -299,7 +298,7 @@ export function DuraiHubView({
       <section className="fft-window space-y-2.5 p-4 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-ink">
-            Active Edition Lens (Adapts Location Names &amp; Version Notes)
+            Choose Your Edition (Updates Location Names &amp; Notes)
           </h2>
           <button
             type="button"
@@ -337,7 +336,7 @@ export function DuraiHubView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-base font-bold text-ink">
-              Playstyle Completion Target
+              What Do You Want to Track?
             </h2>
             <p className="text-xs text-ink-muted">Switch anytime — checked items never reset.</p>
           </div>
@@ -410,7 +409,7 @@ export function DuraiHubView({
           {
             label: '20+2 Job Tree',
             value: `${stats.jobsDone}/${JOB_META.length}`,
-            sub: 'Meta Combos & 4:1 Brave/Faith',
+            sub: 'Top Builds & 4:1 Brave/Faith',
             icon: Layers,
             target: { view: 'jobs' as const },
           },
@@ -450,7 +449,7 @@ export function DuraiHubView({
             target: { view: 'codex' as const },
           },
           {
-            label: '50 IC Trophies',
+            label: '50 Trophies',
             value: `${stats.achDone}/${ACHIEVEMENTS.length}`,
             sub: '1,000G Xbox · Enhanced Mode',
             icon: Trophy,
@@ -481,11 +480,11 @@ export function DuraiHubView({
         <div className="min-w-0 flex-1 space-y-1">
           <h2 className="flex items-center gap-1.5 font-display text-base font-bold text-ink">
             <StickyNote className="h-4 w-4 text-zodiac" aria-hidden="true" />
-            <span>Durai Chronicle Run Notes</span>
+            <span>Playthrough Notes</span>
           </h2>
           <p className="line-clamp-2 whitespace-pre-wrap text-ink-secondary">
             {notesPreview.trim() ||
-              'Track your party Brave/Faith values, Nelveska Treasure Hunter unit, Midlight’s Deep exit tiles, or Poaching Den carcass counts here.'}
+              'Keep notes on your party, jobs, errands, or anything you want to remember next.'}
           </p>
         </div>
         <button type="button" onClick={onOpenBackup} className="fft-btn py-1.5 text-xs">
@@ -493,10 +492,10 @@ export function DuraiHubView({
         </button>
       </section>
 
-      {/* Verified Custom Inline SVG Schematics */}
+      {/* Custom Inline SVG Diagrams */}
       <section className="fft-window space-y-3 p-4">
         <h2 className="font-display text-base font-bold text-ink">
-          20+2 Job Prerequisite Tree &amp; Brave/Faith Desertion Schematic
+          20+2 Job Unlock Tree &amp; Brave/Faith Desertion Diagram
         </h2>
         <JobTreeAndBraveFaithSchematic
           checked={checked}
@@ -507,7 +506,7 @@ export function DuraiHubView({
 
       <section className="fft-window space-y-3 p-4">
         <h2 className="font-display text-base font-bold text-ink">
-          Midlight’s Deep 10 Floors &amp; Nelveska One-Time Pillars Schematic
+          Midlight’s Deep 10 Floors &amp; Nelveska One-Time Pillars Diagram
         </h2>
         <MidlightDeepAndNelveskaSchematic
           checked={checked}

@@ -78,10 +78,10 @@ export const PLAYSTYLE_META: Record<
     label: 'Story & Zero-Missables',
     shortLabel: 'Story Safe',
     tagline:
-      'All 20 Chapter 1–4 stops, Riovanes/Nelveska/Genji/Zodiark safety & core secret characters',
+      'All 20 story stops, missable checkpoints, save-slot warnings, and core optional allies',
   },
   platinum: {
-    label: 'Platinum / 50 IC Trophies',
+    label: 'Platinum / 50 Trophies',
     shortLabel: 'Platinum (50)',
     tagline:
       'All 20 Standard Jobs, Midlight’s Deep 10F, 96 Errands & all 50 Ivalice Chronicles Trophies',

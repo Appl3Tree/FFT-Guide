@@ -179,7 +179,7 @@ export function ErrandsAndZodiacView({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter Ribbon, Chantage, Defender, Pig..."
+                placeholder="Filter monster families or poached items…"
                 aria-label="Filter monster families and poaches"
                 className="fft-input py-1.5 pl-8 text-xs"
               />
@@ -195,7 +195,7 @@ export function ErrandsAndZodiacView({
         </div>
       ) : error ? (
         <div className="fft-window flex flex-col items-center gap-3 p-8 text-sm">
-          <p className="text-ponr">Failed to load Errands &amp; Zodiac module.</p>
+          <p className="text-ponr">Could not load Errands &amp; Zodiac.</p>
           <button type="button" onClick={() => setReloadTick((n) => n + 1)} className="fft-btn text-xs">
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry</span>
@@ -244,12 +244,12 @@ export function ErrandsAndZodiacView({
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-emerald-acc">150% BEST</span>
                   <span className="text-ink-muted">
-                    Opposite sign (opp. sex PS1/WotL; any 2 humans in IC Enhanced)
+                    Opposite sign (opposite sex in PS1 &amp; War of the Lions; any 2 humans in Ivalice Chronicles Enhanced)
                   </span>
                 </div>
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-azure">125% GOOD</span>
-                  <span className="text-ink-muted">Same trigone (+4 signs)</span>
+                  <span className="text-ink-muted">Same element (+4 signs apart)</span>
                 </div>
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-ink">100% NEUTRAL</span>
@@ -257,12 +257,12 @@ export function ErrandsAndZodiacView({
                 </div>
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-zodiac">75% BAD</span>
-                  <span className="text-ink-muted">Square (+3) or Monster opposite</span>
+                  <span className="text-ink-muted">3 signs apart or Monster opposite</span>
                 </div>
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-ponr">50% WORST</span>
                   <span className="text-ink-muted">
-                    Opposite sign + same sex (PS1/WotL; 150% Best in IC Enhanced)
+                    Opposite sign + same sex (PS1 &amp; War of the Lions; becomes 150% Best in Ivalice Chronicles Enhanced)
                   </span>
                 </div>
               </div>
@@ -306,40 +306,45 @@ export function ErrandsAndZodiacView({
               id={`${tabBaseId}-panel-monsters`}
               role="tabpanel"
               aria-labelledby={`${tabBaseId}-tab-monsters`}
-              className="grid gap-3 lg:grid-cols-2"
+              className="space-y-3"
             >
-              {filteredFamilies.map((fam) => (
-                <article
-                  key={fam.id}
-                  id={fam.id}
-                  className="fft-window scroll-mt-36 space-y-2 p-4 text-xs lg:scroll-mt-24"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-display text-base font-bold text-ink">
-                      <Swords className="mr-1.5 inline h-4 w-4 text-lion" aria-hidden="true" />
-                      {fam.family} Family
-                    </h2>
-                    <span className="fft-pill fft-pill-zodiac">3 Tiers · Poach (~1/8 Rare)</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    {[fam.tier1, fam.tier2, fam.tier3].map((t, idx) => (
-                      <div key={t.name} className="fft-panel flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5">
-                        <span className="font-semibold text-ink">
-                          T{idx + 1}: {t.name}
-                        </span>
-                        <span className="font-mono text-[11px] text-ink-secondary">
-                          Common: <strong className="text-azure">{t.commonPoach}</strong> · Rare:{' '}
-                          <strong className="text-zodiac">{t.rarePoach}</strong>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-[11px] text-ink-muted">
-                    <strong className="text-ink">Beastmaster Adjacent Skill:</strong>{' '}
-                    {fam.beastmasterSkill}
-                  </p>
-                </article>
-              ))}
+              <p className="fft-panel px-3.5 py-2 text-xs leading-relaxed text-ink-secondary">
+                Rare poaches have about a 12.5% (1/8) chance on PS1 and in War of the Lions.
+                In The Ivalice Chronicles Enhanced, look for a sparkle on rare pelts.
+              </p>
+              <div className="grid gap-3 lg:grid-cols-2">
+                {filteredFamilies.map((fam) => (
+                  <article
+                    key={fam.id}
+                    id={fam.id}
+                    className="fft-window scroll-mt-36 space-y-2 p-4 text-xs lg:scroll-mt-24"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="font-display text-base font-bold text-ink">
+                        <Swords className="mr-1.5 inline h-4 w-4 text-lion" aria-hidden="true" />
+                        {fam.family} Family
+                      </h2>
+                    </div>
+                    <div className="space-y-1.5">
+                      {[fam.tier1, fam.tier2, fam.tier3].map((t, idx) => (
+                        <div key={t.name} className="fft-panel flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5">
+                          <span className="font-semibold text-ink">
+                            Tier {idx + 1}: {t.name}
+                          </span>
+                          <span className="font-mono text-[11px] text-ink-secondary">
+                            Common: <strong className="text-azure">{t.commonPoach}</strong> · Rare:{' '}
+                            <strong className="text-zodiac">{t.rarePoach}</strong>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-[11px] text-ink-muted">
+                      <strong className="text-ink">Extra Skills with Beastmaster:</strong>{' '}
+                      {fam.beastmasterSkill}
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
           )}
         </>

@@ -27,7 +27,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Items',
     standoutAbilities: 'Auto-Potion, Throw Items, Treasure Hunter (Move-Find Item), Safeguard (Maintenance)',
-    buildTip: 'Auto-Potion + X-Potions carries the entire campaign. In IC Enhanced, Chemists have innate Treasure Hunter (equipping Treasure Hunter stacks ~+25% rare odds, or pair innate Treasure Hunter with Ignore Elevation at Nelveska / Lavawalking at Mt. Bervenia).',
+    buildTip: 'Auto-Potion + X-Potions carries the entire campaign. In The Ivalice Chronicles Enhanced, Chemists have built-in Treasure Hunter (equipping Treasure Hunter stacks roughly +25% rare odds, or you can pair built-in Treasure Hunter with Ignore Elevation at Nelveska or Lavawalking at Mt. Bervenia).',
     checkId: 'job-chemist',
   },
   {
@@ -101,7 +101,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Steal',
     standoutAbilities: 'Poach (Secret Hunt), Move +2, Steal Weapon/Armor/Helm/Shield/Accessory, Steal Heart',
-    buildTip: 'Poach unlocks Chapter 3 Rare Wares; Steal is mandatory for Elmdore\'s Genji set in NA PS1 and IC Enhanced.',
+    buildTip: 'Poach unlocks Chapter 3 Poachers\' Den wares; Steal is required for Elmdore\'s Genji set in NA PS1 and The Ivalice Chronicles Enhanced.',
     checkId: 'job-thief',
   },
   {
@@ -113,7 +113,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Time Magick',
     standoutAbilities: 'Swiftness (Short Charge), Teleport, Mana Shield (MP Switch), Haste/Hastega, Slow, Quick',
-    buildTip: 'Teleport (600 JP PS1 / 650 JP WotL / 3,000 JP IC Enhanced) bypasses elevation and previews Midlight\'s Deep terrain; Mana Shield (400 JP) + Manafont (350 JP) tanks Zodiark.',
+    buildTip: 'Teleport (600 JP on PS1, 650 JP in War of the Lions, 3,000 JP in The Ivalice Chronicles Enhanced) bypasses elevation and previews Midlight\'s Deep terrain; Mana Shield (400 JP) + Manafont (350 JP) tanks Zodiark.',
     checkId: 'job-time-mage',
   },
   {
@@ -126,7 +126,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Mystic Arts (Yin-Yang Magic)',
     standoutAbilities: 'Manafont (Move-MP Up), Defense Boost, Invigoration (Life Drain), Belief, Disbelief, Induration',
-    buildTip: 'Manafont pairs with Time Mage\'s Mana Shield to tank Zodiark; Invigoration deals 25% Max HP damage to Lucavi bosses.',
+    buildTip: 'Pair Manafont with Time Mage\'s Mana Shield to survive Zodiark. Invigoration drains 25% of a Lucavi boss\'s maximum HP.',
     checkId: 'job-mystic',
   },
   {
@@ -151,7 +151,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Jump',
     standoutAbilities: 'Ignore Elevation (Ignore Height), Horizontal/Vertical Jump 8, Dragonheart',
-    buildTip: 'Javelin "II" from Nelveska Temple gives 1.5x Jump damage; Ignore Elevation simplifies Nelveska pillar access in IC Enhanced.',
+    buildTip: 'Javelin "II" from Nelveska Temple gives 1.5x Jump damage; Ignore Elevation simplifies reaching the Nelveska pillars in The Ivalice Chronicles Enhanced.',
     checkId: 'job-dragoon',
   },
   {
@@ -237,7 +237,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Bardsong (Sing)',
     standoutAbilities: 'Move +3, Rousing Melody (Speed), Battle Chant (PA), Magickal Refrain (MA), Fly',
-    buildTip: 'Move +3 is male-exclusive in PS1 & IC; Bard also has the worst stat growth, making it ideal for male Zeklaus Degenerator level-downs.',
+    buildTip: 'Move +3 is male-exclusive in PS1 and The Ivalice Chronicles; Bard also has the lowest stat growth, making it ideal for male Zeklaus Desert Degenerator level-downs.',
     checkId: 'job-bard',
   },
   {
@@ -273,7 +273,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'War of the Lions ONLY',
     commandSkill: 'None (Cannot equip abilities)',
     standoutAbilities: 'Job Level scales up to Lv. 8 by mastering 14 other generic jobs (Squire, Chemist, Mime, Dark Knight excluded)',
-    buildTip: 'War of the Lions ONLY (excluded from PS1 & Ivalice Chronicles). Pure stat-stick with exclusive Onion multiplayer gear.',
+    buildTip: 'War of the Lions ONLY (excluded from PS1 & The Ivalice Chronicles). High-stat job designed for exclusive Onion multiplayer gear.',
     checkId: 'job-onion-knight',
   },
 ];
@@ -326,9 +326,9 @@ export const META_COMBOS: readonly MetaComboEntry[] = [
 export const BRAVE_FAITH_RULES: readonly BraveFaithRule[] = [
   {
     id: 'rule-permanent-ratio',
-    topic: '4 : 1 Permanent Conversion Ratio',
-    formula: 'Permanent Delta = trunc(In-Battle Delta / 4); Effective Cap = 3 to 97',
-    detail: 'Every +-4 in-battle Bravery/Faith change becomes +-1 permanent post-battle (Orator Praise/Preach +4 = +1 perm; Steel +5 = +1 perm; Intimidate/Enlighten -20 = -5 perm).',
+    topic: 'How Bravery and Faith Changes Last',
+    formula: '4 points in battle = 1 permanent point (range: 3–97)',
+    detail: 'Take the total change in Bravery or Faith over the battle, divide by 4, and drop the remainder. Orator Praise or Preach adds 4 for a gain of 1, Steel adds 5 for a gain of 1, and Intimidate or Enlighten removes 20 for a loss of 5.',
   },
   {
     id: 'rule-low-brave-desertion',
@@ -339,8 +339,8 @@ export const BRAVE_FAITH_RULES: readonly BraveFaithRule[] = [
   {
     id: 'rule-high-faith-desertion',
     topic: 'High Faith Desertion & Ramza Immunity',
-    formula: 'Warning >= 85 Faith | Desertion >= 95 (WotL/IC/PS1 guides; AeroStar PS1 BMG cites >= 94)',
-    detail: 'Non-Ramza units warn from 85 Faith and desert permanently at >= 95 Faith in WotL/IC (note: AeroStar\'s PS1 BMG [1.1] cites >= 94). Keep casters at 84 (no post-battle warnings), or at <= 93 on WotL/IC (<= 92 on PS1) so an accidental +4 in-battle Faith boost (+1 permanent) cannot trigger desertion; Ramza never leaves and can safely sit at 97 Faith.',
+    formula: 'Warning >= 85 Faith | Leaves >= 95 (94 in some PS1 guides)',
+    detail: 'Recruits warn you starting at 85 permanent Faith. Keep spellcasters at 84 to avoid warnings, or cap them at 93 (92 on PS1) so one +4 Faith boost in battle (+1 permanent) cannot make their permanent Faith reach the cutoff. Ramza never leaves and can safely stay at 97 Faith.',
   },
   {
     id: 'rule-treasure-hunter',
@@ -362,9 +362,9 @@ export const BRAVE_FAITH_RULES: readonly BraveFaithRule[] = [
   },
   {
     id: 'rule-ic-enhanced-deltas',
-    topic: 'Ivalice Chronicles Enhanced System Deltas',
+    topic: 'The Ivalice Chronicles Enhanced Rule Changes',
     formula: 'Same-Gender 150% Zodiac · Male Ribbons/Perfumes · Oil = 2× Fire · Teleport = 3,000 JP',
-    detail: 'IC Enhanced changes core rules from PS1/WotL: (1) Any two opposite-sign humans get 150% Best Zodiac compatibility regardless of gender (monsters remain 75% Bad); (2) Males can equip Ribbons and Perfumes; (3) Bags are restricted to Bard, Dancer, and Dragonkin Reis; (4) Oil now genuinely doubles Fire damage; (5) Teleport costs 3,000 JP (up from 600/650); (6) Chemists gain innate Treasure Hunter; (7) Poachers\' Dens open automatically in Ch. 3 and convert pelts with a ✨ sparkle indicator on rare poaches; (8) +30% self-action JP stacks with JP Boost (250 JP).',
+    detail: 'The Ivalice Chronicles Enhanced updates several rules from PS1 and War of the Lions: (1) Any two opposite-sign humans get 150% Best Zodiac compatibility regardless of gender (monsters stay at 75% Bad); (2) Male units can equip Ribbons and Perfumes; (3) Bags are restricted to Bard, Dancer, and Dragonkin Reis; (4) Oil now doubles Fire damage; (5) Teleport costs 3,000 JP (up from 600/650); (6) Chemists have built-in Treasure Hunter; (7) Poachers\' Dens open automatically in Chapter 3 and trade monster pelts with a ✨ sparkle icon on rare poaches; (8) +30% self-action JP stacks with JP Boost (250 JP).',
   },
 ];
 
@@ -377,7 +377,7 @@ export function buildJobsAndMechanicsSearchDocs(): SearchDocument[] {
     view: 'jobs',
     subTab: 'jobs',
     targetId: job.id,
-    badge: job.availability === 'War of the Lions ONLY' ? 'WotL Only' : `Tier ${job.tier}`,
+    badge: job.availability === 'War of the Lions ONLY' ? 'War of the Lions Only' : `Tier ${job.tier}`,
     keywords: `${job.name} ${job.ps1Name ?? ''} ${job.commandSkill} ${job.standoutAbilities} ${job.prerequisites} ${job.availability}`,
   }));
 
@@ -389,7 +389,7 @@ export function buildJobsAndMechanicsSearchDocs(): SearchDocument[] {
     view: 'jobs',
     subTab: 'combos',
     targetId: combo.id,
-    badge: 'Meta Build',
+    badge: 'Top Build',
     keywords: `${combo.name} ${combo.jobs} ${combo.setup} ${combo.whyItBreaks}`,
   }));
 

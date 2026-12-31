@@ -547,11 +547,11 @@
     border-color: #a78bfa;
   }
 
-  .fft-ponr-card {
+  .fft-cutoff-card {
     border: 1px solid #dc2626;
     background: linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, rgba(159, 18, 57, 0.06) 100%);
   }
-  .dark .fft-ponr-card {
+  .dark .fft-cutoff-card {
     border-color: #f87171;
     background: linear-gradient(135deg, rgba(153, 27, 27, 0.36) 0%, rgba(136, 19, 55, 0.28) 100%);
   }

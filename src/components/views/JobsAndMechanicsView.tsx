@@ -124,8 +124,8 @@ export function JobsAndMechanicsView({
   );
 
   const tabs: readonly { id: JobsTab; label: string }[] = [
-    { id: 'jobs', label: `20+2 Job Tree (${stdDone}/20 Std)` },
-    { id: 'combos', label: '6 Meta Builds' },
+    { id: 'jobs', label: `20+2 Job Tree (${stdDone}/20 Standard)` },
+    { id: 'combos', label: '6 Top Builds' },
     { id: 'mechanics', label: 'Brave, Faith & Stat Growth' },
   ];
 
@@ -148,7 +148,7 @@ export function JobsAndMechanicsView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
-                JOB PREREQUISITES · META COMBOS · 4:1 BRAVE / FAITH MECHANICS
+                JOB UNLOCKS · TOP BUILDS · 4:1 BRAVERY / FAITH RULES
               </p>
               <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
                 Jobs, Builds &amp; Tactical Mechanics
@@ -156,8 +156,8 @@ export function JobsAndMechanicsView({
             </div>
             <span className="fft-pill fft-pill-zodiac">
               {editionMode === 'wotl'
-                ? 'WotL Active: Dark Knight & Onion Knight Available'
-                : 'IC / PS1 Active: 20 Standard Jobs (DK/OK WotL-Only)'}
+                ? 'War of the Lions Active: Dark Knight & Onion Knight Available'
+                : 'The Ivalice Chronicles / PS1 Active: 20 Standard Jobs (Dark/Onion Knight in War of the Lions)'}
             </span>
           </div>
         </div>
@@ -212,7 +212,7 @@ export function JobsAndMechanicsView({
         </div>
       ) : error ? (
         <div className="fft-window flex flex-col items-center gap-3 p-8 text-sm">
-          <p className="text-ponr">Failed to load Jobs &amp; Mechanics module.</p>
+          <p className="text-ponr">Could not load Jobs &amp; Mechanics.</p>
           <button type="button" onClick={() => setReloadTick((n) => n + 1)} className="fft-btn text-xs">
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry</span>
@@ -256,7 +256,7 @@ export function JobsAndMechanicsView({
                               wotlOnly ? 'fft-pill-violet' : 'fft-pill-zodiac'
                             }`}
                           >
-                            {wotlOnly ? 'WotL Only' : job.commandSkill}
+                            {wotlOnly ? 'War of the Lions Only' : job.commandSkill}
                           </span>
                         }
                         subtitle={`Prerequisites: ${job.prerequisites}`}
@@ -321,13 +321,11 @@ export function JobsAndMechanicsView({
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                   Permanent Desertion Warning:
                 </strong>{' '}
-                Non-Ramza units permanently desert your roster if permanent Brave falls to{' '}
-                <strong>≤5</strong> or permanent Faith rises to <strong>≥95</strong> (note:
-                AeroStar’s PS1 BMG cites <strong>≥94</strong>; keep casters at{' '}
-                <strong>≤93 Faith</strong> on WotL/IC or <strong>≤92</strong> on PS1 so an
-                accidental mid-battle +4 boost cannot push them to desertion). Keep your dedicated
-                Treasure Hunter around <strong>10–16 Brave</strong> (Ramza never deserts and can sit
-                safely at 97/97).
+                Recruits can leave for good if their permanent Bravery drops to <strong>5 or lower</strong>{' '}
+                or their permanent Faith reaches <strong>95 or higher</strong>. On PS1, keep Faith at{' '}
+                <strong>92 or lower</strong> for safety. In other editions, <strong>93 or lower</strong>{' '}
+                leaves room for one +4 boost during battle (+1 permanent). Keep your Treasure Hunter
+                around <strong>10–16 Bravery</strong>. Ramza never leaves, even at 97 Bravery and Faith.
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 {(rules ?? []).map((r) => (

@@ -33,7 +33,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     goodSigns: 'Cancer, Scorpio',
     badSigns: 'Gemini, Sagittarius',
     bossRelevance:
-      'In PS1/WotL, male Pisces Ramza has 50% Worst compatibility vs male Virgos (Wiegraf, Gaffgarion). In IC Enhanced, same-gender opposite-sign humans instead get 150% Best—making Pisces Ramza 150% vs human Virgos (and making Virgo Celia 150% deadly vs Pisces Rapha on Riovanes Roof!), while staying 75% Bad vs monster Virgos.',
+      'In PS1 and War of the Lions, male Pisces Ramza has 50% Worst compatibility vs male Virgos (Wiegraf, Gaffgarion). In The Ivalice Chronicles Enhanced, same-gender opposite-sign humans instead get 150% Best—giving Pisces Ramza 150% vs human Virgos (and making Virgo Celia 150% deadly vs Pisces Rapha on Riovanes Roof!), while staying 75% Bad vs monster Virgos.',
   },
   {
     id: 'zodiac-aries',
@@ -71,7 +71,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     goodSigns: 'Scorpio, Pisces',
     badSigns: 'Aries, Libra',
     bossRelevance:
-      'Agrias\'s sign (150% Best with male Capricorn Ramza); opposite sign is Capricorn (verified!). Seasonal month for Yardrow Melee & WotL Agrias Birthday (Cancer 1).',
+      'Agrias\'s sign (150% Best with male Capricorn Ramza); opposite sign is Capricorn. Seasonal month for Yardrow Melee and the War of the Lions Agrias Birthday event (Cancer 1).',
   },
   {
     id: 'zodiac-leo',
@@ -146,8 +146,8 @@ export const ERRAND_GROUPS: readonly ErrandGroupEntry[] = [
     windowLabel: 'Chapter 3 Tavern Errands (15 Pre-Orbonne + 5 Post-Orbonne)',
     count: 20,
     keyNotes:
-      '15 errands unlock at Chapter 3 start; 5 additional errands unlock after clearing Orbonne Monastery Vaults. Failed errands reappear after waiting. Chapter 3 also opens Poachers\' Dens (in IC Enhanced, Dens open automatically using monster pelts with a ✨ sparkle marking rare poaches).',
-    notableRewards: 'Mid-game Treasures, Unexplored Lands, and Sound Novel unlocks in IC.',
+      '15 errands unlock at Chapter 3 start; 5 additional errands unlock after clearing Orbonne Monastery Vaults. Failed errands reappear after waiting. Chapter 3 also opens Poachers\' Dens (in The Ivalice Chronicles Enhanced, Dens open automatically using monster pelts with a ✨ sparkle marking rare poaches).',
+    notableRewards: 'Mid-game Treasures, Unexplored Lands, and Sound Novel unlocks in The Ivalice Chronicles.',
     checkId: 'errand-ch3',
   },
   {

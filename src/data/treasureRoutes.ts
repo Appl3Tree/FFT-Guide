@@ -12,7 +12,7 @@ export type MidlightRoute = {
   readonly exits: readonly Offset[];
 };
 
-export const TILE_DIRECTIONS = 'Tile notation: rotate the named corner to the bottom of the screen. (L, U) counts Left and Up cursor steps from that corner, starting at (0, 0). Treasure lists show rare results unless marked guaranteed.';
+export const TILE_DIRECTIONS = 'How to read buried item tiles: rotate the named corner to the bottom of the screen. (L, U) counts Left and Up cursor steps from that corner, starting at (0, 0). Lists show the rare item on each tile unless marked guaranteed.';
 
 export const MIDLIGHT_ROUTES: readonly MidlightRoute[] = [
   {
@@ -88,7 +88,7 @@ export const MIDLIGHT_ROUTES: readonly MidlightRoute[] = [
     wotlName: 'The Crossing',
     ps1Name: 'BRIDGE',
     anchor: 'height-2 Stone Outcropping corner',
-    approach: 'Move into the gap in the central ridge and climb up with Jump 5 (or use Construct 8 / a large monster as a stepping stone, or IC Enhanced Chemist with Ignore Elevation) for the ridge loot; a separate mover can search at ground level beyond it.',
+    approach: 'Move into the gap in the central ridge and climb up with Jump 5 (or use Construct 8 or a large monster as a stepping stone, or an Ivalice Chronicles Enhanced Chemist with Ignore Elevation) for the ridge loot; a separate unit can search at ground level beyond it.',
     treasures: [['Staff of the Magi', 4, 10], ['Koga Blade', 4, 12], ['Elixir', 4, 4], ['Elixir', 4, 14]],
     exits: [[3, 6], [4, 2], [6, 8], [6, 13], [8, 14]],
   },

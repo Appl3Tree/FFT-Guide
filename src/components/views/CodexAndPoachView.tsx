@@ -231,14 +231,14 @@ export function CodexAndPoachView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-zodiac dark:text-amber-300">
-                BESTIARY · KNIGHT’S SWORDS · KATANAS · MAGICK GUNS · POACHING DEN
+                BESTIARY · KNIGHT’S SWORDS · KATANAS · MAGICK GUNS · POACHERS’ DEN
               </p>
               <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
-                Bestiary, Poaching &amp; Armory Codex
+                Bestiary, Poaching &amp; Armory
               </h1>
             </div>
             <span className="fft-pill fft-pill-zodiac">
-              Poachers’ Den Opens Ch. 3 (Dorter, Warjilis, Sal Ghidos)
+              Poachers’ Dens: Dorter &amp; Warjilis in Chapter 3 · Sal Ghidos in Chapter 4
             </span>
           </div>
         </div>
@@ -278,11 +278,11 @@ export function CodexAndPoachView({
           {bestiaryLoading ? (
             <div className="fft-window flex items-center justify-center gap-2 p-10 text-sm text-ink-muted">
               <Loader2 className="h-4 w-4 animate-spin text-zodiac" aria-hidden="true" />
-              <span>Loading Ivalice Bestiary Encyclopedia...</span>
+              <span>Loading Bestiary...</span>
             </div>
           ) : bestiaryError ? (
             <div className="fft-window flex flex-col items-center gap-3 p-8 text-sm">
-              <p className="text-ponr">Failed to load Bestiary chunk.</p>
+              <p className="text-ponr">Could not load the Bestiary.</p>
               <button type="button" onClick={() => setBestiaryReload((n) => n + 1)} className="fft-btn text-xs">
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Retry</span>
@@ -296,7 +296,7 @@ export function CodexAndPoachView({
                     ['all', `All (${BESTIARY_META.totalEntries})`],
                     ['monster', `Monsters (${BESTIARY_META.monsterCount})`],
                     ['boss', `Story Bosses (${BESTIARY_META.bossCount})`],
-                    ['lucavi', `Zodiac Bosses (${BESTIARY_META.lucaviCount})`],
+                    ['lucavi', `Major Bosses (${BESTIARY_META.lucaviCount})`],
                     ['human-unit', `Enemy Jobs (${BESTIARY_META.humanCount})`],
                   ] as const
                 ).map(([c, label]) => (
@@ -325,12 +325,19 @@ export function CodexAndPoachView({
                       setBestiaryQuery(e.target.value);
                       setBestiaryPage(1);
                     }}
-                    placeholder="Filter Wiegraf, Elmdore, Pig, Tiamat..."
+                    placeholder="Filter enemies, bosses, or monsters…"
                     aria-label="Filter bestiary"
                     className="fft-input py-1.5 pl-8 text-xs"
                   />
                 </div>
               </section>
+
+              {(bestiaryCat === 'all' || bestiaryCat === 'monster') && (
+                <p className="fft-panel px-3.5 py-2 text-xs leading-relaxed text-ink-secondary">
+                  Rare poaches have about a 12.5% (1/8) chance on PS1 and in War of the Lions.
+                  In The Ivalice Chronicles Enhanced, look for a sparkle on rare pelts.
+                </p>
+              )}
 
               <div className="grid gap-3 md:grid-cols-2">
                 {pagedBestiary.map((en) => (
@@ -416,7 +423,7 @@ export function CodexAndPoachView({
             </div>
           ) : gearError ? (
             <div className="fft-window flex flex-col items-center gap-3 p-8 text-sm">
-              <p className="text-ponr">Failed to load Gear &amp; Poaching chunk.</p>
+              <p className="text-ponr">Could not load the Armory &amp; Poaching list.</p>
               <button type="button" onClick={() => setGearReload((n) => n + 1)} className="fft-btn text-xs">
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Retry</span>
@@ -461,7 +468,7 @@ export function CodexAndPoachView({
                       setGearQuery(e.target.value);
                       setGearPage(1);
                     }}
-                    placeholder="Filter Chaos Blade, Escutcheon II, Chantage, Ribbon..."
+                    placeholder="Filter weapons, shields, armor, or poached items…"
                     aria-label="Filter armory and poaching items"
                     className="fft-input py-1.5 pl-8 text-xs"
                   />
@@ -489,7 +496,7 @@ export function CodexAndPoachView({
                       <strong className="text-ink">Effect:</strong> {g.specialEffect}
                     </p>
                     <p className="text-ink-secondary">
-                      <strong className="text-zodiac">Acquisition:</strong> {g.acquisition}
+                      <strong className="text-zodiac">Where to Get It:</strong> {g.acquisition}
                     </p>
                     {g.editionNote && (
                       <p className="rounded border fft-divider bg-canvas px-2 py-1 font-medium text-lion">

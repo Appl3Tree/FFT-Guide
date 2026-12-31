@@ -11,6 +11,17 @@ import {
 import { MAX_NOTES_LENGTH } from '../lib/storage';
 import type { GuideState } from '../types/guide';
 
+function backupErrorMessage(error: string): string {
+  switch (error) {
+    case 'This backup file contains disallowed properties and cannot be imported.':
+      return 'This backup file is invalid. Try a backup saved by this guide without editing it.';
+    case 'This backup file uses an unsupported save version.':
+      return 'This backup is not compatible with this guide. Try a newer backup.';
+    default:
+      return error.startsWith('Backup notes exceed') ? 'The notes in this backup are too long.' : error;
+  }
+}
+
 export interface BackupModalProps {
   open: boolean;
   sessionUid: string | null;
@@ -88,7 +99,7 @@ export function BackupModal({
       if ((hadActiveRead || hadPendingAction) && openRef.current) {
         setFeedback({
           kind: 'err',
-          text: 'Pending backup action cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed before the backup action finished. Please try again.',
         });
       }
     }
@@ -119,7 +130,9 @@ export function BackupModal({
     } catch (err) {
       setFeedback({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Unable to export backup JSON.',
+        text: err instanceof Error && err.message.startsWith('This save exceeds')
+          ? 'Your progress is too large for a backup file. Shorten your notes and try again.'
+          : 'Could not save the backup file. Please try again.',
       });
     }
   }
@@ -127,11 +140,11 @@ export function BackupModal({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(exportBackupJson(state));
-      setFeedback({ kind: 'ok', text: 'Backup JSON copied to clipboard.' });
+      setFeedback({ kind: 'ok', text: 'Backup copied to clipboard.' });
     } catch {
       setFeedback({
         kind: 'err',
-        text: 'Clipboard unavailable in this browser context. Use Download Backup instead.',
+        text: 'Clipboard unavailable in this browser. Use Save Backup File instead.',
       });
     }
   }
@@ -139,14 +152,14 @@ export function BackupModal({
   function applyBackup(raw: string, expectedUid: string | null = sessionUidRef.current) {
     const parsed = parseBackupJson(raw);
     if (!parsed.ok) {
-      setFeedback({ kind: 'err', text: parsed.error });
+      setFeedback({ kind: 'err', text: backupErrorMessage(parsed.error) });
       return;
     }
     const applied = onReplaceState(parsed.state, expectedUid);
     if (!applied) {
       setFeedback({
         kind: 'err',
-        text: 'Backup restore cancelled because the active account session changed or a sync conflict requires resolution first.',
+        text: 'Could not restore the backup. Make sure you are using the right account and have chosen which progress to keep.',
       });
       return;
     }
@@ -190,7 +203,7 @@ export function BackupModal({
       if (sessionUidRef.current !== startedUid) {
         setFeedback({
           kind: 'err',
-          text: 'Backup restore cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed before the backup could load. Please try again.',
         });
         return;
       }
@@ -227,19 +240,19 @@ export function BackupModal({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Backup, Restore, and Durai Chronicle Run Notes"
+        aria-label="Backups and Playthrough Notes"
         tabIndex={-1}
         className="fft-window flex max-h-[86vh] w-full max-w-xl flex-col overflow-hidden"
       >
         <div className="fft-window-header flex items-center justify-between px-4 py-3">
           <h2 className="font-display text-lg font-bold text-ink dark:text-white">
-            Save Backup &amp; Durai Chronicle Run Notes
+            Backups &amp; Playthrough Notes
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="fft-rail-btn px-2 py-1"
-            aria-label="Close backup modal"
+            aria-label="Close backups"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -249,17 +262,17 @@ export function BackupModal({
           {/* Export */}
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-bold text-ink">Export Progress</h3>
+              <h3 className="font-display text-base font-bold text-ink">Save Progress Backup</h3>
               <span className="font-mono text-xs text-ink-muted">{checkedCount} items checked</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={handleDownload} className="fft-btn-primary">
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download JSON Backup</span>
+                <span>Save Backup File</span>
               </button>
               <button type="button" onClick={handleCopy} className="fft-btn">
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Copy JSON</span>
+                <span>Copy Backup</span>
               </button>
             </div>
           </section>
@@ -270,7 +283,7 @@ export function BackupModal({
             <div className="flex flex-wrap items-center gap-2">
               <label className="fft-btn cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-700 dark:focus-within:outline-amber-300">
                 <FileUp className="h-4 w-4" aria-hidden="true" />
-                <span>Choose JSON File</span>
+                <span>Load Backup File</span>
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -283,9 +296,9 @@ export function BackupModal({
               rows={3}
               value={importText}
               onChange={handleImportTextChange}
-              placeholder="Or paste exported backup JSON here..."
+              placeholder="Or paste a saved backup here..."
               className="fft-input font-mono text-xs"
-              aria-label="Paste backup JSON"
+              aria-label="Paste saved backup"
             />
             <button
               type="button"
@@ -293,7 +306,7 @@ export function BackupModal({
               onClick={() => applyBackup(importText)}
               className="fft-btn-secondary"
             >
-              Restore Pasted JSON
+              Restore Pasted Backup
             </button>
           </section>
 
@@ -305,7 +318,7 @@ export function BackupModal({
                 className="flex items-center gap-1.5 font-display text-base font-bold text-ink"
               >
                 <StickyNote className="h-4 w-4 text-zodiac" aria-hidden="true" />
-                <span>Durai Chronicle &amp; 100% Tactical Run Notes</span>
+                <span>Playthrough Notes</span>
               </label>
               <span className="font-mono text-xs text-ink-muted">
                 {state.notes.length} / {MAX_NOTES_LENGTH}
@@ -317,7 +330,7 @@ export function BackupModal({
               maxLength={MAX_NOTES_LENGTH}
               value={state.notes}
               onChange={(e) => onUpdateNotes(e.target.value)}
-              placeholder="Track your party Brave/Faith targets, Job JP goals, Nelveska Treasure Hunter setup, Midlight’s Deep floors, or Poaching Den carcasses..."
+              placeholder="Write down your plans, what to pick up next, or anything you want to remember."
               className="fft-input text-xs"
             />
           </section>
@@ -345,7 +358,7 @@ export function BackupModal({
             ) : (
               <div className="flex flex-wrap items-center gap-2 rounded-md border border-rose-600/60 bg-rose-600/15 p-3">
                 <p className="w-full text-xs font-medium text-ink">
-                  This clears every checked walkthrough stop, Job, Secret Recruit, Midlight’s Deep floor, Errand tier, and Trophy. Preferences and notes stay intact.
+                  This unchecks every item in the guide. Your settings and notes stay saved.
                 </p>
                 <button
                   type="button"
@@ -358,7 +371,7 @@ export function BackupModal({
                     if (!applied) {
                       setFeedback({
                         kind: 'err',
-                        text: 'Checklist reset cancelled because the active account session changed or a sync conflict requires resolution first.',
+                        text: 'Could not clear the checklist. Make sure you are using the right account and have chosen which progress to keep.',
                       });
                       return;
                     }

@@ -43,10 +43,10 @@ export function JobTreeAndBraveFaithSchematic({
         <rect x="4" y="4" width="972" height="402" rx="10" strokeWidth="1.5" className="svg-bg" />
 
         <text x="20" y="30" fontSize="14.5" className="svg-title">
-          VERIFIED SCHEMATIC · FFT JOB PREREQUISITE TREE &amp; BRAVE / FAITH RULES
+          FFT JOB UNLOCK TREE &amp; BRAVERY / FAITH RULES
         </text>
         <text x="20" y="48" fontSize="10.2" className="svg-sublabel">
-          20 Standard Jobs (PS1 / WotL / Ivalice Chronicles) · Dark Knight &amp; Onion Knight are WotL-only
+          20 Standard Jobs (All Editions) · Dark Knight &amp; Onion Knight are War of the Lions only
         </text>
         <text x="958" y="30" textAnchor="end" fontSize="11.2" className="svg-mono">
           STANDARD JOBS: {stdJobsDone}/20
@@ -76,11 +76,11 @@ export function JobTreeAndBraveFaithSchematic({
           <text x="32" y="172" fontSize="10.2" className="svg-mono">
             Samurai: Kni 4 · Mnk 5 · Drg 2   |   Ninja: Arc 4 · Thf 5 · Geo 2
           </text>
-          <text x="32" y="192" fontSize="9.8" className="svg-mono">
-            Dancer (F): Geo 5 · Drg 5 | Dark Knight (WotL): Kni+BM Master, 20 KO
+          <text x="32" y="192" fontSize="9.0" className="svg-mono">
+            Dancer (F): Geo 5, Drg 5 · Dark Knight (War of the Lions): Kni/BM Max, 20 KOs
           </text>
           <text x="32" y="210" fontSize="9.8" className="svg-sublabel">
-            Key Meta: Shirahadori (Samurai) · Dual Wield (Ninja) · Auto-Potion (Chemist)
+            Top Skills: Shirahadori (Samurai) · Dual Wield (Ninja) · Auto-Potion (Chemist)
           </text>
         </g>
 
@@ -111,7 +111,7 @@ export function JobTreeAndBraveFaithSchematic({
             Mime: Sq 8 · Chm 8 · Sum 5 · Ora 5 · Geo 5 · Drg 5
           </text>
           <text x="512" y="210" fontSize="9.8" className="svg-sublabel">
-            Key Meta: CT5 Holy + Chameleon Robe · MA-Scaled Iaido on Black Mage
+            Top Combos: CT5 Holy + Chameleon Robe · Magick-Scaled Iaido on Black Mage
           </text>
         </g>
 
@@ -134,8 +134,8 @@ export function JobTreeAndBraveFaithSchematic({
           <text x="32" y="305" fontSize="10.4" className="svg-mono">
             LOW BRAVE DESERTION: Warn ≤15 · Leaves permanently at ≤5 Brave!
           </text>
-          <text x="32" y="325" fontSize="10.0" className="svg-mono">
-            HIGH FAITH: Warn ≥85 · Leaves ≥95 (PS1 BMG cites ≥94; cap ≤93!)
+          <text x="32" y="325" fontSize="9.6" className="svg-mono">
+            HIGH FAITH: Warn ≥85 · Leaves ≥95 (94 in some PS1 guides; cap ≤93!)
           </text>
           <text x="32" y="348" fontSize="10.2" className="svg-sublabel">
             Ramza NEVER deserts (safe at 97/97) · Keep others ≤84 (quiet) / ≤93 safe
@@ -166,8 +166,8 @@ export function JobTreeAndBraveFaithSchematic({
           <text x="512" y="305" fontSize="9.8" className="svg-mono">
             BEST RAMZA: Capricorn (Dec 23–Jan 19) · 125% Virgo / 150% Agrias
           </text>
-          <text x="512" y="325" fontSize="9.9" className="svg-sublabel">
-            Opp. sign: 150% Best (opp. sex PS1/WotL; ANY 2 humans in IC Enhanced!)
+          <text x="512" y="325" fontSize="9.3" className="svg-sublabel">
+            Opposite sign: 150% Best (opp. sex PS1 / War of the Lions; any 2 humans in Enhanced)
           </text>
           <text x="512" y="348" fontSize="10.2" className="svg-sublabel">
             Stat Maxing: Level DOWN on Zeklaus Trap as Bard (M) / Chemist (F)

@@ -106,8 +106,8 @@ export function SyncConflictModal({
 
         <div className="space-y-4 overflow-y-auto p-5 text-sm">
           <p className="text-ink-secondary">
-            Your browser and cloud save both have different checklist items marked. Choose how you
-            want to reconcile them.
+            This device and your cloud save have different checklist items marked. Choose which
+            progress to keep or merge both together.
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">

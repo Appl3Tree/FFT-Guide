@@ -35,7 +35,7 @@ export function PreCutoffGateCard({
   const shellClass = safeToAdvance
     ? 'fft-gate-safe'
     : gate.isPermanentPonr
-      ? 'fft-ponr-card'
+      ? 'fft-cutoff-card'
       : 'fft-gate-pending';
 
   const accessibleGateTitle = resolveSpoilerText(
@@ -47,7 +47,7 @@ export function PreCutoffGateCard({
 
   return (
     <section
-      aria-label={`Before you advance gate: ${accessibleGateTitle}`}
+      aria-label={`Before you advance: ${accessibleGateTitle}`}
       className={`rounded-lg p-3.5 transition-colors ${shellClass}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -110,7 +110,7 @@ export function PreCutoffGateCard({
       {completedIds.length > 0 && (
         <details className="fft-details mt-3">
           <summary>
-            <span>Completed Gate Checks ({completedIds.length}) — click to review or undo</span>
+            <span>Finished Checks ({completedIds.length}) — Review or Undo</span>
             <ChevronDown className="fft-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
           </summary>
           <div className="space-y-1.5 p-2.5">
