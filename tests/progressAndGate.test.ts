@@ -9,7 +9,7 @@ import {
   STORY_IDS,
   TRUE_100_IDS,
 } from '../src/data/progressIds';
-import { WALKTHROUGH_STEPS } from '../src/data/walkthrough';
+import { WALKTHROUGH_STEPS_META } from '../src/data/walkthroughMeta';
 
 describe('FFT Progress IDs & Soft-Lock / Missable Gate Evaluation', () => {
   it('enforces Story <= Platinum <= True 100% subset invariant with unique IDs', () => {
@@ -32,7 +32,7 @@ describe('FFT Progress IDs & Soft-Lock / Missable Gate Evaluation', () => {
   });
 
   it('guards Nelveska Temple Pillars and Limberry Genji steals via PreCutoffGates', () => {
-    const nelveskaStep = WALKTHROUGH_STEPS.find((s) => s.gate?.id === 'gate-nelveska');
+    const nelveskaStep = WALKTHROUGH_STEPS_META.find((s) => s.gate?.id === 'gate-nelveska');
     expect(nelveskaStep?.gate).toBeDefined();
     expect(evaluateGate(nelveskaStep!.gate!, '100%', {}).isSafe).toBe(false);
 
@@ -43,7 +43,7 @@ describe('FFT Progress IDs & Soft-Lock / Missable Gate Evaluation', () => {
   });
 
   it('resolves spoiler-safe labels without leaking Lucavi identities', () => {
-    for (const step of WALKTHROUGH_STEPS) {
+    for (const step of WALKTHROUGH_STEPS_META) {
       const label = getProgressLabel(step.checkId, true);
       expect(label).not.toMatch(/Belias|Zalera|Adrammelech|Hashmal|Altima/i);
     }

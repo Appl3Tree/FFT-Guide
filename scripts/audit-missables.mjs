@@ -19,7 +19,7 @@ try {
   await esbuild.build({
     stdin: {
       contents: `
-        export * from './src/data/walkthrough.ts';
+        export * from './src/data/walkthroughMeta.ts';
         export * from './src/data/progressIds.ts';
       `,
       resolveDir: root,
@@ -33,7 +33,7 @@ try {
   });
 
   const d = await import(pathToFileURL(outfile).href);
-  const steps = [...d.WALKTHROUGH_STEPS].sort((a, b) => a.order - b.order);
+  const steps = [...d.WALKTHROUGH_STEPS_META].sort((a, b) => a.order - b.order);
 
   const pickupOrder = new Map();
   for (const step of steps) {

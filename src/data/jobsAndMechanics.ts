@@ -27,7 +27,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Items',
     standoutAbilities: 'Auto-Potion, Throw Items, Treasure Hunter (Move-Find Item), Safeguard (Maintenance)',
-    buildTip: 'Auto-Potion + X-Potions carries the entire campaign; Chemists have innate Treasure Hunter in IC Enhanced.',
+    buildTip: 'Auto-Potion + X-Potions carries the entire campaign. In IC Enhanced, Chemists have innate Treasure Hunter (equipping Treasure Hunter stacks ~+25% rare odds, or pair innate Treasure Hunter with Ignore Elevation at Nelveska / Lavawalking at Mt. Bervenia).',
     checkId: 'job-chemist',
   },
   {
@@ -113,7 +113,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Time Magick',
     standoutAbilities: 'Swiftness (Short Charge), Teleport, Mana Shield (MP Switch), Haste/Hastega, Slow, Quick',
-    buildTip: 'Teleport bypasses elevation and maps Midlight\'s Deep pitch-black rooms; Mana Shield + Manafont makes a unit nearly unkillable.',
+    buildTip: 'Teleport (600 JP PS1 / 650 JP WotL / 3,000 JP IC Enhanced) bypasses elevation and previews Midlight\'s Deep terrain; Mana Shield (400 JP) + Manafont (350 JP) tanks Zodiark.',
     checkId: 'job-time-mage',
   },
   {
@@ -339,8 +339,8 @@ export const BRAVE_FAITH_RULES: readonly BraveFaithRule[] = [
   {
     id: 'rule-high-faith-desertion',
     topic: 'High Faith Desertion & Ramza Immunity',
-    formula: 'Warning >= 85 Faith | Permanent Desertion >= 95 Faith (Keep <= 94)',
-    detail: 'Non-Ramza units permanently leave to pursue enlightenment at >= 95 permanent Faith. Keep casters at 84 (no warnings) or up to 94 max; Ramza never leaves and can safely sit at 97 Faith.',
+    formula: 'Warning >= 85 Faith | Desertion >= 95 (WotL/IC/PS1 guides; AeroStar PS1 BMG cites >= 94)',
+    detail: 'Non-Ramza units warn from 85 Faith and desert permanently at >= 95 Faith in WotL/IC (note: AeroStar\'s PS1 BMG [1.1] cites >= 94). Keep casters at 84 (no post-battle warnings), or at <= 93 on WotL/IC (<= 92 on PS1) so an accidental +4 in-battle Faith boost (+1 permanent) cannot trigger desertion; Ramza never leaves and can safely sit at 97 Faith.',
   },
   {
     id: 'rule-treasure-hunter',
@@ -358,7 +358,13 @@ export const BRAVE_FAITH_RULES: readonly BraveFaithRule[] = [
     id: 'rule-degenerator-loop',
     topic: 'Zeklaus Desert Degenerator Level-Down / Level-Up',
     formula: 'Level Down in Bard (M) / Chemist (F) -> Level Up in Mime / Ninja / Summoner',
-    detail: 'Step on the Degenerator Trap in Zeklaus Desert (or Fovoham Windflats) in a low-growth job, then re-level in Mime (HP/PA/MA), Ninja (Speed/PA), or Summoner (MP) for maxed stats.',
+    detail: 'Step on the Degenerator Trap in Zeklaus Desert (0, 11 from height-1 Sand) or Fovoham Windflats (11, 4 from height-10.5 Grassland) in a low-growth job, then re-level in Mime (HP/PA/MA), Ninja (Speed/PA), or Summoner (MP) for maxed stats.',
+  },
+  {
+    id: 'rule-ic-enhanced-deltas',
+    topic: 'Ivalice Chronicles Enhanced System Deltas',
+    formula: 'Same-Gender 150% Zodiac · Male Ribbons/Perfumes · Oil = 2× Fire · Teleport = 3,000 JP',
+    detail: 'IC Enhanced changes core rules from PS1/WotL: (1) Any two opposite-sign humans get 150% Best Zodiac compatibility regardless of gender (monsters remain 75% Bad); (2) Males can equip Ribbons and Perfumes; (3) Bags are restricted to Bard, Dancer, and Dragonkin Reis; (4) Oil now genuinely doubles Fire damage; (5) Teleport costs 3,000 JP (up from 600/650); (6) Chemists gain innate Treasure Hunter; (7) Poachers\' Dens open automatically in Ch. 3 and convert pelts with a ✨ sparkle indicator on rare poaches; (8) +30% self-action JP stacks with JP Boost (250 JP).',
   },
 ];
 

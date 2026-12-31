@@ -5,7 +5,7 @@ import {
   RECRUIT_META,
 } from './referenceMeta';
 import { ACHIEVEMENTS } from './trophiesAndEditions';
-import { WALKTHROUGH_STEPS } from './walkthrough';
+import { WALKTHROUGH_STEPS_META } from './walkthroughMeta';
 import type {
   GateEvaluation,
   PlaystyleMode,
@@ -27,7 +27,7 @@ function dedupe(ids: readonly string[]): readonly string[] {
 
 const PICKUP_BY_ID = new Map<string, StepPickup>();
 const ROUTE_PICKUP_IDS: string[] = [];
-for (const step of WALKTHROUGH_STEPS) {
+for (const step of WALKTHROUGH_STEPS_META) {
   for (const p of step.pickups) {
     if (!PICKUP_BY_ID.has(p.id)) {
       PICKUP_BY_ID.set(p.id, p);
@@ -41,7 +41,7 @@ for (const step of WALKTHROUGH_STEPS) {
 export const ROUTE_EVENT_IDS: readonly string[] = dedupe(ROUTE_PICKUP_IDS);
 
 export const ALL_PROGRESS_IDS: readonly string[] = dedupe([
-  ...WALKTHROUGH_STEPS.map((s) => s.checkId),
+  ...WALKTHROUGH_STEPS_META.map((s) => s.checkId),
   ...ROUTE_EVENT_IDS,
   ...JOB_META.map((j) => j.checkId),
   ...MIDLIGHT_META.map((m) => m.checkId),
@@ -55,7 +55,7 @@ export const TOTAL_TRACKABLES: number = ALL_PROGRESS_IDS.length;
 
 // Strict subset invariant: Story <= Platinum <= True 100%
 export const STORY_IDS: readonly string[] = dedupe([
-  ...WALKTHROUGH_STEPS.map((s) => s.checkId),
+  ...WALKTHROUGH_STEPS_META.map((s) => s.checkId),
   ...ROUTE_EVENT_IDS,
   ...RECRUIT_META.filter((r) => !/luso|balthier/i.test(r.checkId)).map((r) => r.checkId),
 ]);
@@ -138,7 +138,7 @@ export function evaluateGate(
   };
 }
 
-const STEP_BY_CHECK = new Map(WALKTHROUGH_STEPS.map((s) => [s.checkId, s]));
+const STEP_BY_CHECK = new Map(WALKTHROUGH_STEPS_META.map((s) => [s.checkId, s]));
 const ACH_BY_CHECK = new Map(ACHIEVEMENTS.map((a) => [a.checkId, a]));
 const REF_LABEL_BY_CHECK = new Map<string, string>([
   ...JOB_META.map((j): [string, string] => [j.checkId, j.label]),

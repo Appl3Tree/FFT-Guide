@@ -62,6 +62,8 @@ try {
     'Shirahadori',
     'Capricorn',
     'Knight Errand',
+    'Lost Halidom',
+    'Lost Sacred Precincts',
   ];
 
   for (const q of QUERIES) {
@@ -69,7 +71,7 @@ try {
   }
 
   // Spoiler-safety check: Lucavi boss reveals must return 0 hits in spoilerSafe=true and >0 when false!
-  for (const secret of ['Belias', 'Cúchulainn', 'Zalera', 'Adrammelech', 'Hashmal', 'Altima', 'Elidibus']) {
+  for (const secret of ['Belias', 'Cúchulainn', 'Zalera', 'Adrammelech', 'Hashmal', 'Altima', 'Elidibus', 'Dycedarg', 'Folmarv']) {
     const safeHits = s.searchDocuments(secret, true, 24);
     check(
       safeHits.length === 0,
@@ -81,7 +83,7 @@ try {
 
   for (const doc of allDocs) {
     const hay = ` ${norm(`${doc.title} ${doc.subtitle} ${doc.keywords}`)} `;
-    for (const tok of ['belias', 'cuchulainn', 'zalera', 'adrammelech', 'hashmal', 'altima', 'elidibus', 'saint ajora']) {
+    for (const tok of ['belias', 'cuchulainn', 'zalera', 'adrammelech', 'hashmal', 'altima', 'elidibus', 'saint ajora', 'dycedarg', 'folmarv']) {
       check(!hay.includes(` ${tok} `), `Catalog spoiler leak: ${doc.kind}:${doc.id} exposes '${tok}'`);
     }
   }

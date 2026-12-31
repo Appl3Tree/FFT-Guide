@@ -14,11 +14,13 @@ describe('FFT Global Search & Spoiler Safety', () => {
     expect(searchDocuments('Chantage', true).length).toBeGreaterThan(0);
     expect(searchDocuments('Chaos Blade', true).length).toBeGreaterThan(0);
     expect(searchDocuments('Zodiark', true).length).toBeGreaterThan(0);
+    expect(searchDocuments('Lost Halidom', true).some((d) => d.id === 'step-20')).toBe(true);
+    expect(searchDocuments('Lost Sacred Precincts', true).some((d) => d.id === 'step-20')).toBe(true);
   });
 
   it('strictly hides Lucavi reveals when spoilerSafe=true and reveals them when false', async () => {
     await ensureSearchCatalogsLoaded();
-    for (const secret of ['Belias', 'Cúchulainn', 'Zalera', 'Adrammelech', 'Hashmal', 'Altima', 'Elidibus']) {
+    for (const secret of ['Belias', 'Cúchulainn', 'Zalera', 'Adrammelech', 'Hashmal', 'Altima', 'Elidibus', 'Dycedarg', 'Folmarv']) {
       expect(searchDocuments(secret, true)).toHaveLength(0);
       expect(searchDocuments(secret, false).length).toBeGreaterThan(0);
     }

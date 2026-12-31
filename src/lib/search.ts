@@ -1,5 +1,5 @@
 import { ACHIEVEMENTS, EDITION_DELTAS } from '../data/trophiesAndEditions';
-import { WALKTHROUGH_STEPS } from '../data/walkthrough';
+import { WALKTHROUGH_STEPS_META } from '../data/walkthroughMeta';
 import type { SearchDocument } from '../types/guide';
 import { resolveSpoilerText } from './spoiler';
 
@@ -13,7 +13,7 @@ function normalize(text: string): string {
 }
 
 const CORE_DOCUMENTS: readonly SearchDocument[] = [
-  ...WALKTHROUGH_STEPS.map((step): SearchDocument => ({
+  ...WALKTHROUGH_STEPS_META.map((step): SearchDocument => ({
     id: step.id,
     kind: 'step',
     title: `Stop #${String(step.order).padStart(2, '0')}: ${step.title}`,
@@ -60,11 +60,10 @@ const extraDocsByKey = new Map<string, SearchDocument>();
 const extraSpoilerKeywords = new Map<string, string>();
 
 const CORE_SPOILER_KEYWORDS: Record<string, string> = {};
-for (const step of WALKTHROUGH_STEPS) {
+for (const step of WALKTHROUGH_STEPS_META) {
   const sp = [
     step.spoilerTitle ?? '',
     step.spoilerSummary ?? '',
-    ...(step.bosses ?? []).map((b) => `${b.spoilerName ?? ''} ${b.spoilerTactics ?? ''}`),
     ...step.pickups.map((p) => p.spoilerLabel ?? ''),
   ]
     .join(' ')

@@ -243,7 +243,9 @@ export function ErrandsAndZodiacView({
               <div className="fft-window grid gap-2 p-4 text-xs sm:grid-cols-5">
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-emerald-acc">150% BEST</span>
-                  <span className="text-ink-muted">Opposite sign + opposite sex</span>
+                  <span className="text-ink-muted">
+                    Opposite sign (opp. sex PS1/WotL; any 2 humans in IC Enhanced)
+                  </span>
                 </div>
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-azure">125% GOOD</span>
@@ -259,7 +261,9 @@ export function ErrandsAndZodiacView({
                 </div>
                 <div className="fft-panel p-2.5 text-center">
                   <span className="block font-mono font-bold text-ponr">50% WORST</span>
-                  <span className="text-ink-muted">Opposite sign + same sex</span>
+                  <span className="text-ink-muted">
+                    Opposite sign + same sex (PS1/WotL; 150% Best in IC Enhanced)
+                  </span>
                 </div>
               </div>
 

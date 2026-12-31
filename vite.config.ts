@@ -52,29 +52,39 @@ export default defineConfig({
             !dep.includes('firebase') &&
             !dep.includes('encyclopedia-bestiary') &&
             !dep.includes('encyclopedia-items') &&
-            !dep.includes('encyclopedia-reference'),
+            !dep.includes('encyclopedia-reference') &&
+            !dep.includes('walkthrough-details') &&
+            !dep.includes('treasure-routes'),
         ),
     },
     rollupOptions: {
       output: {
+        onlyExplicitManualChunks: true,
         manualChunks(id) {
-          if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) {
+          const norm = id.replace(/\\/g, '/');
+          if (norm.includes('node_modules/firebase') || norm.includes('node_modules/@firebase')) {
             return 'firebase';
           }
-          if (id.includes('src/data/bestiaryEncyclopedia')) {
+          if (norm.includes('src/data/bestiaryEncyclopedia')) {
             return 'encyclopedia-bestiary';
           }
-          if (id.includes('src/data/itemsAndPoachingEncyclopedia')) {
+          if (norm.includes('src/data/itemsAndPoachingEncyclopedia')) {
             return 'encyclopedia-items';
           }
           if (
-            id.includes('src/data/jobsAndMechanics') ||
-            id.includes('src/data/midlightAndSecrets') ||
-            id.includes('src/data/errandsAndZodiac')
+            norm.includes('src/data/jobsAndMechanics') ||
+            norm.includes('src/data/midlightAndSecrets') ||
+            norm.includes('src/data/errandsAndZodiac')
           ) {
             return 'encyclopedia-reference';
           }
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+          if (norm.includes('src/data/walkthrough.ts')) {
+            return 'walkthrough-details';
+          }
+          if (norm.includes('src/data/treasureRoutes.ts')) {
+            return 'treasure-routes';
+          }
+          if (norm.includes('node_modules/react') || norm.includes('node_modules/react-dom')) {
             return 'vendor';
           }
           return undefined;

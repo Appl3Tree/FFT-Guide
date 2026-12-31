@@ -54,7 +54,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     hidden: true,
     scope: 'story',
     recovery: 'automatic',
-    roadmapTip: 'Unlocks after clearing Lionel Castle Oratory. Accept and keep Mustadio right after!',
+    roadmapTip: 'Unlocks after clearing Lionel Castle Oratory. Make sure you already accepted and kept Mustadio right after Goug Lowtown!',
     linkedView: 'walkthrough',
     checkId: 'ach-04',
   },
@@ -297,7 +297,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     roadmapTip:
       'Requires mastering all 19 available generic jobs (18 + Bard or Dancer depending on sex, plus Mime has no abilities) including Zodiark on Summoner (and Ultima if doing this on Ramza). Use spillover JP + crystals, and ALWAYS learn Zodiark BEFORE your final JP-purchased ability!',
     spoilerSafeTip:
-      'Learn Zodiark from the Floor 10 END boss (or 25% random END Summoner in IC Enhanced) before purchasing your final standard JP ability.',
+      'Learn Zodiark from the Floor 10 END boss (or random END Summoner fallback in IC Enhanced) before purchasing your final standard JP ability.',
     linkedView: 'jobs',
     checkId: 'ach-21',
   },
@@ -676,7 +676,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     scope: 'endgame-chronicle',
     recovery: 'permanent-missable',
     cutoffNote: 'MISSABLE: Requires recruiting and keeping Mustadio from Chapter 2 onward!',
-    roadmapTip: 'Do NOT decline or dismiss Mustadio after Lionel Castle; once unlocked in Chapter 4, play the event in Chronicle -> Events.',
+    roadmapTip: 'Do NOT decline or dismiss Mustadio after Goug Lowtown in Chapter 2; once unlocked in Chronicle -> Events, watch "Seekers of the Stone."',
     linkedView: 'secrets',
     checkId: 'ach-48',
   },
@@ -771,7 +771,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-zodiark-ultima-end',
     topic: 'Zodiark & Ultima Missability (Midlight\'s Deep END)',
     ivaliceChronicles:
-      'NO LONGER PERMANENTLY MISSABLE in Enhanced Mode: after defeating Floor 10 END\'s boss, revisiting END has a 25% chance to spawn enemy Summoners who cast Zodiark, plus Ultima Demons for Ramza.',
+      'NO LONGER PERMANENTLY MISSABLE in Enhanced Mode: after defeating Floor 10 END\'s boss, revisiting END can spawn enemy Summoners who cast Zodiark, plus Ultima Demons for Ramza.',
     warOfTheLions:
       'Zodiark had an alternate PSP multiplayer source; Ultima remained missable on Ramza & Luso.',
     ps1Classic:
@@ -791,13 +791,13 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
   },
   {
     id: 'delta-update-150-ngplus',
-    topic: 'Update 1.5.0 (Jun 16, 2026) — New Game+ & QoL',
+    topic: 'IC Enhanced Ruleset, Balance & Update 1.5.0 QoL',
     ivaliceChronicles:
-      'Update 1.5.0 / 1.050 added New Game+, an in-game Zodiac Compatibility Chart, Remove All Equipment, Guaranteed Ability Incantations, Ability Cursor Memory, and camera/zoom persistence.',
+      'Enhanced overhauls mechanics & balance: same-gender opposite-sign humans get 150% Best Zodiac; males can wear Ribbons & Perfumes; Bags are Bard/Dancer/Reis-only; Oil doubles Fire; Teleport costs 3,000 JP; Chemists get innate Treasure Hunter (unlocking Mt. Bervenia lava tile); Poachers\' Dens open automatically in Ch. 3 with ✨ rare pelts; +30% self-action JP; Fort Besselat Sluice ends on switches OR all-KO; unskippable boss dialogue (Mandalia/Ziekden); no walking through Lionel; endgame Lucavi HP/Speed buffs & no save between Airship 1 and 2. Update 1.5.0 (Jun 16, 2026) added New Game+, in-game Zodiac chart, Remove All Equipment, and camera persistence.',
     warOfTheLions:
-      'No New Game+ or built-in Zodiac chart.',
+      'Opposite-sex-only 150% Best Zodiac; female-only Ribbons/Perfumes; Teleport 650 JP; Fort Besselat Sluice = defeat all enemies; includes WotL-exclusive jobs/guests/sidequests (Agrias Birthday, Dorter Cletienne, Limberry Inner Court, Disorder in the Order, Lionel\'s New Liege Lord).',
     ps1Classic:
-      'No New Game+ or built-in Zodiac chart.',
-    impact: 'IC Enhanced Update 1.5.0 eliminates manual Zodiac lookups and lets completed saves carry into New Game+.',
+      'Original balance (Teleport 600 JP, lower Job unlock levels, Blaze/Glacier Gun name swap, Oil bug, Fort Besselat Sluice = Ramza pulls both levers, Cloud post-Eagrose).',
+    impact: 'Check your edition before relying on Zodiac gender rules, Teleport JP budgets, Ribbons on male units, or late-game boss HP estimates.',
   },
 ];

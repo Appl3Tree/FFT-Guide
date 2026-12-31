@@ -134,11 +134,11 @@ export function JobTreeAndBraveFaithSchematic({
           <text x="32" y="305" fontSize="10.4" className="svg-mono">
             LOW BRAVE DESERTION: Warn ≤15 · Leaves permanently at ≤5 Brave!
           </text>
-          <text x="32" y="325" fontSize="10.4" className="svg-mono">
-            HIGH FAITH DESERTION: Warn ≥85 · Leaves permanently at ≥95 Faith!
+          <text x="32" y="325" fontSize="10.0" className="svg-mono">
+            HIGH FAITH: Warn ≥85 · Leaves ≥95 (PS1 BMG cites ≥94; cap ≤93!)
           </text>
           <text x="32" y="348" fontSize="10.2" className="svg-sublabel">
-            Ramza NEVER deserts (safe at 97 Brave / 97 Faith) · Keep others ≤94 Faith
+            Ramza NEVER deserts (safe at 97/97) · Keep others ≤84 (quiet) / ≤93 safe
           </text>
           <text x="32" y="374" fontSize="10.2" className="svg-mono">
             TREASURE HUNTER RARE ODDS = (100 - BRAVE)% (Use ~16 Brave!)
@@ -166,8 +166,8 @@ export function JobTreeAndBraveFaithSchematic({
           <text x="512" y="305" fontSize="9.8" className="svg-mono">
             BEST RAMZA: Capricorn (Dec 23–Jan 19) · 125% Virgo / 150% Agrias
           </text>
-          <text x="512" y="325" fontSize="10.4" className="svg-sublabel">
-            Opposite sign + opposite sex = 150% Best · Same sex = 50% Worst
+          <text x="512" y="325" fontSize="9.9" className="svg-sublabel">
+            Opp. sign: 150% Best (opp. sex PS1/WotL; ANY 2 humans in IC Enhanced!)
           </text>
           <text x="512" y="348" fontSize="10.2" className="svg-sublabel">
             Stat Maxing: Level DOWN on Zeklaus Trap as Bard (M) / Chemist (F)

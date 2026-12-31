@@ -15,6 +15,11 @@ import {
   Users,
 } from 'lucide-react';
 import { useTargetHighlight } from '../../hooks/useTargetHighlight';
+import {
+  describeMidlightTiles,
+  MIDLIGHT_ROUTE_BY_ID,
+  TILE_DIRECTIONS,
+} from '../../data/treasureRoutes';
 import type {
   EditionMode,
   MidlightFloorEntry,
@@ -193,38 +198,50 @@ export function SecretsAndMidlightView({
                 />
               </div>
 
+              <p className="fft-panel px-3.5 py-2 font-mono text-[11px] leading-relaxed text-ink-muted">
+                {TILE_DIRECTIONS}
+              </p>
+
               <div className="grid gap-3 lg:grid-cols-2">
-                {(floors ?? []).map((fl) => (
-                  <article
-                    key={fl.id}
-                    id={fl.id}
-                    className="fft-window scroll-mt-36 space-y-2 p-4 text-xs lg:scroll-mt-24"
-                  >
-                    <CheckBoxRow
-                      id={`chk-${fl.checkId}`}
-                      checked={checked[fl.checkId] === true}
-                      onToggle={() => onToggleChecked(fl.checkId)}
-                      monoTag={`FLOOR ${String(fl.floorNo).padStart(2, '0')} / 10`}
-                      label={
-                        editionMode === 'wotl'
-                          ? `${fl.wotlName} (IC: ${fl.icName})`
-                          : editionMode === 'ps1'
-                            ? `${fl.ps1Name} (WotL: ${fl.wotlName})`
-                            : `${fl.icName} (WotL: ${fl.wotlName} · PS1: ${fl.ps1Name})`
-                      }
-                      badge={<RecoveryBadge status={fl.recovery} compact />}
-                    />
-                    <div className="flex flex-wrap gap-1.5">
-                      {fl.rareTreasures.map((tr, i) => (
-                        <span key={`${fl.id}-tr-${i}`} className="fft-pill fft-pill-zodiac">
-                          <Sparkles className="h-3 w-3" aria-hidden="true" />
-                          {tr}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="text-ink-secondary">{fl.specialNote}</p>
-                  </article>
-                ))}
+                {(floors ?? []).map((fl) => {
+                  const route = MIDLIGHT_ROUTE_BY_ID.get(fl.id);
+                  return (
+                    <article
+                      key={fl.id}
+                      id={fl.id}
+                      className="fft-window scroll-mt-36 space-y-2 p-4 text-xs lg:scroll-mt-24"
+                    >
+                      <CheckBoxRow
+                        id={`chk-${fl.checkId}`}
+                        checked={checked[fl.checkId] === true}
+                        onToggle={() => onToggleChecked(fl.checkId)}
+                        monoTag={`FLOOR ${String(fl.floorNo).padStart(2, '0')} / 10`}
+                        label={
+                          editionMode === 'wotl'
+                            ? `${fl.wotlName} (IC: ${fl.icName})`
+                            : editionMode === 'ps1'
+                              ? `${fl.ps1Name} (WotL: ${fl.wotlName})`
+                              : `${fl.icName} (WotL: ${fl.wotlName} · PS1: ${fl.ps1Name})`
+                        }
+                        badge={<RecoveryBadge status={fl.recovery} compact />}
+                      />
+                      <div className="flex flex-wrap gap-1.5">
+                        {fl.rareTreasures.map((tr, i) => (
+                          <span key={`${fl.id}-tr-${i}`} className="fft-pill fft-pill-zodiac">
+                            <Sparkles className="h-3 w-3" aria-hidden="true" />
+                            {tr}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-ink-secondary">{fl.specialNote}</p>
+                      {route && (
+                        <p className="rounded border fft-divider bg-canvas px-2.5 py-1.5 font-mono text-[11px] leading-relaxed text-ink-muted">
+                          {describeMidlightTiles(route)}
+                        </p>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
             </div>
           )}

@@ -14,7 +14,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     goodSigns: 'Taurus, Virgo',
     badSigns: 'Aries, Libra',
     bossRelevance:
-      'BEST Ramza Birthday: +25% Good compatibility vs key Virgo story bosses (Wiegraf, Gaffgarion, Argath, Milleuda, Riovanes Keep Boss, Final Boss) AND 150% Best compatibility with female ally Agrias (Cancer).',
+      'BEST Ramza Birthday: +25% Good compatibility vs key Virgo story bosses (Wiegraf, Gaffgarion, Argath, Milleuda, Riovanes Keep Boss, Final Boss) AND 150% Best compatibility with Agrias (Cancer). Also sign of Meliadoul and Loffrey.',
   },
   {
     id: 'zodiac-aquarius',
@@ -23,7 +23,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     oppositeSign: 'Leo',
     goodSigns: 'Gemini, Libra',
     badSigns: 'Taurus, Scorpio',
-    bossRelevance: 'Strong synergy vs Gemini foes (Marquis Elmdore, Zalmour) and opposite Leo (Mullonde Boss).',
+    bossRelevance: 'Cloud’s sign. Good (125%) compatibility with Gemini bosses (Isilud, Marach, Elmdore, Cletienne, Limberry Undercroft Boss). Leo, the Airship Graveyard guardian’s sign, is opposite Aquarius.',
   },
   {
     id: 'zodiac-pisces',
@@ -33,7 +33,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     goodSigns: 'Cancer, Scorpio',
     badSigns: 'Gemini, Sagittarius',
     bossRelevance:
-      'Defensive Ramza option: Worst (50%) vs male Virgo (Wiegraf, Gaffgarion) and Bad (75%) vs monster Virgo bosses—reduces incoming damage but also cuts Ramza\'s own output.',
+      'In PS1/WotL, male Pisces Ramza has 50% Worst compatibility vs male Virgos (Wiegraf, Gaffgarion). In IC Enhanced, same-gender opposite-sign humans instead get 150% Best—making Pisces Ramza 150% vs human Virgos (and making Virgo Celia 150% deadly vs Pisces Rapha on Riovanes Roof!), while staying 75% Bad vs monster Virgos.',
   },
   {
     id: 'zodiac-aries',
@@ -52,7 +52,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     goodSigns: 'Virgo, Capricorn',
     badSigns: 'Leo, Aquarius',
     bossRelevance:
-      'Co-BEST Ramza Birthday alongside Capricorn: +25% Good compatibility vs Virgo story bosses and Eagrose Keep Boss (Capricorn).',
+      'Co-BEST Ramza Birthday alongside Capricorn: +25% Good compatibility vs Virgo story bosses and Capricorn foes (Meliadoul, Loffrey). Note: Bad (75%) vs monster Scorpio bosses (Lionel Oratory & Eagrose Keep Bosses).',
   },
   {
     id: 'zodiac-gemini',
@@ -61,7 +61,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     oppositeSign: 'Sagittarius',
     goodSigns: 'Libra, Aquarius',
     badSigns: 'Virgo, Pisces',
-    bossRelevance: 'Sign of Marquis Elmdore, Zalmour, and Limberry Undercroft Boss (Bad vs Virgo).',
+    bossRelevance: 'Sign of Isilud, Marach, Construct 8, Marquis Elmdore, Cletienne, and the Limberry Undercroft Boss (Bad vs Virgo).',
   },
   {
     id: 'zodiac-cancer',
@@ -80,7 +80,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     oppositeSign: 'Aquarius',
     goodSigns: 'Aries, Sagittarius',
     badSigns: 'Taurus, Scorpio',
-    bossRelevance: 'Sign of the Mullonde Boss (male Zodiac rules).',
+    bossRelevance: 'Sign of the Airship Graveyard guardian (male Zodiac rules).',
   },
   {
     id: 'zodiac-virgo',
@@ -99,7 +99,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     oppositeSign: 'Aries',
     goodSigns: 'Gemini, Aquarius',
     badSigns: 'Cancer, Capricorn',
-    bossRelevance: 'Sign of Assassin Lettie; Bad compatibility with Capricorn Ramza.',
+    bossRelevance: 'Sign of Mustadio and Beowulf (Good vs Gemini bosses like Elmdore; Bad vs Capricorn).',
   },
   {
     id: 'zodiac-scorpio',
@@ -108,7 +108,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     oppositeSign: 'Taurus',
     goodSigns: 'Cancer, Pisces',
     badSigns: 'Leo, Aquarius',
-    bossRelevance: 'Sign of the Lionel Castle Boss (male Zodiac rules).',
+    bossRelevance: 'Sign of Orlandeau, the Lionel Castle Boss, and the Eagrose Keep Boss (inherits Phase 1\'s Scorpio sign despite the Capricorn stone!).',
   },
   {
     id: 'zodiac-sagittarius',
@@ -117,7 +117,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     oppositeSign: 'Gemini',
     goodSigns: 'Aries, Leo',
     badSigns: 'Virgo, Pisces',
-    bossRelevance: 'Sign of Meliadoul; seasonal Goug errand window (Sagittarius/Aries).',
+    bossRelevance: 'Sign of Delita, Zalmour, Assassin Lettie, and Barich (Good vs Leo; Bad vs Virgo). Seasonal Goug errand month (Artificers\' Contest).',
   },
   {
     id: 'zodiac-serpentarius',
@@ -146,7 +146,7 @@ export const ERRAND_GROUPS: readonly ErrandGroupEntry[] = [
     windowLabel: 'Chapter 3 Tavern Errands (15 Pre-Orbonne + 5 Post-Orbonne)',
     count: 20,
     keyNotes:
-      '15 errands unlock at Chapter 3 start; 5 additional errands unlock after clearing Orbonne Monastery Vaults. Failed errands always reappear after waiting.',
+      '15 errands unlock at Chapter 3 start; 5 additional errands unlock after clearing Orbonne Monastery Vaults. Failed errands reappear after waiting. Chapter 3 also opens Poachers\' Dens (in IC Enhanced, Dens open automatically using monster pelts with a ✨ sparkle marking rare poaches).',
     notableRewards: 'Mid-game Treasures, Unexplored Lands, and Sound Novel unlocks in IC.',
     checkId: 'errand-ch3',
   },

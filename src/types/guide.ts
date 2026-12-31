@@ -115,7 +115,7 @@ export interface GateEvaluation {
   readonly isSafe: boolean;
 }
 
-export interface WalkthroughStep {
+export interface WalkthroughStepMeta {
   readonly id: string;
   readonly order: number;
   readonly chapter: StoryChapterId;
@@ -127,14 +127,19 @@ export interface WalkthroughStep {
   readonly recommendedLevel: string;
   readonly summary: string;
   readonly spoilerSummary?: string;
-  readonly directions: readonly string[];
-  readonly bosses?: readonly StepBoss[];
   readonly pickups: readonly StepPickup[];
   readonly gate?: StepPonrGate;
   readonly linkedRecruitIds?: readonly string[];
   readonly linkedEnemyIds?: readonly string[];
   readonly checkId: string;
 }
+
+export interface WalkthroughStepDetail {
+  readonly directions: readonly string[];
+  readonly bosses?: readonly StepBoss[];
+}
+
+export interface WalkthroughStep extends WalkthroughStepMeta, WalkthroughStepDetail {}
 
 export interface FftJobEntry {
   readonly id: string;

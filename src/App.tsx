@@ -55,7 +55,7 @@ import {
   ZODIAC_SIGN_COUNT,
 } from './data/referenceMeta';
 import { ACHIEVEMENTS } from './data/trophiesAndEditions';
-import { WALKTHROUGH_STEPS } from './data/walkthrough';
+import { WALKTHROUGH_STEPS_META } from './data/walkthroughMeta';
 import { useCompanion } from './hooks/useCompanion';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import { useModalDialog } from './hooks/useModalDialog';
@@ -217,7 +217,7 @@ export function App() {
   }, [authOpen, backupOpen, conflict]);
 
   const orderedSteps = useMemo(
-    () => [...WALKTHROUGH_STEPS].sort((a, b) => a.order - b.order),
+    () => [...WALKTHROUGH_STEPS_META].sort((a, b) => a.order - b.order),
     [],
   );
 

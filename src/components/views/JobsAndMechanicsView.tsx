@@ -322,9 +322,12 @@ export function JobsAndMechanicsView({
                   Permanent Desertion Warning:
                 </strong>{' '}
                 Non-Ramza units permanently desert your roster if permanent Brave falls to{' '}
-                <strong>≤5</strong> or permanent Faith rises to <strong>≥95</strong>! Keep your
-                dedicated Treasure Hunter around <strong>16 Brave</strong> and casters at{' '}
-                <strong>≤94 Faith</strong> (Ramza never deserts and can sit safely at 97/97).
+                <strong>≤5</strong> or permanent Faith rises to <strong>≥95</strong> (note:
+                AeroStar’s PS1 BMG cites <strong>≥94</strong>; keep casters at{' '}
+                <strong>≤93 Faith</strong> on WotL/IC or <strong>≤92</strong> on PS1 so an
+                accidental mid-battle +4 boost cannot push them to desertion). Keep your dedicated
+                Treasure Hunter around <strong>10–16 Brave</strong> (Ramza never deserts and can sit
+                safely at 97/97).
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 {(rules ?? []).map((r) => (

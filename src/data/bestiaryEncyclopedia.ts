@@ -41,9 +41,9 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "boss",
     "location": "Clockwork City of Goug -> Balias Swale -> Golgollada Gallows",
     "zodiac": "Virgo",
-    "keySkills": "Shadowblade (HP drain) from range while your squad is split.",
-    "stealOrPoach": "Steal or Rend his sword to disable Shadowblade completely.",
-    "tactics": "Disarm Gaffgarion first, then neutralize the Time Mages and Archers.",
+    "keySkills": "Shadowblade (HP drain) from range while your squad is split; retreats at critical HP.",
+    "stealOrPoach": "Steal his rare Blood Sword here before critical HP (or Rend Weapon to fully disable Shadowblade; stealing leaves weak swordskills in PS1/WotL).",
+    "tactics": "Collapse toward the scaffolding, steal/break his Blood Sword, then clear the Archers, Knights, and Time Mages.",
     "recovery": "episode-gated"
   },
   {
@@ -52,9 +52,9 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "boss",
     "location": "Lionel Castle, Castle Gates -> Lionel Castle, Oratory",
     "zodiac": "Virgo",
-    "keySkills": "Traps Ramza in a 1v1 duel behind the closed castle gate.",
-    "stealOrPoach": "Steal or Rend Blood Sword / weapon to shut down Shadowblade.",
-    "tactics": "Pull the gate switch to let allies flood in, or disarm Gaffgarion and burst him down.",
+    "keySkills": "Traps Ramza in a 1v1 duel behind the closed castle gate (carries Ancient Sword, not Blood Sword).",
+    "stealOrPoach": "Rend his Ancient Sword to shut down Shadowblade completely.",
+    "tactics": "Hold with Chakra/Auto-Potion or step on the ground-level interior gate lever (3, 1 from height-5 Grassland) to let allies flood in.",
     "recovery": "episode-gated"
   },
   {
@@ -73,19 +73,20 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Inquisitor Zalmour Lucianada",
     "category": "boss",
     "location": "Mining Town of Gollund -> Royal City of Lesalia, Postern",
-    "zodiac": "Gemini",
-    "keySkills": "Arise/Cura support and flanking Knights/Monks.",
-    "tactics": "Focus fire on Zalmour; his defeat ends the fight immediately.",
+    "zodiac": "Sagittarius",
+    "keySkills": "Arise/Cura support and flanking Knights/Monks (and bell-tower Curaga at Outlying Church).",
+    "stealOrPoach": "White Robe at Lesalia Postern; guaranteed Angel Ring spoil at Outlying Church.",
+    "tactics": "Focus fire or Silence Zalmour; KO'ing him ends the fight immediately.",
     "recovery": "episode-gated"
   },
   {
     "id": "en-boss-orbonne-izlude",
-    "name": "Izlude Tingel (Knight Blade)",
+    "name": "Isilud Tengille (Nightblade; PS1: Izlude Tingel)",
     "category": "boss",
-    "location": "Monastery Vaults 2F -> 3F -> 1F",
-    "zodiac": "Pisces",
-    "keySkills": "High-damage Jump attacks and narrow bookshelf choke points.",
-    "tactics": "Defeating Izlude ends 1F immediately; burst him while he is grounded between Jumps.",
+    "location": "Monastery Vaults 3F (2F -> 3F -> 1F sequence)",
+    "zodiac": "Gemini",
+    "keySkills": "Vaults 3F: long-range Jump, Counter, and innate Safeguard/Concentration.",
+    "tactics": "Climb the shelves (Jump 5), optionally grab Croakadile Bag (10, 0 from height-9 Book), and reduce Isilud to critical HP (<20%) to end 3F.",
     "recovery": "episode-gated"
   },
   {
@@ -105,8 +106,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
     "zodiac": "Virgo",
-    "keySkills": "Cyclops AoE summon + three Archaeodaemon escorts.",
-    "tactics": "Focus all fire on the boss—defeating it ends the fight even if the escorts survive.",
+    "keySkills": "Cyclops AoE summon (3-CTR w/ Swiftspell & ~1,085 HP in IC Enhanced) + three Archaeodaemon escorts.",
+    "tactics": "Carry Ramza's stacked Speed/PA from Phase 1 and burst the boss down before Cyclops lands—defeating it ends the fight.",
     "recovery": "episode-gated"
   },
   {
@@ -114,9 +115,10 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Marquis Elmdore, Celia & Lettie (Rooftop)",
     "category": "boss",
     "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
-    "zodiac": "Gemini / Virgo / Libra",
-    "keySkills": "Assassins can Stop, Shadowstitch, or instant-KO Rapha before you act.",
-    "tactics": "Reducing Elmdore, Celia, OR Lettie to critical HP ends the battle immediately—burst Celia or Lettie on turn 1.",
+    "zodiac": "Gemini / Virgo / Sagittarius",
+    "keySkills": "Assassins inflict Stop or instant-KO (IC Enhanced makes Virgo Celia 150% Best vs Pisces Rapha!).",
+    "stealOrPoach": "Optional steals: Cachusha (Celia) & Barette (Lettie); WotL Game Hunter Luso can learn Ultima here.",
+    "tactics": "Bring high-Speed units to protect Rapha and reduce any ONE boss to critical HP (<20%) immediately.",
     "recovery": "episode-gated"
   },
   {
@@ -124,20 +126,21 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Meliadoul Tengille (Divine Knight)",
     "category": "boss",
     "location": "Dugeura Pass -> Free City of Bervenia -> Finnath Creek",
-    "zodiac": "Sagittarius",
-    "keySkills": "Crush Armor/Weapon abilities permanently shatter equipped gear.",
-    "stealOrPoach": "Equip Safeguard (Maintenance) on frontline units or Rend her sword.",
-    "tactics": "Defeating Meliadoul ends the fight; disable her weapon or nuke from range.",
+    "zodiac": "Capricorn",
+    "keySkills": "Unyielding Blade shatters equipped gear and deals HP damage (Safeguard blocks BOTH break and damage!).",
+    "stealOrPoach": "Steal Defender (Weapon) and Chantage (Accessory — permanent Reraise + Regen!) before critical HP.",
+    "tactics": "Equip Safeguard on frontliners, lure her down to steal Chantage & Defender, then drop her to critical HP.",
     "recovery": "episode-gated"
   },
   {
     "id": "en-boss-beddha-barich",
     "name": "Barich Fendsor (Machinist)",
     "category": "boss",
-    "location": "Zeltennia Church -> Beddha Sandwaste -> Fort Besselat (South/North/Sluice)",
-    "zodiac": "Aries",
-    "keySkills": "Long-range gun shots and status ailments.",
-    "tactics": "Focus Barich directly to finish the battle quickly.",
+    "location": "Beddha Sandwaste & Lost Halidom (Endgame)",
+    "zodiac": "Sagittarius",
+    "keySkills": "Beddha auto-Poisons your party at battle start; fires Ice Glacial Gun (Beddha) / Lightning Blaster (Lost Halidom) + Arm/Leg Shot.",
+    "stealOrPoach": "Steal Glacial Gun (PS1: Blaze Gun) at Beddha Sandwaste; Blaster at Lost Halidom.",
+    "tactics": "Cure Poison with Purification/Esuna, wear Guardian Bracelets or Thief's Caps, kill the Black Mage, steal his gun, and KO Barich.",
     "recovery": "episode-gated"
   },
   {
@@ -145,9 +148,9 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Construct 7 (Worker 7)",
     "category": "boss",
     "location": "Nelveska Temple",
-    "zodiac": "Virgo",
-    "keySkills": "High HP, Dispose beam (self-damaging), and one automatic Reraise.",
-    "tactics": "Disable or Chicken the escorts and stall Construct 7 until both (1,2) Escutcheon (II) and (5,2) Javelin \"II\" are secured.",
+    "zodiac": "Random",
+    "keySkills": "0 Faith (immune to magick & all negative statuses except Confuse), self-damaging Dispose beam, and one 1-HP revive.",
+    "tactics": "Chicken/Disable CANNOT work! Stall with Knight Rend Speed/Power + Items/Chakra healing until Left Pillar (5, 9) Escutcheon II and Right Pillar (1, 9) Javelin II (from height-4 Grassland corner) are verified via Reequip.",
     "recovery": "permanent-missable"
   },
   {
@@ -177,10 +180,11 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Adrammelech, the Wroth (Dycedarg Lucavi)",
     "spoilerSafeName": "Eagrose Keep Boss (Lucavi Guardian)",
     "category": "lucavi",
-    "location": "Eagrose Castle, Keep -> Mullonde (Monastery, Hall, Chapel)",
-    "zodiac": "Capricorn",
-    "keySkills": "High-damage Bolt/Dark magic and Confuse/Petrify statuses.",
-    "tactics": "Spread your formation and burst with Orlandeau and Ramza before status ailments snowball.",
+    "location": "Eagrose Castle Keep -> Mullonde Cathedral",
+    "zodiac": "Scorpio",
+    "keySkills": "Confuse/Petrify statuses + Odin (3-CTR) / Bahamut (4-CTR) & ~3,000 HP in IC Enhanced.",
+    "stealOrPoach": "Steal Defender from the Phase 1 boss; Move-Find Blood Sword (3, 4) & Healing Staff (6, 3) from height-8 Flagstone.",
+    "tactics": "Retains Phase 1's Scorpio sign despite the Capricorn stone! Wear Nu Khai Armbands/Ribbons, spread out, and Silence or burst down fast.",
     "recovery": "episode-gated"
   },
   {
@@ -190,20 +194,21 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Midlight's Deep (NOISSIM / The Crevasse -> END / Terminus)",
     "zodiac": "Serpentarius",
-    "keySkills": "Massive-AoE Zodiark summon, Midgar Swarm, and Apanda escorts.",
-    "stealOrPoach": "Learn Zodiark by having a Summoner survive his Zodiark cast (1 Summoner learns per cast).",
-    "tactics": "Keep Byblos healed, bait Zodiark onto your Summoner (remember: leave 1 MP for Mana Shield), loot Chaos Blade & Chirijiraden, then finish the boss.",
+    "keySkills": "Massive-AoE Zodiark summon, Midgar Swarm, Poisonous Frog, and 6 Reaver (Apanda) escorts.",
+    "stealOrPoach": "90% chance to learn Zodiark per qualifying hit when a Summoner survives it (1 learner per cast; Reraise KO does not count).",
+    "tactics": "Keep Byblos alive, bait Zodiark onto a high-Brave Mana Shield + Manafont Summoner (>=1 MP), verify Zodiark learned before KO, then collect Chaos Blade (7, 10) & Chirijiraden (5, 12).",
     "recovery": "version-specific"
   },
   {
     "id": "en-boss-mullonde-guardian",
     "name": "Hashmal, Bringer of Order (Folmarv Lucavi)",
-    "spoilerSafeName": "Mullonde Boss (Lucavi Guardian)",
+    "spoilerSafeName": "Airship Graveyard Guardian",
     "category": "lucavi",
-    "location": "Orbonne Vaults 4F–5F -> Necrohol of Mullonde -> Airship Graveyard",
+    "location": "Airship Graveyard (first battle, Necrohol of Mullonde)",
     "zodiac": "Leo",
-    "keySkills": "Quake, Meteor, and Tornado AoE spells.",
-    "tactics": "Spread units to avoid multi-target Meteor/Quake and focus-fire with Orlandeau and Ramza.",
+    "keySkills": "Bind (Stop), Quake, Melt, Tornado, Meteor (~3,840 HP in IC Enhanced; no manual save before Final Boss in IC Enhanced).",
+    "stealOrPoach": "Guaranteed Ragnarok Knight's Sword Battle Trophy upon defeat.",
+    "tactics": "Spread units, ward Stop (or leave 1 decoy), and burst with percentage damage or Swordskills.",
     "recovery": "episode-gated"
   },
   {
@@ -213,8 +218,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Orbonne Vaults 4F–5F -> Necrohol of Mullonde -> Airship Graveyard",
     "zodiac": "Virgo",
-    "keySkills": "Grand Cross (random multi-status AoE), Ultima, and All-Ultima across two consecutive phases.",
-    "tactics": "Equip status immunity (Ribbon/Japa Mala) to laugh off Grand Cross, ignore the Ultima Demons, and burn both phases down with Swordskills, Dual Wield, or Holy.",
+    "keySkills": "Grand Cross (multi-status AoE), Ultima, and Divine/All-Ultima across two phases (IC Enhanced: ~4,650 HP / ~5,500 HP; Tactician Speed 13 / 20).",
+    "tactics": "Heal 1-HP Guest immediately, clear the 4 demons before the boss eats their crystals, equip Ribbons/Japa Mala, and use Disable (Phase 1) or Immobilize (Phase 2) + high-speed burst.",
     "recovery": "episode-gated"
   },
   {
@@ -771,7 +776,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Enemy Summoner",
     "category": "human-unit",
     "location": "Ch. 3–4 & Midlight’s Deep END",
-    "keySkills": "Bahamut, Odin, Lich, Cyclops (IC END: 25% Zodiark!)",
+    "keySkills": "Bahamut, Odin, Lich, Cyclops (IC END: Zodiark fallback!)",
     "tactics": "In IC Enhanced, END random Summoners teach Zodiark!",
     "recovery": "revisitable"
   },

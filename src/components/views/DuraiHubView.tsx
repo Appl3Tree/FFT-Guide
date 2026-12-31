@@ -25,7 +25,7 @@ import {
   RECRUIT_META,
 } from '../../data/referenceMeta';
 import { ACHIEVEMENTS } from '../../data/trophiesAndEditions';
-import { WALKTHROUGH_STEPS } from '../../data/walkthrough';
+import { WALKTHROUGH_STEPS_META } from '../../data/walkthroughMeta';
 import type {
   EditionMode,
   NavigationTarget,
@@ -82,7 +82,7 @@ export function DuraiHubView({
   onNavigate,
 }: DuraiHubViewProps) {
   const orderedSteps = useMemo(
-    () => [...WALKTHROUGH_STEPS].sort((a, b) => a.order - b.order),
+    () => [...WALKTHROUGH_STEPS_META].sort((a, b) => a.order - b.order),
     [],
   );
 

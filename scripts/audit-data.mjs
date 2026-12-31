@@ -22,6 +22,7 @@ try {
     stdin: {
       contents: `
         export * from './src/data/walkthrough.ts';
+        export * from './src/data/treasureRoutes.ts';
         export * from './src/data/trophiesAndEditions.ts';
         export * from './src/data/jobsAndMechanics.ts';
         export * from './src/data/midlightAndSecrets.ts';
@@ -47,6 +48,14 @@ try {
   const keyRe = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
   check(d.WALKTHROUGH_STEPS.length === 20, `Expected 20 WALKTHROUGH_STEPS, got ${d.WALKTHROUGH_STEPS.length}`);
+  for (const step of d.WALKTHROUGH_STEPS) {
+    check(step.directions?.length > 0, `Missing directions for '${step.id}'`);
+  }
+  check(d.MIDLIGHT_ROUTES.length === d.MIDLIGHT_FLOORS.length, 'MIDLIGHT_ROUTES count mismatch with MIDLIGHT_FLOORS');
+  for (const floor of d.MIDLIGHT_FLOORS) {
+    const route = d.MIDLIGHT_ROUTE_BY_ID.get(floor.id);
+    check(Boolean(route), `Missing MIDLIGHT_ROUTES entry for '${floor.id}'`);
+  }
   check(d.FFT_JOBS.length === 22, `Expected 22 FFT_JOBS (20 std + 2 WotL), got ${d.FFT_JOBS.length}`);
   check(d.MIDLIGHT_FLOORS.length === 10, `Expected 10 MIDLIGHT_FLOORS, got ${d.MIDLIGHT_FLOORS.length}`);
   check(d.SECRET_RECRUITS.length === 7, `Expected 7 SECRET_RECRUITS, got ${d.SECRET_RECRUITS.length}`);
@@ -100,6 +109,8 @@ try {
   }
 
   for (const leaf of [
+    'src/data/walkthroughMeta.ts',
+    'src/data/treasureRoutes.ts',
     'src/data/jobsAndMechanics.ts',
     'src/data/midlightAndSecrets.ts',
     'src/data/errandsAndZodiac.ts',
@@ -144,7 +155,14 @@ try {
       check(!csp.includes('__CSP__') && !/unsafe-inline|unsafe-eval/i.test(csp), `Unsafe CSP: ${csp}`);
       check(/style-src\s+'self'/.test(csp) && /font-src\s+'self'/.test(csp), 'CSP missing self directives');
     }
-    const forbidden = ['firebase', 'encyclopedia-bestiary', 'encyclopedia-items', 'encyclopedia-reference'];
+    const forbidden = [
+      'firebase',
+      'encyclopedia-bestiary',
+      'encyclopedia-items',
+      'encyclopedia-reference',
+      'walkthrough-details',
+      'treasure-routes',
+    ];
     for (const ch of forbidden) {
       for (const m of idxHtml.matchAll(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi)) {
         check(!new RegExp(ch, 'i').test(m[0]), `Cold-load modulepreload references '${ch}'`);
@@ -152,21 +170,32 @@ try {
     }
     if (requireDist) {
       const assets = fs.readdirSync(path.join(distDir, 'assets'));
-      for (const reqLazy of ['encyclopedia-bestiary', 'encyclopedia-items', 'encyclopedia-reference']) {
+      for (const reqLazy of [
+        'encyclopedia-bestiary',
+        'encyclopedia-items',
+        'encyclopedia-reference',
+        'walkthrough-details',
+        'treasure-routes',
+      ]) {
         check(assets.some((f) => f.startsWith(`${reqLazy}-`) && f.endsWith('.js')), `Missing lazy chunk '${reqLazy}'`);
       }
-      for (const entryJs of assets.filter((f) => f.startsWith('index-') && f.endsWith('.js'))) {
-        const code = fs.readFileSync(path.join(distDir, 'assets', entryJs), 'utf8');
-        const sf = ts.createSourceFile(entryJs, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
-        const staticImports = [];
+      const entryFiles = assets.filter((f) => f.startsWith('index-') && f.endsWith('.js'));
+      check(entryFiles.length > 0, 'Missing built entry chunk');
+      const coldChunks = new Set(entryFiles);
+      for (const chunk of coldChunks) {
+        const code = fs.readFileSync(path.join(distDir, 'assets', chunk), 'utf8');
+        const sf = ts.createSourceFile(chunk, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
         sf.forEachChild((node) => {
-          if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
-            staticImports.push(node.moduleSpecifier.text);
+          if (!ts.isImportDeclaration(node) && !ts.isExportDeclaration(node)) return;
+          const spec = node.moduleSpecifier;
+          if (!spec || !ts.isStringLiteral(spec)) return;
+          const lazy = forbidden.find((prefix) => spec.text.toLowerCase().includes(prefix));
+          if (lazy) {
+            check(false, `${chunk} (reachable from the entry) statically imports '${lazy}'`);
+          } else if (spec.text.startsWith('./') && spec.text.endsWith('.js')) {
+            coldChunks.add(path.basename(spec.text));
           }
         });
-        for (const ch of forbidden) {
-          check(!staticImports.some((spec) => spec.toLowerCase().includes(ch)), `${entryJs} statically imports '${ch}'`);
-        }
       }
     }
   }

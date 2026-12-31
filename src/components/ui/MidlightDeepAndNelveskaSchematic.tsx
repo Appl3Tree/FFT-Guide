@@ -1,4 +1,9 @@
 import type { KeyboardEvent } from 'react';
+import {
+  NELVESKA_ANCHOR,
+  NELVESKA_ESCUTCHEON,
+  NELVESKA_JAVELIN,
+} from '../../data/walkthroughMeta';
 import type { NavigationTarget } from '../../types/guide';
 
 export interface MidlightDeepAndNelveskaSchematicProps {
@@ -127,7 +132,7 @@ export function MidlightDeepAndNelveskaSchematic({
         <g
           role="button"
           tabIndex={0}
-          aria-label="Nelveska Temple one-time pillar treasures: Escutcheon II at (1,2) and Javelin II at (5,2). Open Walkthrough."
+          aria-label={`Nelveska Temple one-time pillar treasures: Left pillar ${NELVESKA_ESCUTCHEON} Escutcheon II and Right pillar ${NELVESKA_JAVELIN} Javelin II from ${NELVESKA_ANCHOR}. Open Walkthrough.`}
           onClick={() => jump({ view: 'walkthrough', targetId: 'gate-nelveska' })}
           onKeyDown={(e) =>
             onSvgKey(e, () => jump({ view: 'walkthrough', targetId: 'gate-nelveska' }))
@@ -146,17 +151,20 @@ export function MidlightDeepAndNelveskaSchematic({
           <text x="524" y="114" fontSize="12.5" className="svg-title">
             Escutcheon (II) &amp; Javelin “II” Pillar Setup
           </text>
-          <text x="524" y="136" fontSize="9.8" className="svg-mono">
-            (1,2) Escutcheon II [75/50 Ev] · (5,2) Javelin II [WP 30]
+          <text x="524" y="136" fontSize="9.6" className="svg-mono">
+            {`Left ${NELVESKA_ESCUTCHEON} Escutcheon II [75/50] · Right ${NELVESKA_JAVELIN} Javelin II [WP 30]`}
           </text>
-          <text x="524" y="156" fontSize="10.2" className="svg-sublabel">
-            Also: (1,10) Sasuke’s Blade · (3,8) Nagnarok — check item stats vs starter!
+          <text x="524" y="156" fontSize="9.8" className="svg-sublabel">
+            {`Anchor: ${NELVESKA_ANCHOR} (L,U) · (1,1) Sasuke · (3,3) Nagnarok`}
           </text>
-          <text x="524" y="178" fontSize="10.2" className="svg-sublabel">
-            Reach Pillars: Jump 4 + Construct 8 / Dragon stepping stone
+          <text x="524" y="178" fontSize="10.0" className="svg-sublabel">
+            Stall 0-Faith C7 w/ Rend Speed + Items · Jump 4 + C8/Dragon step
           </text>
-          <text x="524" y="200" fontSize="9.8" className="svg-mono">
-            IC ENHANCED: Innate Chemist Treasure Hunter — equip Ignore Elevation!
+          <text x="524" y="197" fontSize="9.6" className="svg-mono">
+            IC ENHANCED: Chemist’s innate Treasure Hunter + Ignore Elevation
+          </text>
+          <text x="524" y="212" fontSize="10" className="svg-sublabel">
+            Verify both drops with Reequip before the second KO.
           </text>
         </g>
 
@@ -175,19 +183,19 @@ export function MidlightDeepAndNelveskaSchematic({
           <text x="524" y="262" fontSize="12.5" className="svg-title">
             Zodiark Summon &amp; Byblos Survival (Floor 10 END)
           </text>
-          <text x="524" y="284" fontSize="10.2" className="svg-sublabel">
+          <text x="524" y="284" fontSize="10.0" className="svg-sublabel">
             {spoilerSafe
-              ? 'Bring Summoner(s) w/ Shell + high HP; survive Floor 10 Boss’s Zodiark!'
-              : 'Bring Summoner(s) w/ Shell + high HP; survive Elidibus’s Zodiark cast!'}
+              ? 'High-Brave Summoner w/ Mana Shield + Manafont (>=1 MP) tanks Zodiark!'
+              : 'High-Brave Summoner w/ Mana Shield + Manafont (>=1 MP) tanks Elidibus!'}
           </text>
-          <text x="524" y="304" fontSize="10.2" className="svg-sublabel">
-            Only 1 Summoner learns Zodiark per cast · Keep Guest Byblos ALIVE!
+          <text x="524" y="304" fontSize="10.0" className="svg-sublabel">
+            90% learn roll (1 per cast; no Reraise KO) · Keep Guest Byblos ALIVE!
           </text>
-          <text x="524" y="328" fontSize="10.2" className="svg-mono">
-            PS1/CLASSIC: Permanently Missable (1 battle)
+          <text x="524" y="328" fontSize="9.8" className="svg-mono">
+            END LOOT (h0 Darkness): Chaos Blade (7,10) · Chirijiraden (5,12)
           </text>
-          <text x="524" y="348" fontSize="10.2" className="svg-mono">
-            IC ENHANCED: 25% random enemy Summoners on END post-clear!
+          <text x="524" y="348" fontSize="9.8" className="svg-mono">
+            PS1/CLASSIC: 1-battle missable · IC ENHANCED: END Summoner fallback!
           </text>
         </g>
 

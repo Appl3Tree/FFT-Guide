@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { evaluateGate, getProgressLabel } from '../../data/progressIds';
+import { TILE_DIRECTIONS } from '../../data/treasureRoutes';
 import { WALKTHROUGH_STEPS } from '../../data/walkthrough';
 import { useTargetHighlight } from '../../hooks/useTargetHighlight';
 import { useWakeLock } from '../../hooks/useWakeLock';
@@ -23,11 +24,17 @@ import type {
   NavigationTarget,
   PlaystyleMode,
   StoryChapterId,
+  WalkthroughStep,
 } from '../../types/guide';
 import { SpoilerText } from '../SpoilerText';
 import { CheckBoxRow } from '../ui/CheckBoxRow';
 import { PreCutoffGateCard } from '../ui/PreCutoffGateCard';
 import { RecoveryBadge } from '../ui/RecoveryBadge';
+
+const WOTL_ONLY_RECRUIT_IDS: Record<string, true> = {
+  'recruit-luso': true,
+  'recruit-balthier': true,
+};
 
 export interface WalkthroughViewProps {
   checked: Record<string, boolean>;
@@ -102,6 +109,8 @@ export function WalkthroughView({
 
   const wakeLock = useWakeLock(focusMode);
   const targetStep = resolveStopForTarget(targetId);
+  const stopStripRef = useRef<HTMLDivElement | null>(null);
+  const stopArticleRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (targetStep) {
@@ -111,6 +120,25 @@ export function WalkthroughView({
   }, [targetStep, navNonce]);
 
   useTargetHighlight(targetId, navNonce, !targetStep || activeStopId === targetStep.id);
+
+  useEffect(() => {
+    const strip = stopStripRef.current;
+    const activeBtn = strip?.querySelector<HTMLButtonElement>('button[aria-current="step"]');
+    if (!strip || !activeBtn) return;
+    const stripRect = strip.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    if (btnRect.left < stripRect.left) {
+      strip.scrollBy({
+        left: btnRect.left - stripRect.left - 8,
+        behavior: getScrollBehavior(),
+      });
+    } else if (btnRect.right > stripRect.right) {
+      strip.scrollBy({
+        left: btnRect.right - stripRect.right + 8,
+        behavior: getScrollBehavior(),
+      });
+    }
+  }, [activeStopId, chapterFilter]);
 
   const visibleSteps = useMemo(
     () =>
@@ -161,10 +189,21 @@ export function WalkthroughView({
     return out;
   }, [bestiaryMap, activeStep]);
 
-  function selectStop(id: string) {
-    setActiveStopId(id);
+  function selectStop(step: WalkthroughStep, fromFooter = false) {
+    if (chapterFilter !== 'all' && step.chapter !== chapterFilter) {
+      setChapterFilter(step.chapter);
+    }
+    setActiveStopId(step.id);
     setEnemiesOpen(false);
-    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+    if (fromFooter) {
+      window.requestAnimationFrame(() => {
+        const article = stopArticleRef.current;
+        article?.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
+        article?.focus({ preventScroll: true });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+    }
   }
 
   return (
@@ -206,7 +245,10 @@ export function WalkthroughView({
                   setChapterFilter(ch.id);
                   if (ch.id !== 'all') {
                     const first = orderedSteps.find((s) => s.chapter === ch.id);
-                    if (first) setActiveStopId(first.id);
+                    if (first) {
+                      setActiveStopId(first.id);
+                      setEnemiesOpen(false);
+                    }
                   }
                 }}
                 className={
@@ -218,7 +260,12 @@ export function WalkthroughView({
             ))}
           </div>
 
-          <div className="flex gap-1.5 overflow-x-auto pb-1" role="navigation" aria-label="Walkthrough stop selector">
+          <div
+            ref={stopStripRef}
+            className="flex gap-1.5 overflow-x-auto pb-1"
+            role="navigation"
+            aria-label="Walkthrough stop selector"
+          >
             {visibleSteps.map((step) => {
               const selected = step.id === activeStep.id;
               const done = checked[step.checkId] === true;
@@ -227,7 +274,7 @@ export function WalkthroughView({
                   key={step.id}
                   type="button"
                   aria-current={selected ? 'step' : undefined}
-                  onClick={() => selectStop(step.id)}
+                  onClick={() => selectStop(step)}
                   title={`Stop #${String(step.order).padStart(2, '0')}: ${step.title}`}
                   className={`shrink-0 rounded-md border px-2.5 py-1.5 font-mono text-xs font-bold transition-colors ${
                     selected
@@ -246,7 +293,13 @@ export function WalkthroughView({
         </div>
       </section>
 
-      <article id={activeStep.id} className="fft-window scroll-mt-36 space-y-5 p-5 lg:scroll-mt-24">
+      <article
+        ref={stopArticleRef}
+        id={activeStep.id}
+        tabIndex={-1}
+        aria-label={`Stop ${activeStep.order}: ${activeStep.title}`}
+        className="fft-window scroll-mt-36 space-y-5 p-5 lg:scroll-mt-24"
+      >
         <div className="space-y-2 border-b fft-divider pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -306,6 +359,11 @@ export function WalkthroughView({
             <Compass className="h-4 w-4 text-zodiac" aria-hidden="true" />
             <span>Tactical Route &amp; Battle Guidance</span>
           </h2>
+          {activeStep.order >= 2 && (
+            <p className="rounded-md border fft-divider bg-canvas px-3 py-2 font-mono text-[11px] leading-relaxed text-ink-muted">
+              {TILE_DIRECTIONS}
+            </p>
+          )}
           <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
             {activeStep.directions.map((dir, idx) => (
               <li key={idx}>{dir}</li>
@@ -457,19 +515,25 @@ export function WalkthroughView({
             <span className="font-mono text-[11px] font-bold uppercase text-ink-muted">
               Secret Recruits Unlocked:
             </span>
-            {activeStep.linkedRecruitIds.map((rid) => (
-              <button
-                key={rid}
-                type="button"
-                onClick={() =>
-                  onNavigate({ view: 'secrets', subTab: 'recruits', targetId: rid })
-                }
-                className="fft-btn py-1 text-[11px]"
-              >
-                <Users className="h-3 w-3 text-azure" aria-hidden="true" />
-                <span>{getProgressLabel(rid, spoilerSafe)}</span>
-              </button>
-            ))}
+            {activeStep.linkedRecruitIds.map((rid) => {
+              const isWotlOnly = WOTL_ONLY_RECRUIT_IDS[rid] === true;
+              return (
+                <button
+                  key={rid}
+                  type="button"
+                  onClick={() =>
+                    onNavigate({ view: 'secrets', subTab: 'recruits', targetId: rid })
+                  }
+                  className="fft-btn py-1 text-[11px]"
+                >
+                  <Users className="h-3 w-3 text-azure" aria-hidden="true" />
+                  <span>
+                    {getProgressLabel(rid, spoilerSafe)}
+                    {isWotlOnly ? ' (WotL Only)' : ''}
+                  </span>
+                </button>
+              );
+            })}
           </section>
         )}
 
@@ -477,7 +541,7 @@ export function WalkthroughView({
           <button
             type="button"
             disabled={!prevStep}
-            onClick={() => prevStep && selectStop(prevStep.id)}
+            onClick={() => prevStep && selectStop(prevStep, true)}
             className="fft-btn text-xs"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -498,7 +562,7 @@ export function WalkthroughView({
           <button
             type="button"
             disabled={!nextStep}
-            onClick={() => nextStep && selectStop(nextStep.id)}
+            onClick={() => nextStep && selectStop(nextStep, true)}
             className="fft-btn-primary text-xs"
           >
             <span>
