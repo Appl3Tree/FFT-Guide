@@ -220,7 +220,7 @@ export function ErrandsAndZodiacView({
                     id={`chk-${er.checkId}`}
                     checked={checked[er.checkId] === true}
                     onToggle={() => onToggleChecked(er.checkId)}
-                    monoTag={`${er.count} ERRANDS / ITEMS`}
+                    monoTag={er.id === 'errand-titles' ? `${er.count} CHRONICLE REWARDS` : `${er.count} ERRANDS`}
                     label={er.windowLabel}
                     subtitle={er.notableRewards}
                   />

@@ -55,7 +55,7 @@ const EDITION_OPTIONS: readonly {
 }[] = [
   {
     id: 'ivalice-chronicles',
-    label: 'The Ivalice Chronicles (2025 / v1.5)',
+    label: 'The Ivalice Chronicles (2025–2026 / v1.5.2)',
     note: '50 Trophies (Enhanced) · Genji Stealable · Riovanes Retreat · 4 Sound Novels · New Game+ (NG+)',
   },
   {

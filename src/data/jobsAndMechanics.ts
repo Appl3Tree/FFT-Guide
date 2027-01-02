@@ -64,7 +64,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'White Magick',
     standoutAbilities: 'Holy, Raise/Arise, Esuna, Protectja/Shellja, Reraise',
-    buildTip: 'Learn Holy early to pair with Arithmeticks CT5 Holy + Chameleon Robes for instant map-wide nukes.',
+    buildTip: 'Learn Holy early to pair with Arithmeticks CT5 Holy + Chameleon Robes for instant map-wide Holy blasts.',
     checkId: 'job-white-mage',
   },
   {
@@ -113,7 +113,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Time Magick',
     standoutAbilities: 'Swiftness (Short Charge), Teleport, Mana Shield (MP Switch), Haste/Hastega, Slow, Quick',
-    buildTip: 'Teleport (600 JP on PS1, 650 JP in War of the Lions, 3,000 JP in The Ivalice Chronicles Enhanced) bypasses elevation and previews Midlight\'s Deep terrain; Mana Shield (400 JP) + Manafont (350 JP) tanks Zodiark.',
+    buildTip: 'Teleport (600 JP on PS1, 650 JP in War of the Lions, 3,000 JP in The Ivalice Chronicles Enhanced) bypasses elevation and previews Midlight\'s Deep terrain; Mana Shield (400 JP) + Manafont (350 JP) lets a Summoner survive Zodiark.',
     checkId: 'job-time-mage',
   },
   {
@@ -138,7 +138,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Geomancy (Elemental)',
     standoutAbilities: 'Attack Boost (Attack Up), Ignore Terrain, instant ranged status Geomancy',
-    buildTip: 'Attack Boost (+33% physical damage) supercharges Swordskills, Jump, and Steal odds; strong shield + hat/robe carrier.',
+    buildTip: 'Attack Boost (+33% physical power) boosts regular attacks (even Staves and Poles), Swordskills, and Steal odds (it does NOT affect Jump or Throw); strong shield, hat, and robe carrier.',
     checkId: 'job-geomancer',
   },
   {
@@ -176,7 +176,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Summon',
     standoutAbilities: 'Zodiark (Midlight\'s Deep END), Golem, Bahamut, Lich, Faerie, Halve MP',
-    buildTip: 'Ally-safe huge AoE spells; Golem absorbs massive physical damage; must survive Zodiark as a Summoner to learn it.',
+    buildTip: 'Ally-safe wide-area spells; Golem absorbs heavy physical hits; must survive Zodiark as a Summoner to learn it.',
     checkId: 'job-summoner',
   },
   {
@@ -200,7 +200,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Throw',
     standoutAbilities: 'Dual Wield (Two Swords), Reflexes (Abandon), Vanish, highest Speed growth',
-    buildTip: 'Dual Wield is the premier physical support skill; leveling as Ninja grants the best Speed growth in the game.',
+    buildTip: 'Dual Wield (1,000 JP; 900 JP on PS1) is the strongest physical support skill; leveling as Ninja grants the best Speed growth in the game.',
     checkId: 'job-ninja',
   },
   {
@@ -249,7 +249,7 @@ export const FFT_JOBS: readonly FftJobEntry[] = [
     availability: 'All Versions',
     commandSkill: 'Mimic (Innate)',
     standoutAbilities: 'Zero JP abilities; copies every ally action automatically; highest HP, PA & MA stat growth',
-    buildTip: 'Best level-up job for HP, PA, and MA when min-maxing via Zeklaus Desert Degenerator traps.',
+    buildTip: 'Best level-up job for HP, PA, and MA when rebuilding stats via Zeklaus Desert Degenerator traps.',
     checkId: 'job-mime',
   },
   {
@@ -296,30 +296,30 @@ export const META_COMBOS: readonly MetaComboEntry[] = [
   {
     id: 'combo-dual-wield-monk',
     name: 'Dual Wield Monk / Knight Breaker',
-    jobs: 'Ninja (Support, 1,000 JP) + Monk or Knight',
+    jobs: 'Ninja (Support, 1,000 JP; 900 PS1) + Monk or Knight',
     setup: 'Equip Ninja\'s Dual Wield on a high-Bravery Monk (Brawler barehanded) or a Knight using Arts of War.',
-    whyItBreaks: 'Doubles Monk barehanded swings into 999x2 burst damage and gives Knight two Rend Weapon/Speed rolls per turn.',
+    whyItBreaks: 'Doubles Monk barehanded swings into two massive hits per turn and gives Knight two Rend Weapon/Speed rolls per turn.',
   },
   {
     id: 'combo-ct5-holy',
     name: 'Arithmeticks CT5 Holy + Chameleon Robe',
     jobs: 'Black Mage / White Mage + Arithmeticks (Secondary) + Chameleon Robe',
     setup: 'Equip Holy-absorbing Chameleon Robes (or Excalibur) on your party, then fire CT -> Multiple of 5 -> Holy from a high-MA caster.',
-    whyItBreaks: 'Instant, 0-MP, map-wide Holy nuke that wipes every qualifying enemy on turn 1 while full-healing your entire squad.',
+    whyItBreaks: 'Instant, 0-MP, map-wide Holy spell that wipes every qualifying enemy on turn 1 while full-healing your entire squad.',
   },
   {
     id: 'combo-iaido-black-mage',
     name: 'MA-Scaled Iaido Black Mage',
     jobs: 'Black Mage + Iaido (Secondary) + Arcane Strength',
     setup: 'Stack MA gear (Wizard\'s Rod, Flash Hat, Wizard\'s Robe, Magic Gauntlet) and carry 3–5 copies of Kiyomori, Murasame, Muramasa, and Chirijiraden.',
-    whyItBreaks: 'Iaido scales strictly with MA (not PA), turning Black Mages into instant, ally-safe AoE healers, Protect/Shell buffers, and nukers.',
+    whyItBreaks: 'Iaido scales strictly with MA (not PA), turning Black Mages into instant, ally-safe area healers, Protect/Shell buffers, and heavy spell attackers.',
   },
   {
     id: 'combo-ramza-tailwind-wiegraf',
     name: 'Ramza Tailwind / Shout Solo Loop',
     jobs: 'Ramza Squire / Gallant Knight + Auto-Potion + Chameleon Robe',
-    setup: 'Equip Chameleon Robe + Auto-Potion (X-Potions), kite Wiegraf in Riovanes Keep while spamming Tailwind (+1 Speed) to 50 Speed, then Focus/Shout.',
-    whyItBreaks: 'Gives Ramza 3–4 consecutive turns per boss turn, trivializing the infamous Riovanes 1v1 duel and carrying all stacked stats into Phase 2.',
+    setup: 'Equip Chameleon Robe + Auto-Potion (X-Potions), keep distance from Wiegraf in Riovanes Keep while repeating Tailwind (+1 Speed) to 50 Speed, then Focus/Shout.',
+    whyItBreaks: 'Gives Ramza 3–4 consecutive turns per boss turn, turning the infamous Riovanes 1v1 duel into a clean win and carrying all stacked stats into Phase 2.',
   },
 ];
 
@@ -357,14 +357,14 @@ export const BRAVE_FAITH_RULES: readonly BraveFaithRule[] = [
   {
     id: 'rule-degenerator-loop',
     topic: 'Zeklaus Desert Degenerator Level-Down / Level-Up',
-    formula: 'Level Down in Bard (M) / Chemist (F) -> Level Up in Mime / Ninja / Summoner',
-    detail: 'Step on the Degenerator Trap in Zeklaus Desert (0, 11 from height-1 Sand) or Fovoham Windflats (11, 4 from height-10.5 Grassland) in a low-growth job, then re-level in Mime (HP/PA/MA), Ninja (Speed/PA), or Summoner (MP) for maxed stats.',
+    formula: 'Level Down in Bard (Male) / Dancer (Female) -> Level Up in Mime / Ninja / Summoner',
+    detail: 'Step on the Degenerator Trap in Zeklaus Desert (0, 11 from height-1 Sand) or Fovoham Windflats (11, 4 from height-10.5 Grassland) in a slow-growth job (Bard for males, Dancer for females — do NOT use Chemist in The Ivalice Chronicles Enhanced, because built-in Treasure Hunter digs up the tile and disables the trap for that battle!), then level back up in Mime (HP/PA/MA), Ninja (Speed/PA), or Summoner (MP).',
   },
   {
     id: 'rule-ic-enhanced-deltas',
     topic: 'The Ivalice Chronicles Enhanced Rule Changes',
     formula: 'Same-Gender 150% Zodiac · Male Ribbons/Perfumes · Oil = 2× Fire · Teleport = 3,000 JP',
-    detail: 'The Ivalice Chronicles Enhanced updates several rules from PS1 and War of the Lions: (1) Any two opposite-sign humans get 150% Best Zodiac compatibility regardless of gender (monsters stay at 75% Bad); (2) Male units can equip Ribbons and Perfumes; (3) Bags are restricted to Bard, Dancer, and Dragonkin Reis; (4) Oil now doubles Fire damage; (5) Teleport costs 3,000 JP (up from 600/650); (6) Chemists have built-in Treasure Hunter; (7) Poachers\' Dens open automatically in Chapter 3 and trade monster pelts with a ✨ sparkle icon on rare poaches; (8) +30% self-action JP stacks with JP Boost (250 JP).',
+    detail: 'The Ivalice Chronicles Enhanced updates several rules from PS1 and War of the Lions: (1) Any two opposite-sign humans get 150% Best Zodiac compatibility regardless of gender (monsters stay at 75% Bad); (2) Male units can equip Ribbons and Perfumes; (3) Bags are restricted to Bard, Dancer, and Dragonkin Reis; (4) Oil now doubles Fire damage; (5) Teleport costs 3,000 JP (up from 600 PS1 / 650 War of the Lions); (6) Chemists have built-in Treasure Hunter; (7) Poachers\' Dens open automatically in Chapter 3 and trade monster pelts with a ✨ sparkle icon on rare poaches; (8) +30% self-action JP stacks with JP Boost (250 JP; 200 PS1).',
   },
 ];
 

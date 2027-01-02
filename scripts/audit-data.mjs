@@ -31,6 +31,7 @@ try {
         export * from './src/data/bestiaryMeta.ts';
         export * from './src/data/itemsAndPoachingEncyclopedia.ts';
         export * from './src/data/itemsMeta.ts';
+        export * from './src/data/battleMechanicsDeep.ts';
         export * from './src/data/referenceMeta.ts';
         export * from './src/data/progressIds.ts';
       `,
@@ -70,6 +71,18 @@ try {
 
   check(d.BESTIARY_META.totalEntries === d.BESTIARY_ENCYCLOPEDIA.length, 'BESTIARY_META.totalEntries mismatch');
   check(d.ITEMS_META.totalEntries === d.GEAR_AND_POACH_ITEMS.length, 'ITEMS_META.totalEntries mismatch');
+  check(
+    d.BRAVE_FAITH_RULE_COUNT === d.BRAVE_FAITH_RULES.length,
+    'BRAVE_FAITH_RULE_COUNT mismatch',
+  );
+  check(
+    d.DEEP_MECHANICS_DOC_COUNT === d.DEEP_MECHANICS_SEARCH_DOC_COUNT,
+    'DEEP_MECHANICS_DOC_COUNT mismatch with DEEP_MECHANICS_SEARCH_DOC_COUNT',
+  );
+  check(
+    d.DEEP_MECHANICS_SEARCH_DOC_COUNT === d.buildBattleMechanicsDeepSearchDocs().length,
+    'DEEP_MECHANICS_SEARCH_DOC_COUNT mismatch',
+  );
 
   // 100% inline Bestiary linkage check
   const bestiaryIds = new Set(d.BESTIARY_ENCYCLOPEDIA.map((b) => b.id));
@@ -93,18 +106,42 @@ try {
     for (const p of step.pickups) check(allSet.has(p.id), `Step pickup '${p.id}' missing from ALL_PROGRESS_IDS`);
   }
 
-  // Pure-leaf encyclopedia check
+  // Pure-leaf encyclopedia check (handles default+type imports, empty braces, re-exports, dynamic import(), import=)
   function listRuntimeImports(relPath) {
     const src = fs.readFileSync(path.join(root, relPath), 'utf8');
     const sf = ts.createSourceFile(relPath, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
     const out = [];
-    sf.forEachChild((node) => {
-      if (ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly && ts.isStringLiteral(node.moduleSpecifier)) {
-        const named = node.importClause?.namedBindings;
-        if (named && ts.isNamedImports(named) && named.elements.every((el) => el.isTypeOnly)) return;
-        out.push(node.moduleSpecifier.text);
+    function visit(node) {
+      if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+        const clause = node.importClause;
+        if (!clause) {
+          out.push(node.moduleSpecifier.text);
+        } else if (!clause.isTypeOnly) {
+          const named = clause.namedBindings;
+          const allNamedTypeOnly =
+            !clause.name &&
+            Boolean(named && ts.isNamedImports(named) && named.elements.length > 0 && named.elements.every((el) => el.isTypeOnly));
+          if (!allNamedTypeOnly) out.push(node.moduleSpecifier.text);
+        }
+      } else if (
+        ts.isExportDeclaration(node) &&
+        !node.isTypeOnly &&
+        node.moduleSpecifier &&
+        ts.isStringLiteral(node.moduleSpecifier)
+      ) {
+        const clause = node.exportClause;
+        const allNamedTypeOnly = Boolean(
+          clause && ts.isNamedExports(clause) && clause.elements.length > 0 && clause.elements.every((el) => el.isTypeOnly),
+        );
+        if (!allNamedTypeOnly) out.push(node.moduleSpecifier.text);
+      } else if (ts.isImportEqualsDeclaration(node)) {
+        out.push(node.getText(sf));
+      } else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+        out.push(`dynamic-import(${node.arguments[0]?.getText(sf) ?? ''})`);
       }
-    });
+      ts.forEachChild(node, visit);
+    }
+    ts.forEachChild(sf, visit);
     return out;
   }
 
@@ -116,27 +153,43 @@ try {
     'src/data/errandsAndZodiac.ts',
     'src/data/bestiaryEncyclopedia.ts',
     'src/data/itemsAndPoachingEncyclopedia.ts',
+    'src/data/battleMechanicsDeep.ts',
   ]) {
     const imps = listRuntimeImports(leaf);
     check(imps.length === 0, `Leaf violation: ${leaf} has runtime imports [${imps.join(', ')}]`);
   }
 
-  // Zero inline styles / unsafe sinks scan
-  function walk(dir) {
+  // Zero inline styles / unsafe sinks scan across src/, public/, and index.html
+  function walk(dir, extRe) {
+    if (!fs.existsSync(dir)) return [];
     const res = [];
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) res.push(...walk(full));
-      else if (/\.(ts|tsx|css|html)$/.test(ent.name)) res.push(full);
+      if (ent.isDirectory()) res.push(...walk(full, extRe));
+      else if (extRe.test(ent.name)) res.push(full);
     }
     return res;
   }
-  for (const fp of walk(path.join(root, 'src'))) {
+  const cspFiles = [
+    ...walk(path.join(root, 'src'), /\.(ts|tsx|js|jsx|css|html)$/),
+    ...walk(path.join(root, 'public'), /\.(js|html|svg)$/),
+  ];
+  const rootIndexHtml = path.join(root, 'index.html');
+  if (fs.existsSync(rootIndexHtml)) cspFiles.push(rootIndexHtml);
+
+  for (const fp of cspFiles) {
     const rel = path.relative(root, fp);
     const txt = fs.readFileSync(fp, 'utf8');
-    check(!/dangerouslySetInnerHTML/.test(txt), `Unsafe sink dangerouslySetInnerHTML in ${rel}`);
-    check(!/\bstyle\s*=\s*\{/.test(txt), `Inline style={} in ${rel}`);
-    check(!/\.style(?:\?\.|\.)/.test(txt), `DOM .style mutation in ${rel}`);
+    check(!/dangerouslySetInnerHTML/i.test(txt), `Unsafe sink dangerouslySetInnerHTML in ${rel}`);
+    check(!/\b(?:innerHTML|outerHTML)\s*=/i.test(txt), `Unsafe HTML sink in ${rel}`);
+    check(!/\binsertAdjacentHTML\s*\(/i.test(txt), `Unsafe sink insertAdjacentHTML in ${rel}`);
+    check(!/\bdocument\.write\s*\(/i.test(txt), `Unsafe sink document.write in ${rel}`);
+    check(!/\beval\s*\(|\bnew\s+Function\s*\(/i.test(txt), `Unsafe dynamic code execution in ${rel}`);
+    check(!/\bsrcdoc\s*=/i.test(txt), `Unsafe srcdoc attribute in ${rel}`);
+    check(!/javascript\s*:/i.test(txt), `Unsafe javascript: URL in ${rel}`);
+    check(!/\bstyle\s*=\s*(?:\{|["'])/i.test(txt), `Inline style attribute in ${rel}`);
+    check(!/setAttribute(?:NS)?\s*\(\s*(?:[^,]+,\s*)?['"`]style['"`]/i.test(txt), `setAttribute('style') in ${rel}`);
+    check(!/\.style(?:\?\.|\.|\[|\s*=)/i.test(txt), `DOM .style mutation in ${rel}`);
   }
 
   // Post-build dist check (strict CSP + AST 0 B cold-load)
@@ -148,12 +201,29 @@ try {
     const idxBuf = fs.readFileSync(distIndex);
     const idxHtml = idxBuf.toString('utf8');
     check(fs.existsSync(dist404) && idxBuf.equals(fs.readFileSync(dist404)), 'dist/404.html missing/mismatched');
+    check(!/<style\b/i.test(idxHtml), 'Inline <style> tag in dist/index.html');
+    check(!/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(idxHtml), 'Inline <script> tag without src in dist/index.html');
+    check(!/\bstyle\s*=/i.test(idxHtml), 'Inline style= attribute in dist/index.html');
+    check(!/\bon[a-z]+\s*=/i.test(idxHtml), 'Inline on*= event handler in dist/index.html');
+
     const cspMatch = idxHtml.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content="([^"]+)"[^>]*>/i);
     check(Boolean(cspMatch), 'Post-build CSP missing');
     if (cspMatch) {
       const csp = cspMatch[1];
       check(!csp.includes('__CSP__') && !/unsafe-inline|unsafe-eval/i.test(csp), `Unsafe CSP: ${csp}`);
-      check(/style-src\s+'self'/.test(csp) && /font-src\s+'self'/.test(csp), 'CSP missing self directives');
+      const directives = new Map();
+      for (const part of csp.split(';')) {
+        const trimmed = part.trim();
+        if (!trimmed) continue;
+        const [name, ...vals] = trimmed.split(/\s+/);
+        directives.set(name.toLowerCase(), vals.join(' '));
+      }
+      check(directives.get('style-src') === "'self'", `Expected exact style-src 'self', got '${directives.get('style-src')}'`);
+      check(directives.get('font-src') === "'self'", `Expected exact font-src 'self', got '${directives.get('font-src')}'`);
+      check(directives.get('object-src') === "'none'", `Expected exact object-src 'none', got '${directives.get('object-src')}'`);
+      check(directives.get('base-uri') === "'self'", `Expected exact base-uri 'self', got '${directives.get('base-uri')}'`);
+      check(directives.get('form-action') === "'self'", `Expected exact form-action 'self', got '${directives.get('form-action')}'`);
+      check(Boolean(directives.get('script-src')), 'CSP missing script-src directive');
     }
     const forbidden = [
       'firebase',
@@ -162,28 +232,44 @@ try {
       'encyclopedia-reference',
       'walkthrough-details',
       'treasure-routes',
+      'battle-mechanics-deep',
     ];
-    for (const ch of forbidden) {
-      for (const m of idxHtml.matchAll(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi)) {
-        check(!new RegExp(ch, 'i').test(m[0]), `Cold-load modulepreload references '${ch}'`);
+    const htmlRefs = [
+      ...Array.from(idxHtml.matchAll(/<script\b[^>]*type=["']module["'][^>]*src=["']([^"']+)["'][^>]*>/gi)).map((m) => m[1]),
+      ...Array.from(idxHtml.matchAll(/<link\b[^>]*rel=["']modulepreload["'][^>]*href=["']([^"']+)["'][^>]*>/gi)).map((m) => m[1]),
+    ];
+    for (const ref of htmlRefs) {
+      for (const ch of forbidden) {
+        check(!new RegExp(ch, 'i').test(ref), `Cold-load HTML entry/modulepreload references '${ch}' (${ref})`);
       }
     }
     if (requireDist) {
-      const assets = fs.readdirSync(path.join(distDir, 'assets'));
+      const assetsDir = path.join(distDir, 'assets');
+      const assets = fs.readdirSync(assetsDir);
       for (const reqLazy of [
+        'firebase',
         'encyclopedia-bestiary',
         'encyclopedia-items',
         'encyclopedia-reference',
         'walkthrough-details',
         'treasure-routes',
+        'battle-mechanics-deep',
       ]) {
         check(assets.some((f) => f.startsWith(`${reqLazy}-`) && f.endsWith('.js')), `Missing lazy chunk '${reqLazy}'`);
       }
-      const entryFiles = assets.filter((f) => f.startsWith('index-') && f.endsWith('.js'));
-      check(entryFiles.length > 0, 'Missing built entry chunk');
-      const coldChunks = new Set(entryFiles);
+      const seededChunks = htmlRefs
+        .map((r) => path.basename(r.split('?')[0]))
+        .filter((f) => f.endsWith('.js'));
+      const coldChunks = new Set(
+        seededChunks.length > 0 ? seededChunks : assets.filter((f) => f.startsWith('index-') && f.endsWith('.js')),
+      );
+      check(coldChunks.size > 0, 'Missing built entry chunk in dist/index.html');
       for (const chunk of coldChunks) {
-        const code = fs.readFileSync(path.join(distDir, 'assets', chunk), 'utf8');
+        const chunkPath = path.resolve(assetsDir, chunk);
+        const insideAssets = chunkPath.startsWith(assetsDir + path.sep) && fs.existsSync(chunkPath);
+        check(insideAssets, `Cold-load chunk '${chunk}' missing from dist/assets/`);
+        if (!insideAssets) continue;
+        const code = fs.readFileSync(chunkPath, 'utf8');
         const sf = ts.createSourceFile(chunk, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
         sf.forEachChild((node) => {
           if (!ts.isImportDeclaration(node) && !ts.isExportDeclaration(node)) return;

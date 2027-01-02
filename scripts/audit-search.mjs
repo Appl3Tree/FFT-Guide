@@ -12,7 +12,12 @@ function check(cond, msg) {
   if (!cond) errors.push(msg);
 }
 function norm(t) {
-  return t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return t
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 }
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fft-audit-search-'));
@@ -64,6 +69,12 @@ try {
     'Knight Errand',
     'Lost Halidom',
     'Lost Sacred Precincts',
+    'Move-Find',
+    'Knight Sword formula',
+    'Jump landing',
+    'Steal formula',
+    'Deleveling',
+    'v1.5.1',
   ];
 
   for (const q of QUERIES) {
@@ -81,9 +92,29 @@ try {
     check(revealed.length > 0, `Expected spoilerSafe=false query '${secret}' to return revealed hits`);
   }
 
+  const forbiddenCatalogTokens = [
+    'belias',
+    'velius',
+    'cuchulainn',
+    'queklain',
+    'zalera',
+    'adrammelech',
+    'adramelk',
+    'hashmal',
+    'hashmalum',
+    'altima',
+    'elidibus',
+    'elidibs',
+    'saint ajora',
+    'ajora',
+    'dycedarg',
+    'folmarv',
+    'vormav',
+    'delacroix',
+  ];
   for (const doc of allDocs) {
     const hay = ` ${norm(`${doc.title} ${doc.subtitle} ${doc.keywords}`)} `;
-    for (const tok of ['belias', 'cuchulainn', 'zalera', 'adrammelech', 'hashmal', 'altima', 'elidibus', 'saint ajora', 'dycedarg', 'folmarv']) {
+    for (const tok of forbiddenCatalogTokens) {
       check(!hay.includes(` ${tok} `), `Catalog spoiler leak: ${doc.kind}:${doc.id} exposes '${tok}'`);
     }
   }

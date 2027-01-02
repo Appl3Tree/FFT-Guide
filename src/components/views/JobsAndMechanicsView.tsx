@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useId,
   useMemo,
@@ -38,6 +40,21 @@ export interface JobsAndMechanicsViewProps {
 }
 
 type JobsTab = 'jobs' | 'combos' | 'mechanics';
+
+const DEEP_MECHANICS_TARGETS = new Set([
+  'mech-brave-faith',
+  'mech-zodiac-sim',
+  'mech-speed-ct',
+  'mech-weapon-formulas',
+  'mech-evasion-steal',
+  'mech-ic-patches',
+]);
+
+const LazyBattleMechanicsDeepPanel = lazy(() =>
+  import('./BattleMechanicsDeepPanel').then((m) => ({
+    default: m.BattleMechanicsDeepPanel,
+  })),
+);
 
 function normalizeSubTab(raw?: string): JobsTab {
   if (raw === 'combos') return 'combos';
@@ -95,12 +112,14 @@ export function JobsAndMechanicsView({
     if (targetId) {
       setQuery('');
       if (targetId.startsWith('combo-')) setActiveTab('combos');
-      else if (targetId.startsWith('rule-')) setActiveTab('mechanics');
-      else if (targetId.startsWith('job-')) setActiveTab('jobs');
+      else if (targetId.startsWith('rule-') || DEEP_MECHANICS_TARGETS.has(targetId)) {
+        setActiveTab('mechanics');
+      } else if (targetId.startsWith('job-')) setActiveTab('jobs');
     }
   }, [subTab, targetId, navNonce]);
 
-  useTargetHighlight(targetId, navNonce, !loading && !error);
+  const isDeepTarget = Boolean(targetId && DEEP_MECHANICS_TARGETS.has(targetId));
+  useTargetHighlight(targetId, navNonce, !loading && !error && !isDeepTarget);
 
   const filteredJobs = useMemo(() => {
     if (!jobs) return [];
@@ -126,7 +145,7 @@ export function JobsAndMechanicsView({
   const tabs: readonly { id: JobsTab; label: string }[] = [
     { id: 'jobs', label: `20+2 Job Tree (${stdDone}/20 Standard)` },
     { id: 'combos', label: '6 Top Builds' },
-    { id: 'mechanics', label: 'Brave, Faith & Stat Growth' },
+    { id: 'mechanics', label: 'Brave, Faith & Battle Mechanics' },
   ];
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
@@ -322,7 +341,7 @@ export function JobsAndMechanicsView({
                   Permanent Desertion Warning:
                 </strong>{' '}
                 Recruits can leave for good if their permanent Bravery drops to <strong>5 or lower</strong>{' '}
-                or their permanent Faith reaches <strong>95 or higher</strong> (<strong>94</strong> is the highest safe permanent Faith; 85–94 gives warnings). Keep permanent Faith at{' '}
+                or their permanent Faith reaches <strong>95 or higher</strong> (<strong>94</strong> is the highest safe permanent Faith; 85–94 gives warnings). Keeping permanent Faith at{' '}
                 <strong>93 or lower</strong>{' '}
                 leaves room for one +4 boost during battle (+1 permanent). Keep your Treasure Hunter
                 around <strong>10–16 Bravery</strong>. Ramza never leaves, even at 97 Bravery and Faith.
@@ -343,6 +362,20 @@ export function JobsAndMechanicsView({
                   </article>
                 ))}
               </div>
+              <Suspense
+                fallback={
+                  <div className="fft-window flex items-center justify-center gap-2 p-8 text-xs text-ink-muted">
+                    <Loader2 className="h-4 w-4 animate-spin text-zodiac" aria-hidden="true" />
+                    <span>Loading interactive Battle Mechanics &amp; Formula Reference...</span>
+                  </div>
+                }
+              >
+                <LazyBattleMechanicsDeepPanel
+                  editionMode={editionMode}
+                  targetId={isDeepTarget ? targetId : undefined}
+                  navNonce={navNonce}
+                />
+              </Suspense>
             </div>
           )}
         </>

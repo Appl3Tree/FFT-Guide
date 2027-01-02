@@ -124,7 +124,7 @@ export function TrophiesAndEditionsView({
               </h1>
             </div>
             <span className="fft-pill fft-pill-zodiac">
-              Enhanced Mode: 50 PlayStation/Steam · 1,000G Xbox. War of the Lions: 171 RetroAchievements on PSP.
+              Enhanced Mode: 50 Trophies / 1,000G Xbox (Classic, War of the Lions &amp; PS1 have no built-in trophy list)
             </span>
           </div>
         </div>
@@ -280,7 +280,7 @@ export function TrophiesAndEditionsView({
               <div className="grid gap-2 md:grid-cols-3">
                 <div className="fft-panel p-2.5">
                   <span className="block font-mono text-[10px] font-bold uppercase text-zodiac">
-                    The Ivalice Chronicles (2025 / v1.5)
+                    The Ivalice Chronicles (2025–2026 / v1.5.2)
                   </span>
                   <p className="mt-1 text-ink-secondary">{ed.ivaliceChronicles}</p>
                 </div>

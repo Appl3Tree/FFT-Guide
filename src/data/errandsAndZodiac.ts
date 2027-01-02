@@ -52,7 +52,7 @@ export const ZODIAC_SIGNS: readonly ZodiacSignEntry[] = [
     goodSigns: 'Virgo, Capricorn',
     badSigns: 'Leo, Aquarius',
     bossRelevance:
-      'Co-BEST Ramza Birthday alongside Capricorn: +25% Good compatibility vs Virgo story bosses and Capricorn foes (Meliadoul, Loffrey). Note: Bad (75%) vs monster Scorpio bosses (Lionel Oratory & Eagrose Keep Bosses).',
+      'Co-BEST Ramza Birthday alongside Capricorn: +25% Good compatibility vs Virgo story bosses and Capricorn foes (Meliadoul, Loffrey). Opposite-sign Scorpio Lionel Oratory Boss uses human-male rules (150% Best in The Ivalice Chronicles Enhanced; 50% Worst on PS1/War of the Lions), while monster Scorpio Eagrose Keep Boss and Leo Airship Graveyard Boss are 75% Bad.',
   },
   {
     id: 'zodiac-gemini',
@@ -283,7 +283,7 @@ export const MONSTER_FAMILIES: readonly MonsterFamilyEntry[] = [
     tier1: { name: 'Malboro', commonPoach: 'Platinum Dagger', rarePoach: 'Ice Shield' },
     tier2: { name: 'Ochu', commonPoach: 'Nu Khai Armband', rarePoach: 'Chameleon Robe' },
     tier3: { name: 'Greater Malboro', commonPoach: 'Elixir (Rare Ware)', rarePoach: 'Omnilex (Rare Ware)' },
-    beastmasterSkill: 'Bad Breath (multi-status AoE) / Malboro Virus',
+    beastmasterSkill: 'Bad Breath (multi-status area attack) / Malboro Virus',
   },
   {
     id: 'fam-behemoth',

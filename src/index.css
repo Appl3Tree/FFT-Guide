@@ -474,6 +474,28 @@
     border-color: #a78bfa;
   }
 
+  .fft-pill-emerald {
+    color: #065f46;
+    background-color: #d1fae5;
+    border-color: #059669;
+  }
+  .dark .fft-pill-emerald {
+    color: #a7f3d0;
+    background-color: rgba(4, 120, 87, 0.55);
+    border-color: #34d399;
+  }
+
+  .fft-pill-danger {
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-color: #dc2626;
+  }
+  .dark .fft-pill-danger {
+    color: #fecaca;
+    background-color: rgba(153, 27, 27, 0.65);
+    border-color: #f87171;
+  }
+
   .ch-1 { color: var(--ch-1); background-color: var(--ch-1-bg); border-color: var(--ch-1-border); }
   .ch-2 { color: var(--ch-2); background-color: var(--ch-2-bg); border-color: var(--ch-2-border); }
   .ch-3 { color: var(--ch-3); background-color: var(--ch-3-bg); border-color: var(--ch-3-border); }
@@ -490,6 +512,10 @@
   .fft-window-header-hero .fft-pill-zodiac { color: #fde68a; border-color: #e8c36e; }
   .dark .fft-window-header .fft-pill-violet,
   .fft-window-header-hero .fft-pill-violet { color: #ddd6fe; border-color: #a78bfa; }
+  .dark .fft-window-header .fft-pill-emerald,
+  .fft-window-header-hero .fft-pill-emerald { color: #a7f3d0; border-color: #34d399; }
+  .dark .fft-window-header .fft-pill-danger,
+  .fft-window-header-hero .fft-pill-danger { color: #fecaca; border-color: #f87171; }
 
   /* Recovery Badges */
   .recovery-permanent-missable {

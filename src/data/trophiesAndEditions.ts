@@ -124,7 +124,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     hidden: true,
     scope: 'jobs-combat',
     recovery: 'revisitable',
-    roadmapTip: 'Spam Focus/Tailwind/Shout during Midlight\'s Deep or random battles to hit Lv. 50 fast.',
+    roadmapTip: 'Repeat Focus, Tailwind, or Shout during Midlight\'s Deep or random battles to hit Lv. 50 fast.',
     linkedView: 'jobs',
     checkId: 'ach-09',
   },
@@ -760,7 +760,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-cloud-materia-blade',
     topic: 'Cloud Strife Join Level & Materia Blade+',
     ivaliceChronicles:
-      'Recruited post-Fort Besselat near your party\'s level with Materia Blade ALREADY EQUIPPED; Mt. Bervenia peak holds the upgraded Materia Blade+ (Magick Atk +4).',
+      'Recruited post-Fort Besselat near your party\'s level with Samurai Lv. 8 and Materia Blade ALREADY EQUIPPED; Mt. Bervenia peak holds the upgraded Materia Blade+ (WP 16, Magick Atk +4, cannot be thrown) and faster Limit charge times.',
     warOfTheLions:
       'Recruited post-Fort Besselat at Lv. 1 without Materia Blade; must loot Materia Blade at Mt. Bervenia peak.',
     ps1Classic:
@@ -791,9 +791,9 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
   },
   {
     id: 'delta-update-150-ngplus',
-    topic: 'Ivalice Chronicles Enhanced Rules, Balance & Update 1.5.0 Features',
+    topic: 'Ivalice Chronicles Enhanced Rules, Balance & Updates v1.3.0–v1.5.2',
     ivaliceChronicles:
-      'Enhanced updates mechanics & balance: same-gender opposite-sign humans get 150% Best Zodiac; males can wear Ribbons & Perfumes; Bags are Bard/Dancer/Reis-only; Oil doubles Fire; Teleport costs 3,000 JP; Chemists get built-in Treasure Hunter (unlocking the Mt. Bervenia lava tile); Poachers\' Dens open automatically in Chapter 3 with ✨ rare pelts; +30% self-action JP; Fort Besselat Sluice ends on switches OR defeating all foes; mandatory boss dialogue (Mandalia/Ziekden); no walking past Lionel; endgame boss HP/Speed buffs & no save between Airship 1 and 2. Update 1.5.0 (Jun 16, 2026) added New Game+ (NG+), an in-game Zodiac chart, Remove All Equipment, and camera persistence.',
+      'Enhanced updates mechanics & balance: same-gender opposite-sign humans get 150% Best Zodiac; males can wear Ribbons & Perfumes; Bags are Bard/Dancer/Reis-only; Oil doubles Fire; Teleport costs 3,000 JP; Chemists get built-in Treasure Hunter (unlocking the Mt. Bervenia lava tile); Poachers\' Dens open automatically in Chapter 3 with ✨ rare pelts; +30% self-action JP; Fort Besselat Sluice ends on switches OR defeating all foes; mandatory boss dialogue (Mandalia/Ziekden); no walking past Lionel; endgame boss HP/Speed buffs & no save between Airship 1 and 2. Post-launch updates added v1.3.0 Squire Ch. 3 tuning (Oct 2025), v1.4.0 Master of All Trades retroactive fix (Nov 2025), v1.5.0 New Game+, in-game Zodiac chart, Remove All Equipment, cursor unit check, and camera/cursor memory (Jun 2026), v1.5.1 buried Treasure Hunter item refresh on newly started New Game+ saves (Jul 13, 2026), and v1.5.2 PC mouse fixes (Jul 23, 2026).',
     warOfTheLions:
       'Opposite-sex-only 150% Best Zodiac; female-only Ribbons/Perfumes; Teleport 650 JP; Fort Besselat Sluice = defeat all enemies; includes War of the Lions jobs, guests, and sidequests (Agrias Birthday, Dorter Cletienne, Limberry Inner Court, Disorder in the Order, Lionel\'s New Liege Lord).',
     ps1Classic:

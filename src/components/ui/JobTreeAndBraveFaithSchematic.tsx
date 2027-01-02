@@ -170,7 +170,7 @@ export function JobTreeAndBraveFaithSchematic({
             Opposite sign: 150% Best (opp. sex PS1 / War of the Lions; any 2 humans in Enhanced)
           </text>
           <text x="512" y="348" fontSize="10.2" className="svg-sublabel">
-            Stat Maxing: Level DOWN on Zeklaus Trap as Bard (M) / Chemist (F)
+            Stat Maxing: Level DOWN on Zeklaus Trap as Bard (M) / Dancer (F)
           </text>
           <text x="512" y="374" fontSize="10.2" className="svg-mono">
             Level UP as Mime (HP/PA/MA) · Ninja (SPD/PA) · Summoner (MP)

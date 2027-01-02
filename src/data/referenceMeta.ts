@@ -196,5 +196,7 @@ export const ERRAND_META: readonly CheckIdLabelMeta[] = [
 ];
 
 export const COMBO_COUNT = 6 as const;
+export const BRAVE_FAITH_RULE_COUNT = 7 as const;
+export const DEEP_MECHANICS_DOC_COUNT = 18 as const;
 export const ZODIAC_SIGN_COUNT = 13 as const;
 export const MONSTER_FAMILY_COUNT = 16 as const;

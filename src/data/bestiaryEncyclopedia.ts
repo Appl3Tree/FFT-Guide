@@ -32,7 +32,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Lenalian Plateau -> Fovoham Windflats -> Ziekden Fortress",
     "zodiac": "Virgo",
     "keySkills": "High-ground Black Mages and Crossbow focus fire.",
-    "tactics": "Defeating Argath ends the battle immediately; rush up the central ramp with Haste or ranged spells.",
+    "tactics": "Defeating Argath ends the battle immediately; push up the central ramp with Haste or ranged spells.",
     "recovery": "episode-gated"
   },
   {
@@ -64,8 +64,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Lionel Castle, Castle Gates -> Lionel Castle, Oratory",
     "zodiac": "Scorpio",
-    "keySkills": "Bio spells (Toad/Petrify/Poison) and Nightmare (Sleep/Doom) in AoE.",
-    "tactics": "Spread your formation so AoE Bio/Nightmare only hits one target; burst with Holy, high-PA Monks, or Agrias Holy Sword.",
+    "keySkills": "Area Bio spells (Toad/Petrify/Poison) and Nightmare (Sleep/Doom).",
+    "tactics": "Spread your formation so area Bio/Nightmare only hits one target; hit hard with Holy, high-PA Monks, or Agrias Holy Sword.",
     "recovery": "episode-gated"
   },
   {
@@ -86,7 +86,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Monastery Vaults 3F (2F -> 3F -> 1F sequence)",
     "zodiac": "Gemini",
     "keySkills": "Vaults 3F: long-range Jump, Counter, and innate Safeguard/Concentration.",
-    "tactics": "Climb the shelves (Jump 5), optionally grab Croakadile Bag (10, 0 from height-9 Book), and reduce Isilud to critical HP (<20%) to end 3F.",
+    "tactics": "Climb the shelves (Jump 5), optionally grab Catskin Bag (War of the Lions: Croakadile Bag, 10, 0 from height-9 Book), and reduce Isilud to critical HP (<20%) to end 3F.",
     "recovery": "episode-gated"
   },
   {
@@ -96,7 +96,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
     "zodiac": "Virgo",
     "keySkills": "High-damage Swordskills in an isolated 1v1 duel with no allies.",
-    "tactics": "Kite Wiegraf while stacking Tailwind to 50 Speed, then stack Focus to 1-shot him so your stats carry into Phase 2.",
+    "tactics": "Keep distance from Wiegraf while stacking Tailwind to 50 Speed, then stack Focus to finish him in one hit so your stats carry into Phase 2.",
     "recovery": "episode-gated"
   },
   {
@@ -106,8 +106,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
     "zodiac": "Virgo",
-    "keySkills": "Cyclops AoE summon (3 clockticks with Swiftspell and ~1,085 HP in The Ivalice Chronicles Enhanced) + three Archaeodaemon escorts.",
-    "tactics": "Carry Ramza's stacked Speed/PA from Phase 1 and burst the boss down before Cyclops lands—defeating it ends the fight.",
+    "keySkills": "Wide-area Cyclops summon (3 clock ticks with Swiftspell and ~1,085 HP in The Ivalice Chronicles Enhanced) + three Archaeodaemon escorts.",
+    "tactics": "Carry Ramza's stacked Speed/PA from Phase 1 and finish the boss before Cyclops lands—defeating it ends the fight.",
     "recovery": "episode-gated"
   },
   {
@@ -117,7 +117,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "location": "Riovanes Castle, Castle Gates -> Keep -> Roof",
     "zodiac": "Gemini / Virgo / Sagittarius",
     "keySkills": "Assassins inflict Stop or instant-KO (The Ivalice Chronicles Enhanced gives Virgo Celia 150% Best compatibility against Pisces Rapha!).",
-    "stealOrPoach": "Optional steals: Cachusha (Celia) & Barette (Lettie); War of the Lions Game Hunter Luso can learn Ultima here.",
+    "stealOrPoach": "Optional steals: Hairband (PS1: Cachusha, Celia) & Barrette (PS1/War of the Lions: Barette, Lettie); War of the Lions Game Hunter Luso can learn Ultima here.",
     "tactics": "Bring high-Speed units to protect Rapha and reduce any ONE boss to critical HP (<20%) immediately.",
     "recovery": "episode-gated"
   },
@@ -161,7 +161,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "zodiac": "Gemini",
     "keySkills": "Shirahadori (Blade Grasp) blocks steals; Muramasa/Vampire inflicts Blood Suck & Confuse.",
     "stealOrPoach": "Steal Genji Gloves, Genji Armor, Genji Helm, Genji Shield, and Masamune (NA PS1 & The Ivalice Chronicles Enhanced ONLY; War of the Lions Elmdore has Safeguard). Learn Ultima on Ramza from Celia or Lettie.",
-    "tactics": "Drop Elmdore's Bravery with Chicken/Intimidate so Shirahadori stops blocking steals, strip all 5 Genji/Masamune pieces, and let Ramza tank one Ultima cast.",
+    "tactics": "Drop Elmdore's Bravery with Chicken/Intimidate so Shirahadori stops blocking steals, strip all 5 Genji/Masamune pieces, and let Ramza survive one Ultima cast.",
     "recovery": "permanent-missable"
   },
   {
@@ -182,9 +182,9 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Eagrose Castle Keep -> Mullonde Cathedral",
     "zodiac": "Scorpio",
-    "keySkills": "Confuse/Petrify statuses + Odin (3 clockticks) / Bahamut (4 clockticks) and ~3,000 HP in The Ivalice Chronicles Enhanced.",
+    "keySkills": "Confuse/Petrify statuses + Odin (3 clock ticks) / Bahamut (4 clock ticks) and ~3,000 HP in The Ivalice Chronicles Enhanced.",
     "stealOrPoach": "Steal Defender from the Phase 1 boss; Move-Find Blood Sword (3, 4) & Healing Staff (6, 3) from height-8 Flagstone.",
-    "tactics": "Retains Phase 1's Scorpio sign despite the Capricorn stone! Wear Nu Khai Armbands/Ribbons, spread out, and Silence or burst down fast.",
+    "tactics": "Retains Phase 1's Scorpio sign despite the Capricorn stone! Wear Nu Khai Armbands/Ribbons, spread out, and Silence or finish quickly.",
     "recovery": "episode-gated"
   },
   {
@@ -194,9 +194,9 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Midlight's Deep (NOISSIM / The Crevasse -> END / Terminus)",
     "zodiac": "Serpentarius",
-    "keySkills": "Massive-AoE Zodiark summon, Midgar Swarm, Poisonous Frog, and 6 Reaver (Apanda) escorts.",
+    "keySkills": "Huge-area Zodiark summon, Midgar Swarm, Poisonous Frog, and 6 Reaver (Apanda) escorts.",
     "stealOrPoach": "90% chance to learn Zodiark per qualifying hit when a Summoner survives it (1 learner per cast; Reraise KO does not count).",
-    "tactics": "Keep Byblos alive, bait Zodiark onto a high-Brave Mana Shield + Manafont Summoner (>=1 MP), verify Zodiark learned before KO, then collect Chaos Blade (7, 10) & Chirijiraden (5, 12).",
+    "tactics": "Keep Byblos alive, draw Zodiark onto a high-Brave Mana Shield + Manafont Summoner (>=1 MP), verify Zodiark learned before KO, then collect Chaos Blade (7, 10) & Chirijiraden (5, 12).",
     "recovery": "version-specific"
   },
   {
@@ -208,7 +208,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "zodiac": "Leo",
     "keySkills": "Bind (Stop), Quake, Melt, Tornado, and Meteor (~3,840 HP in The Ivalice Chronicles Enhanced, with no manual save before the Final Boss).",
     "stealOrPoach": "Guaranteed Ragnarok Knight's Sword Battle Trophy upon victory (Airship Graveyard Fight 1; past the Point of No Return, so not kept in inventory afterward).",
-    "tactics": "Spread units, ward Stop (or leave 1 decoy), and burst with percentage damage or Swordskills.",
+    "tactics": "Spread units, ward Stop (or leave 1 decoy), and finish with percentage damage or Swordskills.",
     "recovery": "episode-gated"
   },
   {
@@ -218,8 +218,8 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "lucavi",
     "location": "Orbonne Vaults 4F–5F -> Necrohol of Mullonde -> Airship Graveyard",
     "zodiac": "Virgo",
-    "keySkills": "Grand Cross (multi-status AoE), Ultima, and Divine/All-Ultima across two phases (The Ivalice Chronicles Enhanced: ~4,650 HP / ~5,500 HP; Tactician Speed 13 / 20).",
-    "tactics": "Heal 1-HP Guest immediately, clear the 4 demons before the boss eats their crystals, equip Ribbons/Japa Mala, and use Disable (Phase 1) or Immobilize (Phase 2) + high-speed burst.",
+    "keySkills": "Grand Cross (multi-status area attack), Ultima, and Divine/All-Ultima across two phases (The Ivalice Chronicles Enhanced: ~4,650 HP / ~5,500 HP; Tactician Speed 13 / 20).",
+    "tactics": "Heal 1-HP Guest immediately, clear the 4 demons before the boss eats their crystals, equip Ribbons/Japa Mala, and use Disable (Phase 1) or Immobilize (Phase 2) + high-speed attacks.",
     "recovery": "episode-gated"
   },
   {
@@ -524,7 +524,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Malboro (Malboro T1)",
     "category": "monster",
     "location": "Chapter 1–4 Random Maps & Story Skirmishes",
-    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
+    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status area attack) / Malboro Virus",
     "stealOrPoach": "Common Poach: Platinum Dagger · Rare Poach: Ice Shield",
     "recovery": "revisitable"
   },
@@ -533,7 +533,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Ochu (Malboro T2)",
     "category": "monster",
     "location": "Chapter 2–4 Random Maps & Story Skirmishes",
-    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
+    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status area attack) / Malboro Virus",
     "stealOrPoach": "Common Poach: Nu Khai Armband · Rare Poach: Chameleon Robe",
     "recovery": "revisitable"
   },
@@ -542,7 +542,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Greater Malboro (Malboro T3)",
     "category": "monster",
     "location": "Chapter 3–4 Random Maps / Midlight’s Deep / Breeding",
-    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status AoE) / Malboro Virus",
+    "keySkills": "Beastmaster adjacent skill: Bad Breath (multi-status area attack) / Malboro Virus",
     "stealOrPoach": "Common Poach: Elixir (Rare Ware) · Rare Poach: Omnilex (Rare Ware)",
     "recovery": "revisitable"
   },
@@ -696,7 +696,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "human-unit",
     "location": "Ch. 1–4 (Ziekden / Golgollada)",
     "keySkills": "Arts of War (Rend Armor/Weapon/Shield)",
-    "tactics": "Equip Safeguard or burst before gear breaks!",
+    "tactics": "Equip Safeguard or defeat them before gear breaks.",
     "recovery": "revisitable"
   },
   {
@@ -732,7 +732,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "human-unit",
     "location": "Ch. 2–4 (Lionel / Orbonne)",
     "keySkills": "Haste, Slow, Stop, Immobilize, Meteor",
-    "tactics": "Dispel Haste or kill before Stop lands.",
+    "tactics": "Dispel Haste or defeat them before Stop lands.",
     "recovery": "revisitable"
   },
   {
@@ -785,7 +785,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "name": "Enemy Samurai",
     "category": "human-unit",
     "location": "Ch. 3–4 & Midlight’s Deep",
-    "keySkills": "Iaido (instant AoE), Shirahadori",
+    "keySkills": "Iaido (instant area skills), Shirahadori",
     "tactics": "Use Magick/Guns to bypass Shirahadori!",
     "recovery": "revisitable"
   },
@@ -813,7 +813,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "human-unit",
     "location": "Ch. 4 & Midlight’s Deep",
     "keySkills": "Forbidden Dance (map-wide status!), Nameless Dance",
-    "tactics": "Ribbon/Barrette counters status spam.",
+    "tactics": "Ribbon or Barrette blocks repeated status ailments.",
     "recovery": "revisitable"
   },
   {
@@ -822,7 +822,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     "category": "human-unit",
     "location": "Ch. 4 & Midlight’s Deep",
     "keySkills": "Seraph Song, Nameless Song (party buffs)",
-    "tactics": "Snipe early so buffs don’t snowball.",
+    "tactics": "Defeat early before party buffs stack up.",
     "recovery": "revisitable"
   },
   {

@@ -54,7 +54,8 @@ export default defineConfig({
             !dep.includes('encyclopedia-items') &&
             !dep.includes('encyclopedia-reference') &&
             !dep.includes('walkthrough-details') &&
-            !dep.includes('treasure-routes'),
+            !dep.includes('treasure-routes') &&
+            !dep.includes('battle-mechanics-deep'),
         ),
     },
     rollupOptions: {
@@ -65,23 +66,26 @@ export default defineConfig({
           if (norm.includes('node_modules/firebase') || norm.includes('node_modules/@firebase')) {
             return 'firebase';
           }
-          if (norm.includes('src/data/bestiaryEncyclopedia')) {
+          if (norm.endsWith('/src/data/bestiaryEncyclopedia.ts')) {
             return 'encyclopedia-bestiary';
           }
-          if (norm.includes('src/data/itemsAndPoachingEncyclopedia')) {
+          if (norm.endsWith('/src/data/itemsAndPoachingEncyclopedia.ts')) {
             return 'encyclopedia-items';
           }
+          if (norm.endsWith('/src/data/battleMechanicsDeep.ts')) {
+            return 'battle-mechanics-deep';
+          }
           if (
-            norm.includes('src/data/jobsAndMechanics') ||
-            norm.includes('src/data/midlightAndSecrets') ||
-            norm.includes('src/data/errandsAndZodiac')
+            norm.endsWith('/src/data/jobsAndMechanics.ts') ||
+            norm.endsWith('/src/data/midlightAndSecrets.ts') ||
+            norm.endsWith('/src/data/errandsAndZodiac.ts')
           ) {
             return 'encyclopedia-reference';
           }
-          if (norm.includes('src/data/walkthrough.ts')) {
+          if (norm.endsWith('/src/data/walkthrough.ts')) {
             return 'walkthrough-details';
           }
-          if (norm.includes('src/data/treasureRoutes.ts')) {
+          if (norm.endsWith('/src/data/treasureRoutes.ts')) {
             return 'treasure-routes';
           }
           if (norm.includes('node_modules/react') || norm.includes('node_modules/react-dom')) {

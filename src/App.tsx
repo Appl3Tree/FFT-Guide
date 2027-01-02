@@ -46,7 +46,9 @@ import {
   PLAYSTYLE_META,
 } from './data/progressIds';
 import {
+  BRAVE_FAITH_RULE_COUNT,
   COMBO_COUNT,
+  DEEP_MECHANICS_DOC_COUNT,
   ERRAND_META,
   JOB_META,
   MIDLIGHT_META,
@@ -362,6 +364,8 @@ export function App() {
     SEARCH_DOCUMENTS.length +
     JOB_META.length +
     COMBO_COUNT +
+    BRAVE_FAITH_RULE_COUNT +
+    DEEP_MECHANICS_DOC_COUNT +
     MIDLIGHT_META.length +
     RECRUIT_META.length +
     ZODIAC_SIGN_COUNT +

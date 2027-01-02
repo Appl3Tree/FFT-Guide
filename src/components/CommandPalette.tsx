@@ -47,6 +47,8 @@ export function CommandPalette({
   const [activeIdx, setActiveIdx] = useState(0);
   const [catalogVersion, setCatalogVersion] = useState(0);
   const [loadingCatalogs, setLoadingCatalogs] = useState(false);
+  const [catalogLoadError, setCatalogLoadError] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -63,6 +65,7 @@ export function CommandPalette({
     if (!open) return;
     let alive = true;
     setLoadingCatalogs(true);
+    setCatalogLoadError(false);
     ensureSearchCatalogsLoaded()
       .then(() => {
         if (!alive) return;
@@ -70,12 +73,15 @@ export function CommandPalette({
         setLoadingCatalogs(false);
       })
       .catch(() => {
-        if (alive) setLoadingCatalogs(false);
+        if (!alive) return;
+        setCatalogVersion(getSearchCatalogCount());
+        setCatalogLoadError(true);
+        setLoadingCatalogs(false);
       });
     return () => {
       alive = false;
     };
-  }, [open]);
+  }, [open, retryTick]);
 
   const results = useMemo(() => {
     void catalogVersion;
@@ -161,13 +167,26 @@ export function CommandPalette({
           </button>
         </div>
 
-        <div className="flex items-center justify-between border-b fft-divider px-4 py-1.5 text-[11px] text-ink-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b fft-divider px-4 py-1.5 text-[11px] text-ink-muted">
           <span>
             {loadingCatalogs
               ? `Loading all ${catalogTotalEntries} guide entries...`
-              : `${results.length} matching entries`}
+              : catalogLoadError
+                ? `${results.length} matching entries (some reference catalogs did not load)`
+                : `${results.length} matching entries`}
           </span>
-          <span className="font-mono">↑↓ Navigate · Enter Jump · Esc Close</span>
+          <div className="flex items-center gap-2">
+            {catalogLoadError && !loadingCatalogs && (
+              <button
+                type="button"
+                onClick={() => setRetryTick((n) => n + 1)}
+                className="fft-btn py-0.5 px-2 text-[11px]"
+              >
+                Retry
+              </button>
+            )}
+            <span className="font-mono">↑↓ Navigate · Enter Jump · Esc Close</span>
+          </div>
         </div>
 
         <div

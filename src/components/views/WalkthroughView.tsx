@@ -222,7 +222,12 @@ export function WalkthroughView({
               Chapters 1–4 · Battle Tips &amp; Enemy Details
             </p>
             <h1 className="font-display text-2xl font-bold text-ink dark:text-white">
-              War of the Lions Campaign &amp; Endgame (20 Stops)
+              {editionMode === 'wotl'
+                ? 'War of the Lions'
+                : editionMode === 'ps1'
+                  ? 'PS1 Classic'
+                  : 'The Ivalice Chronicles'}{' '}
+              Campaign &amp; Endgame (20 Stops)
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
